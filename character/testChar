@@ -321,7 +321,7 @@
         "_img": "GregRes/hero_wangpei_ic.png",
         "_cardImg": "GregRes/hero_wangpei.png",
         "_cardBg": "red",
-        "_showSize": 80,
+        "_showSize": 40,
         "_colSize": 40,		
         "_tag": "hero assist init blessed",
         "_sort": 0,
