@@ -1,0 +1,567 @@
+[
+	""
+],
+[
+	"bg: charRoom",
+	
+	"char: storyChar 3 none 0.382 fade",
+	[
+		"isRoleTag storyChar slave",
+		"msg: storyChar 主。。主人......", 
+	],
+	[
+		"!isRoleTag storyChar slave, !isRelationshipType storyChar player husband/wife",
+		
+		["isRelationship storyChar player == none", "msg: storyChar #on1stMeet"],
+		["isRelationship storyChar player != none,isRelationship storyChar player >= 30", "msg: storyChar #onMeetFriend"],
+		["isRelationship storyChar player != none,isRelationship storyChar player >= 0,isRelationship storyChar player < 30", "msg: storyChar #onMeet"],
+		["isRelationship storyChar player != none,isRelationship storyChar player < 0,isRelationship storyChar player > -30", "msg: storyChar #onMeetHate"],
+		[
+			"isRelationship storyChar player != none,isRelationship storyChar player <= -60",
+			
+			"charAni: storyChar shake 16",
+			"msg: storyChar #onMeetEnemy",
+			
+			"glbVal temp:raidType = npcRevenge",
+			"#onBattleEnd: startStory menu_npcDuelEnd",
+			
+			"toBattle townGuard:-1 -1 buff storyChar cmd:noDrop",
+		],
+		[
+			"isRelationship storyChar player != none,isRelationship storyChar player <= -30", 
+			
+			["isRandVal 1~100 <= 65", "msg: storyChar #onMeetHate", "dayCost"],
+			
+			"msg: storyChar #onMeetHate", 
+			"return",
+		],
+		
+		"return",
+	],
+	[
+		"!isRoleTag storyChar slave, isRelationshipType storyChar player husband/wife",
+		
+		["isRelationship storyChar player > 0", "msg: storyChar #onMeetLover"],
+		["isRelationship storyChar player <= 0", "msg: storyChar #onMeetLoverBad"],
+		
+		"return",
+	],
+	
+	[
+		"isRelationship storyChar player >= 30, roleProductTax isReady", 
+		"msg: storyChar #onTaxProduct",
+		"snd bag",
+		"roleProductTax showUi uiRefresh",
+		"waitUi: ui_reward",
+		
+		"msg: storyChar 请好好使用。",
+		"return"
+	],
+	
+	"char: storyChar 512",
+	
+	{
+		"闲聊#isRelationship storyChar player > -30,isRoleVal storyChar talkDate != nowDay":[
+			"msg: storyChar #onTalk",
+			"roleVal storyChar talkDate = nowDay",
+			
+			"roleInfoGather",
+			"roleChat",
+			"stay",
+		],
+		"赠送#isRelationship storyChar player > -30,isRoleVal storyChar giftDate != nowMonth":[
+			"sendGift",
+			"waitUi: ui_selector",
+			["isRoleVal storyChar giftVal >= 5", "msg: storyChar #onGiftGood"],
+			["isRoleVal storyChar giftVal > 0, isRoleVal storyChar giftVal < 5", "msg: storyChar #onGift"],
+			["isRoleVal storyChar giftVal < 1, isRoleVal storyChar giftVal > -1000", "msg: storyChar #onGiftBad"],
+			["isRoleVal storyChar giftVal < -999", "msg: storyChar #onNoAction"],
+			
+			["isRoleVal storyChar giftVal > -1000", "roleVal storyChar giftDate = nowMonth"],
+			["isRoleVal storyChar giftVal < 1, isRoleMoodTalkStop", "msg: storyChar #onMoodTalkStop", "dayCost"],
+			"stay",
+		],
+		"互动#isRelationship storyChar player > -30":[
+			{
+				"交易#isRoleItem storyChar all > 0":[
+					"roleTrade",
+					"waitUi: ui_selector/ui_tradeBox",
+					["isRoleVal storyChar roleTrade != none", "msg: storyChar #onTradeOk"],
+					["isRoleVal storyChar roleTrade == none", "msg: storyChar #onNoAction"],
+					
+					["isRoleMoodTalkStop", "msg: storyChar #onMoodTalkStop", "dayCost"],
+					"stay",
+				],
+				"医治#isRoleSickCanHeal, isRoleVal storyChar healDate != nowDay":[
+					"roleSickHeal",
+					"msg: storyChar #onSickHeal",
+					"roleVal storyChar healDate = nowDay",
+					
+					["isRoleMoodTalkStop", "msg: storyChar #onMoodTalkStop", "dayCost"],
+					"stay",
+				],
+				"提供帮助#isRoleHasQuest":[
+					"msg: storyChar #questMsg",
+					"roleQuestTake",
+					
+					"waitUi: ui_msgBox/uiGame_hunt/uiGame_alchemy/uiGame_craft",
+					["isRoleVal storyChar roleQuestTake == true", "msg: storyChar #onQuestJoin"],
+					["isRoleVal storyChar roleQuest == ok", "msg: storyChar #onQuestEnd"],
+					["isRoleVal storyChar roleQuest == fail", "msg: storyChar #onQuestFail"],
+				
+					["isRoleMoodTalkStop", "msg: storyChar #onMoodTalkStop", "dayCost"],
+					"stay",
+				],
+				"雇佣#isRoleHireAble":[
+					"roleHire",
+					"waitUi: ui_matBox",
+					[
+						"isRoleVal storyChar roleHire != none",
+						
+						"msg: storyChar #onHireOk", 
+						"msg: ? （<storyChar>临时加入队伍，30天后自动离开）", 
+						"return"
+					],
+					["isRoleVal storyChar roleHire == none", "msg: storyChar #onNoAction"],
+					
+					["isRoleMoodTalkStop", "msg: storyChar #onMoodTalkStop", "dayCost"],					
+					"stay",
+				],
+				"返回上级菜单":[
+					"return",
+				],
+			},
+			"stay",
+		],
+		"好友#isRelationship storyChar player >= 30":[
+			{
+				"交手#isRoleVal storyChar simDuelDate != nowMonth":[
+					"msg: storyChar 什么...希望交手比试吗？@Discover1/Discover2",
+					"msg: storyChar ......",
+					["isRoleMoodTalkStop", "msg: storyChar #onMoodTalkStop", "dayCost"],
+					
+					"roleVal storyChar simDuelDate = nowMonth",
+					"msg: storyChar 很好，就让我见识见识<nickname>的实力吧！@Laugh1/Laugh2", 
+					
+					"#onBattleEnd: startStory menu_npcSimEnd",
+					
+					"toBattle townGuard:-1 0 buff storyChar cmd:banHero:banUnit:noDrop:noPlayerDie",
+				],
+				"说某人好话#isRelationship storyChar player >= 3000":[
+				
+					["isRoleMoodTalkStop", "msg: storyChar #onMoodTalkStop", "dayCost"],
+					"stay",
+				],
+				"说某人坏话#isRelationship storyChar player >= 3000":[
+					
+					["isRoleMoodTalkStop", "msg: storyChar #onMoodTalkStop", "dayCost"],
+					"stay",
+				],
+				"一起活动#isRoleVal storyChar teamPlayDate != nowMonth":[
+					"msg: storyChar #onTeamPlayAsk",
+					"roleTeamPlay",
+					
+					"waitUi: ui_msgBox/uiGame_hunt/uiGame_alchemy/uiGame_craft",
+
+					[
+						"isRoleVal storyChar teamPlayRes > -1", 
+						
+						"roleVal storyChar teamPlayDate = nowMonth",
+						["isRoleVal storyChar teamPlayRes > 0", "msg: storyChar #onTeamPlayGood"],
+						["isRoleVal storyChar teamPlayRes <= 0", "msg: storyChar #onTeamPlayBad"],				
+						"dayCost",
+					],
+					
+					"msg: storyChar #onNoAction",
+					["isRoleMoodTalkStop", "msg: storyChar #onMoodTalkStop", "dayCost"],
+					"stay",
+				],
+				"宴会#isRoleVal storyChar partyDate != nowMonth":[
+				
+					"msg: storyChar #onPartyTimeAsk",
+					"rolePartyTime",
+					"waitUi: ui_msgBox/ui_matBox",
+					
+					[
+						"isRoleVal storyChar partyTime == ok",
+						
+						"msgHide: false",
+						"charOut: storyChar",
+
+						"bg: hbg_tavern #ffffffff 1",
+						
+						"char: storyChar 384 none 0.382 fade",
+						[
+							"isRoleExist partyRole1",
+							"char: partyRole1 -384",
+							"msg: partyRole1 #onPartyTimeJoin",
+							"charOut: partyRole1",
+							"return",
+						],
+						[
+							"isRoleExist partyRole2",
+							"char: partyRole2 -384",
+							"msg: partyRole2 #onPartyTimeJoin",
+							"charOut: partyRole2",
+							"return",
+						],
+						[
+							"isRoleExist partyRole3",
+							"char: partyRole3 -384",
+							"msg: partyRole3 #onPartyTimeJoin",
+							"charOut: partyRole3",
+							"return",
+						],
+						
+						"msg: storyChar 是时候了，让我们开始吧。 @Laugh1/Laugh2",
+						"charOut: storyChar",
+						"snd castHeal",
+						"msg: ? （成功举行宴会，与所有参加者的关系提升了）",
+						
+						"roleVal storyChar partyDate = nowMonth",
+						"dayCost",
+					],
+					
+					"msg: storyChar #onNoAction",
+					["isRoleMoodTalkStop", "msg: storyChar #onMoodTalkStop", "dayCost"],
+					"stay",
+				],
+				"请求帮助#isRoleJoinAble":[
+					"roleJoinReq",
+					"waitUi: ui_msgBox",
+					[
+						"isRoleVal storyChar roleJoinReq != none",
+						
+						"msg: storyChar #onJoinOk", 
+						"msg: ? （<storyChar>临时加入队伍，30天后自动离开）", 
+						"return"
+					],
+					["isRoleVal storyChar roleJoinReq == none", "msg: storyChar #onNoAction"],
+					
+					["isRoleMoodTalkStop", "msg: storyChar #onMoodTalkStop", "dayCost"],
+					"stay",
+				],
+
+				"返回上级菜单":[
+					"return",
+				],
+			},
+			"stay",
+		],
+		
+		"买乐#isRoleGender storyChar girl,!isRelationshipType storyChar player husband/wife,!isRoleTag storyChar slave":[
+			"appendStory menu_fuckTime",
+		],
+		"挚友#isRelationship storyChar player >= 60":[
+			{
+				"邀请加入#isRoleJoinAble":[
+					"roleJoinReq 0",
+					"waitUi: ui_msgBox",
+					[
+						"isRoleVal storyChar roleJoinReq != none",
+						
+						"msg: storyChar #onJoinOk", 
+						"return"
+					],
+					["isRoleVal storyChar roleJoinReq == none", "msg: storyChar #onNoAction"],
+					
+					["isRoleMoodTalkStop", "msg: storyChar #onMoodTalkStop", "dayCost"],
+					"stay",
+				],
+				
+				"学习技能#isRelationship storyChar player >= 70,isRoleVal storyChar askStudyDate != nowMonth":[
+					"msg: storyChar 什么...希望从我这里学习技能？@Discover1/Discover2",
+					"msg: storyChar ......",
+					["isRoleMoodTalkStop", "msg: storyChar #onMoodTalkStop", "dayCost"],
+					
+					"roleSkillCopy storyChar player -1 msgBox",
+					"waitUi: ui_msgBox/ui_reward",
+	
+					["isGlbVal temp:msgBox == fail", "msg: storyChar 对不起...这边的确没有什么可教你的......@Apologize1"],
+					[
+						"isGlbVal temp:msgBox == ok", 
+						
+						"msg: storyChar #onSkillTeach",
+						
+						"roleVal storyChar askStudyDate = nowMonth",
+						["!isRelationshipType storyChar player husband/wife/father/mother/son/daughter", "relationship storyChar player - 40 tip"],
+						"return",
+					],	
+					["isGlbVal temp:msgBox != ok, isGlbVal temp:msgBox != fail", "msg: storyChar #onNoAction"],				
+					
+					["isRoleMoodTalkStop", "msg: storyChar #onMoodTalkStop", "dayCost"],
+					"stay",
+				],
+				
+				"求婚#isRelationship storyChar player >= 80,isMarryAble storyChar player roleACheck,isItemNum spItem_ringMarry > 0,isRoleVal storyChar askMarryDate != nowMonth":[
+					
+					"msgBox null 确定要向对方求婚吗？ confirm",
+					"waitUi: ui_msgBox",
+					
+					[
+						"isGlbVal temp:msgBox == ok",
+						
+						"roleVal storyChar askMarryDate = nowMonth",
+						"msg: storyChar #onMarryReq",
+						[
+							"!isRoleMoodOk",
+							
+							"msg: storyChar #onMarryReqFail",
+							"msg: player ......",
+							"relationship storyChar player - 15 tip",
+							"dayCost",
+						],
+						
+						"msg: storyChar #onMarryReqOk",
+						
+						"msgHide: false",
+						"appendStory menu_wedding",
+					],
+					
+					"msg: storyChar #onNoAction",
+					["isRoleMoodTalkStop", "msg: storyChar #onMoodTalkStop", "dayCost"],
+					"stay",
+				],
+				"返回上级菜单":[
+					"return",
+				],
+			},
+			"stay",
+		],
+		
+		"配偶#isRelationshipType storyChar player husband/wife":[
+			{
+				"亲密时间":[
+					"appendStory menu_loveTime",
+				],
+				"强迫": [
+					"glbVal temp:raidType = none",
+					"appendStory menu_fuckSlave",
+				],
+				"家庭宴会#isRoleTakeChild, isItemNum food/ > 0, isRoleVal storyChar babyDate != nowMonth":[
+					"msg: storyChar #onBabyFood",
+					"roleTakeCareBaby storyChar player food",
+					"roleVal storyChar babyDate = nowMonth",
+					"msg: ? （与孩子们一起愉快的聚餐了）",
+					"stay",
+				],
+				"家庭游戏#isRoleTakeChild, isRoleVal storyChar babyDate != nowMonth":[
+					"msg: storyChar #onBabyTrain",
+					"roleTakeCareBaby storyChar player train",
+					"roleVal storyChar babyDate = nowMonth",
+					"msg: ? （与孩子们一起愉快的玩耍了）",
+					"stay",
+				],
+				"家庭教育#isRoleTakeChild, isRoleVal storyChar babyDate != nowMonth":[
+					"msg: storyChar #onBabyTeach",
+					"roleTakeCareBaby storyChar player teach",
+					"roleVal storyChar babyDate = nowMonth",
+					"msg: ? （向孩子们讲述了有趣的冒险故事）",
+					"stay",
+				],
+				"改变昵称":[
+					"msg: storyChar 想改变称呼吗？ @Thinking1", 
+					"msg: storyChar 那么<nickname>，想要我叫你什么呢？", 
+					"roleChangeNickname storyChar player",
+					"waitUi: ui_inputBox",
+					
+					["isGlbVal temp:inputBox == ok", "msg: storyChar 我会好好记住的，<nickname>。@Ok1/Ok2/Ok3"],
+					["isGlbVal temp:inputBox != ok", "msg: storyChar #onNoAction"],
+					"stay",
+				],
+				
+				"解除婚约#isRelationshipType storyChar player husband/wife":[
+					"msg: storyChar <nickname>...突然胡说八道什么呢...... @Bitter smile1/Bitter smile2",
+					"msg: storyChar 这样的恶作剧可一点也不好笑......",
+					
+					"msgBox null 确定要解除婚约吗？ confirm",
+					"waitUi: ui_msgBox",
+					[
+						"isGlbVal temp:msgBox == ok",
+						
+						"charAni: storyChar shake 16",
+						"msg: storyChar #onMarryCrush",
+						
+						"msg: player ......",
+						"msg: ? （与<storyChar>解除了婚约）",
+						
+						"relationshipType storyChar player - couple",
+						"relationship storyChar player - 130 tip",
+						"dayCost",
+					],
+					
+					"msg: storyChar #onNoAction",
+					"stay",
+				],
+				"返回上级菜单":[
+					"return",
+				],
+			},
+			"stay",
+		],
+		"命令#isRoleTag storyChar slave":[
+			{
+				"要求贡品#isRoleItem storyChar allPack > 0":[
+					"msg: ? （你将<storyChar>积累的财富搜刮一空）",
+				
+					"snd bag",
+					"roleRobbed",
+					"waitUi: ui_reward",
+					
+					"relationship storyChar player - 5",
+					"charAni: storyChar shake 16",
+					"msg: storyChar ......@Weep1/Weep2",
+					"stay",
+				],
+				"强迫": [
+					"glbVal temp:raidType = none",
+					"appendStory menu_fuckSlave",
+				],
+				"卖掉#!isStayPos tag wild": [
+					"appendStory menu_sellSlave",
+				],
+				"杀死": [
+					"msgBox null 确定要杀死对方吗？\n\n·杀死对方将使其永远消失 confirm",
+					"waitUi: ui_msgBox",
+					
+					[
+						"isGlbVal temp:msgBox == ok",
+						
+						"char: storyChar 0",
+						"msg: ? （你用力抓起武器，慢慢走向<storyChar>......）",
+						"msg: ? （突然将利刃刺进对方胸口，狠狠搅碎血肉）",
+
+						"relationship storyChar player - 200",
+						"relationship storyChar:60:100 storyChar - 200",
+						"relationship storyChar:30:59 storyChar - 100",
+						
+						"snd execute",
+						"fx: parHit_base_gold 4 | 0 -160",
+						"charAni: storyChar shake 16",
+						"wait: 0.1",
+						"msg: storyChar #onExecute",
+						
+						"charAni: storyChar bodyFell -1080 0.382 noWait",
+						"wait: 0.275",
+						"snd bodyFell",
+						
+						"msg: ? （<storyChar>倒在血泊中，彻底失去了生命的气息）",
+						"relationship townNpc player - 30",
+						"townRelation stayTown -30 tip",
+						"roleKill",
+						"dayCost",
+					],
+				
+					"stay",
+				],	
+				
+				"解除奴役":[
+					"roleFreeSlave",
+					[
+						"isCardCount storyChar > 0 checkCamp",
+						
+						"msg: storyChar #onFreeSlave",
+						"relationship storyChar player + 30~60 tip",						
+						[				
+							"isRoleGender storyChar girl, !isRelationshipType storyChar player husband/wife",
+							"heal storyChar 0.2 tip",						
+							"msg: storyChar 结婚！！我要跟你结婚！",	
+							"showTip #ffff00ff <storyChar>成为了你的妻子",
+							"relationshipType storyChar player + couple",
+							"dayCost",
+						],
+						"return",
+					],
+					[
+						"isCardCount storyChar <= 0 checkCamp",
+						"msg: storyChar ......",
+						"msg: ? （<storyChar>离开了你的队伍）",
+						"dayCost",
+					],
+					"return",
+				],	
+				"返回上级菜单":[
+					"return",
+				],
+			},
+			"stay",
+		],
+		
+		"敌对#!isRoleTag storyChar slave":[
+			{
+				"辱骂":[
+					"msg: ? （你用非常难听的话大声辱骂了<storyChar>）", 
+					"charAni: storyChar shake 16",
+					"msg: storyChar 这个混蛋！@Abuse1/Abuse2", 
+					"msg: storyChar ......", 
+					"msg: storyChar #onMeetHate", 
+					"relationship storyChar player - 3~7 tip",
+				],				
+				"袭击":[
+					"msgBox null 确定要袭击对方吗？\n\n·全员出战，但会引来城镇卫兵 confirm",
+					"waitUi: ui_msgBox",
+					[
+						"isGlbVal temp:msgBox == ok",
+						
+						"snd sysAlert",
+						"glbVal temp:raidType = team",
+						"charAni: storyChar shake 16",
+						"msg: storyChar ！！！", 
+						
+						"#onBattleEnd: startStory menu_npcDuelEnd",
+						
+						"toBattle townGuard:-1 townLv buff storyChar cmd:noDrop",
+					],
+					"stay",	
+				],
+				"偷袭":[
+					"msgBox null 确定要偷袭对方吗？\n\n·仅主角出战，不会造成城镇范围的影响 confirm",
+					"waitUi: ui_msgBox",
+					[
+						"isGlbVal temp:msgBox == ok",
+						
+						"snd sysAlert",
+						"glbVal temp:raidType = solo",
+						"charAni: storyChar shake 16",
+						"msg: storyChar ！！！", 
+						
+						"#onBattleEnd: startStory menu_npcDuelEnd",
+						
+						"toBattle townGuard:-1 0 buff storyChar cmd:banHero:banUnit:noDrop",
+					],
+					"stay",
+					
+				],
+				
+				"返回上级菜单":[
+					"return",
+				],
+			},
+			"stay",
+		],
+
+		"离开":[
+			"return",
+		],
+	},
+	
+	"char: storyChar 3",	
+	"waitUi: ui_reward",
+	
+	[
+		"!isRelationshipType storyChar player husband/wife",
+		["isRelationship storyChar player >= 0", "msg: storyChar #onBye"],
+		["isRelationship storyChar player < 0", "msg: storyChar #onByeHate"],
+		
+		"return",
+	],
+	[
+		"isRelationshipType storyChar player husband/wife",
+		
+		["isRelationship storyChar player > 0", "msg: storyChar #onByeLover"],
+		["isRelationship storyChar player <= 0", "msg: ......"],
+		
+		"return",
+	],
+	"dayCost",
+]

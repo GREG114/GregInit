@@ -1,0 +1,26 @@
+[
+    {//过于imba
+        "_name": null,
+        "_desc": "每当有角色死亡，本回合敌方攻击-{0} #1 #1 #1 #1 #1",
+        "_id": "enemyBloodPower",
+        "_tag": "buff1",
+        "_attachSkills": [
+            {
+                "id": "enemyBloodPower",
+                "tag": "fixedSkillData",
+                "fxCast": "parCast_enchant_red",
+                "castType": "objKill, aimSelf",
+                "data": [
+                    "type = buff"
+                ],
+                "buffs": [
+                    "#self atk -1",
+                    "#self atk -1",
+                    "#self atk -1",
+                    "#self atk -1",
+                    "#self atk -1"
+                ]
+            }
+        ]
+    }
+]

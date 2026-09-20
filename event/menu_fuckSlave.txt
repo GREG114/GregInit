@@ -1,0 +1,81 @@
+[],
+[
+	"bg: lastBg",
+	"char: storyChar 3 none 0.382 fade",
+	"charAni: storyChar shake 16",
+	"msg: ? <storyChar>被你粗暴的扔到了床上",
+	"snd punch2",
+	"charAni: storyChar shake 32",
+    "msg: storyChar 不。。 不要。。。.@Get shocked1/Get shocked2 ",
+    
+    "glbVal temp:msgBox = none",
+
+	"msg: player <storyChar>，你可要让我好好爽一下！",
+	"glbVal temp:showVal1 = 100",
+	{
+		"Fuck":[	
+			"snd punch1",
+			"msg: ? 粗暴的享用了<storyChar>的躯体。。。",
+			"charAni: storyChar shake 16",
+			"msg: storyChar #onSellXO",	
+			"snd punch2",
+			"charAni: storyChar shake 32",
+			"msg: storyChar #onSellXO",
+			"glbVal temp:showVal1 - 33",	
+			"roleMakeBaby storyChar player 0.1",
+			[
+				"isRandVal 1~1000 < 1000",
+				"relationship storyChar player - 10",
+				"return"
+			],
+			[
+				"isRandVal 1~1000 < 400",
+				"roleMakeBaby storyChar player",				
+				"relationship storyChar player + 50 tip",
+				"relationship storyChar player + 50 tip",
+				"return"
+			],	
+			[
+				"isRandVal 1~1000 < 50,isRelationship storyChar player >= 30",
+				"addItem lvMat3 5",
+				"addItem soulRed 100",
+				"msg: storyChar ...@Large damage5 啊，停。。这个给你，饶了我吧",
+				"return"
+			],	
+			
+			"stay",
+		],		
+		"奸杀#isGlbVal temp:showVal1 < 0":[	
+			"msgBox null 确定要杀死对方吗？\n\n·杀死对方将使其永远消失 confirm",
+			"waitUi: ui_msgBox",
+			[
+				"isGlbVal temp:msgBox == ok",
+				"snd punch1",
+				"msg: ? 粗暴的享用了<storyChar>的躯体。。。",
+				"charAni: storyChar shake 16",
+				"msg: storyChar .....@Large damage5",	
+				"msg: storyChar #onDuelLose",						
+				"snd punch1",
+				"charAni: storyChar shake 48",
+				"msg: storyChar .....",	
+				"charAni: storyChar bodyFell",
+				"msg: storyChar <storyChar>的健康度跌至：<showVal1>， <storyChar>死亡...",				
+				"roleKill",	
+				"addItem soulRed 100",
+				"addItem 1Hand/2Hand/range/staff/sp/lArmor/mArmor/hArmor/robe/clothes/ring/necklace/shoe/helm:enchant2:0",
+				"dayCost"
+			],
+
+		],
+		"结束":[	
+			[
+				"isRoleTakeChild",
+				"msg: storyChar #onBabyTeach",
+				"roleTakeCareBaby storyChar player teach",
+			],					
+			"return",
+		]
+	},
+    "charOut: all",
+	"dayCost",
+]

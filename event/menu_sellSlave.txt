@@ -1,0 +1,92 @@
+[],
+[
+	"bg: hbg_undergroundHall ffffffff 1",
+	
+	"char: storyChar 0 none 0.382 fade",	
+	"msg: ? （你将<storyChar>带到地下黑市，你的目的只有金钱）",
+	"char: storyChar 384",
+	"char: npc_badNoble/贵族 -384",
+	"msg: 贵族 哦哦！看看我发现了什么！",
+	"msg: 贵族 这个看起来可真不错！，你有什么想法？",
+	{
+		"包夜":[
+			"msg: ? 2000金币，让你爽一次",
+			"msg: 贵族 哦哦！成交，过来吧小妞！",
+			"msg: storyChar 什么！不要！！啊... @Damage3/@Damage4 （<storyChar>拼命挣扎）",			
+			"msg: 贵族 粗暴的抓过<storyChar>，一拳重重的打在她的小腹",
+			"snd punch1",
+			"msg: storyChar #onSellXO",	
+			"msg: storyChar <storyChar>软软栽倒在地。。。",	
+			"msg: 贵族 （贵族脱掉了<storyChar>的衣裙，露出还算雪白的肌肤...）",	
+			"glbVal temp:showVal1 = 100",
+			{
+				"继续#isGlbVal temp:showVal1 >= 0":[	
+					"glbVal temp:showVal1 - 20",						
+					"snd punch1",
+					"msg: 贵族 粗暴的享用<storyChar>的躯体。。。",
+					"charAni: storyChar shake 16",
+					"msg: storyChar #onSellXO",						
+					"snd punch1",
+					"snd punch1",
+					"charAni: storyChar shake 26",
+					"msg: storyChar #onSellXO",	
+					"heal storyChar -0.2 tip",
+					"snd coins1/coins2/coins3",		
+					"addItem gold 2000",
+					"msg: storyChar <storyChar>的健康度跌至：<showVal1>",				
+					"stay",
+				],
+				"继续！#isGlbVal temp:showVal1 <= 0":[										
+					"snd punch1",
+					"msg: 贵族 粗暴的享用<storyChar>的躯体。。。",
+					"charAni: storyChar shake 16",
+					"msg: storyChar .....@Large damage5",	
+					"msg: storyChar #onDuelLose",						
+					"snd punch1",
+					"charAni: storyChar shake 26",
+					"msg: storyChar .....",	
+					"snd coins1/coins2/coins3",		
+					"addItem gold 2000",
+					"msg: storyChar <storyChar>的健康度跌至：<showVal1>",				
+					"msg: storyChar <storyChar>死亡...",	
+					"roleKill",
+					"dayCost",		
+				],
+				"结束":[
+					"msg: ? （你默默收起了金币）",			
+					"relationship storyChar player - 20 tip",
+					"dayCost",
+				]
+			},
+
+			
+
+		],
+		"卖掉":[
+			"msgBox null 确定要兑换奇迹附魔装备么？ confirm",
+			"waitUi: ui_msgBox",
+			[
+				"isGlbVal temp:msgBox != ok",
+				
+				"msg: ? （你果断拒绝了对方出价）",
+				"msg: ? （你把<storyChar>抱在怀里，静静的看着她）",
+				"msg: ? 我突然舍不得你，留下吧。。",
+				"charAni: storyChar shake 16",
+				"msg: storyChar 多谢主人... @Weep1/@Weep2",
+				"relationship storyChar player + 20 tip",
+				"dayCost",
+			],
+			"roleData storyChar age -20",
+			"rolePerkMod storyChar add npcShop_weapon",
+			"snd coins1/coins2/coins3",
+			"addItem 1Hand/2Hand/range/staff/sp/lArmor/mArmor/hArmor/robe/clothes/ring/necklace/shoe/helm:enchant2:0",
+			"waitUi: ui_reward",			
+			"return",
+		],
+	},
+
+	"charAni: storyChar shake 16",
+	"msg: storyChar #onForceXO",
+	"roleFreeSlave sell",
+	"dayCost",
+]

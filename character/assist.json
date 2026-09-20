@@ -1,0 +1,201 @@
+[
+    {//黑之使者
+        "_name": "黑之使者",
+        "_desc": "",
+        "_id": "zaku_assist_sleep",
+        "_pfb": "char",
+        "_img": "GregRes/assist/ic_ass_002.png",
+        "_cardImg": "GregRes/assist/ass_002.png",
+        "_cardBg": "gold",
+        "_tag": "unit1 assist uas",
+        "_sort": 56000,
+        "_trueName": "黑使入阵·百花凋零",
+        "_sndType": "FCS27",
+        "_snd": "+0.02|atk Weak attack~3, atkL Medium attack~3, atkSA Strong attack~3, hit Damage~5, hitL Large damage~5, die damage~5, select Choice~2, thanks Thank you~2",
+        "_showSize": 44,
+        "_data": [
+            "manaCost = 1, hp = 100, zoc = 200",
+            "manaCost = 1, hp = 200, zoc = 200",
+            "manaCost = 2, hp = 300, zoc = 200",
+            "manaCost = 2, hp = 400, zoc = 200",
+            "manaCost = 2, hp = 600, zoc = 200"
+        ],
+        "_skills": [
+            {
+                "name": null,
+                "desc": null,
+                "id": "base",
+                "fx": "parBreath_poison",
+                "fxHit": "parHit_poison",
+                "snd": "cast castWater, hit hitWater, miss missMagic",
+                "hintType": "area 30",
+                "data": [
+                    "type = castPos, passBlock=abyss wall, atkM = 14, hitRadius=1200, playTime=0.5, exDamage = 5",
+                    "type = castPos, passBlock=abyss wall, atkM = 28, hitRadius=1200, playTime=0.5, exDamage = 5",
+                    "type = castPos, passBlock=abyss wall, atkM = 44, hitRadius=1200, playTime=0.5, exDamage = 5",
+                    "type = castPos, passBlock=abyss wall, atkM = 66, hitRadius=1200, playTime=0.5, exDamage = 5",
+                    "type = castPos, passBlock=abyss wall, atkM = 88, hitRadius=1400, playTime=0.5, exDamage = 5"
+                ]
+            },
+            {
+                "name": "淬毒",
+                "desc": "在场时，击中敌人的技能牌额外-{0}护甲，后续命中每次层数+1 #$@0_1+buffLv",
+                "id": "skill_1",
+                "wikiTips": "armor",
+                "fxHit": "parHit_shadowCloud 0.5",
+                "snd": "cast castShadow",
+                "castType": "objHit, aimTarget, target isEnemy, isCardSkill",
+                "exData": "posEvt",
+                "data": [
+                    "type = buff"
+                ],
+                "buffs": [
+                    "armorDec 30 -1",
+                    "armorDec 60 -1",
+                    "armorDec 120 -1",
+                    "armorDec 240 -1",
+                    "armorDec 480 -1"
+                ]
+            },
+            {
+                "name": "迷惑术",
+                "desc": "在场时，己方全体闪避+{0} #15% #20% #25% #30% #35%",
+                "id": "skill_2",
+                "wikiTips": "dodge",
+                "fxKeep": "parKeep_area_phantom",
+                "castType": "objStay, aimSelf, caster isSelf",
+                "data": [
+                    "type = buff"
+                ],
+                "buffs": [
+                    "#ally dodge +0.15",
+                    "#ally dodge +0.2",
+                    "#ally dodge +0.25",
+                    "#ally dodge +0.3",
+                    "#ally dodge +0.35"
+                ]
+            },
+            {
+                "name": "冻寒之触",
+                "desc": "击中自己的敌人，减速{0} #20% #25% #30% #35% #40%",
+                "id": "skill_3",
+                "fxCast": "parCast_magic_ice",
+                "snd": "cast hitIce, miss missMagic",
+                "castType": "objHit, aimCaster, target isSelf, caster trigger < 1",
+                "data": [
+                    "type = buff, trigger = 10000"
+                ],
+                "buffs": [
+                    "#target speed -0.2",
+                    "#target speed -0.25",
+                    "#target speed -0.3",
+                    "#target speed -0.35",
+                    "#target speed -0.4"
+                ]
+            }
+        ],
+        "_campSkillDesc": null
+    },
+    {//光之圣女-最强治疗
+        "_name": "光之圣女",
+        "_desc": "",
+        "_id": "unit_assist_foxgirlHealer",
+        "_pfb": "veteran",
+        "_img": "GregRes/assist/ic_ass_001.png",
+        "_cardImg": "GregRes/assist/ass_001.png",
+        "_cardBg": "gold",
+        "_tag": "unit2 assist uas",
+        "_sort": 54000,
+        "_trueName": "圣女降临·远离死亡",
+        "_sndType": "FCS23",
+        "_snd": "+0.02|atk Weak attack~3, atkL Medium attack~3, atkSA Strong attack~3, hit Damage~5, hitL Large damage~5, die damage~5, select Choice~2, thanks Thank you~2",
+        "_showSize": 54,
+        "_colSize": 42,
+        "_data": [
+            "manaCost = 2, hp = 150, zoc = 350",
+            "manaCost = 2, hp = 300, zoc = 350",
+            "manaCost = 3, hp = 450, zoc = 350",
+            "manaCost = 3, hp = 600, zoc = 350",
+            "manaCost = 3, hp = 1200, zoc = 350"
+        ],
+        "_skills": [
+            {
+                "name": "生命之水",
+                "desc": null,
+                "id": "base",
+                "fxCast": "parCast_area_light",
+                "fxHit": "parHit_buffHeal",
+                "snd": "cast castHeal",
+                "castType": "cast, aimSelf",
+                "hintType": "area 1680",
+                "data": [
+                    "type = buff, hitRadius = 1680"
+                ],
+                "buffs": [
+                    "hpAdd 50",
+                    "hpAdd 100",
+                    "hpAdd 150",
+                    "hpAdd 200",
+                    "hpAdd 300"
+                ]
+            },
+            {
+                "name": "治疗",
+                "desc": "在场时，战场友军治疗{0}生命 #$@0_3+buffLv",
+                "id": "skill_1",
+                "wikiTips": "hp",
+                "fxCast": "parCast_magic_light",
+                "fxHit": "parHit_buffHeal",
+                "snd": "cast castHeal",
+                "castType": "objStay, aimSelf, caster isSelf",
+                "exData": "posSelf skipSelf",
+                "data": [
+                    "type = buff, hitRadius = 4000"
+                ],
+                "buffs": [
+                    "objStay target hpAdd 6 0",
+                    "objStay target hpAdd 12 0",
+                    "objStay target hpAdd 24 0",
+                    "objStay target hpAdd 48 0",
+                    "objStay target hpAdd 96 0"
+                ]
+            },
+            {
+                "name": "神佑",
+                "desc": "在场时，每打出buff或辅助牌，己方全体治疗{0}生命 #$@0_1+buffLv",
+                "id": "skill_2",
+                "wikiTips": "hp",
+                "fxCast": "parCast_magic_light",
+                "fxHit": "parHit_buffHeal",
+                "snd": "cast castHeal",
+                "castType": "cardFire, aimSelf, isCardSkill, cardTag buff ast",
+                "exData": "posSelf",
+                "data": [
+                    "type = buff, hitRadius = 4000"
+                ],
+                "buffs": [
+                    "hpAdd 2 0",
+                    "hpAdd 4 0",
+                    "hpAdd 8 0",
+                    "hpAdd 16 0",
+                    "hpAdd 32 0"
+                ]
+            },
+            {
+                "name": "神圣之力",
+                "desc": "施法+{0} #50 #100 #150 #200 #250",
+                "id": "skill_3",
+                "wikiTips": "buffLv",
+                "castType": "pass",
+                "objMod": [
+                    "buffLv +50",
+                    "buffLv +100",
+                    "buffLv +150",
+                    "buffLv +200",
+                    "buffLv +250"
+                ]
+            }
+        ],
+        "_campSkillDesc": null
+    }
+]

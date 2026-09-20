@@ -1,0 +1,1014 @@
+[
+    { //低阶女射手
+        "_name": "低阶女射手",
+        "_desc": "最廉价的物理远程单位",
+        "_id": "zaku_base_sling",
+        "_pfb": "char",
+        "_img": "GregRes/ic_npc_mb5.png",
+        "_cardImg": "GregRes/npc_mb5.png",
+        "_showSize": 44,
+        "_tag": "unit0 range ur",
+        "_sort": 38000,
+        "_trueName": "特工新兵",
+        "_sndType": "FCS25",
+        "_snd": "+0.02|atk Weak attack~3, atkL Medium attack~3, atkSA Strong attack~4, hit Damage~4, hitL Large damage~4, die damage~5, select Choice~2, thanks Thank you~2",
+        "_data": [
+            "manaCost = 1, hp = 30, zoc = 90",
+            "manaCost = 1, hp = 50, zoc = 90",
+            "manaCost = 1, hp = 80, zoc = 90",
+            "manaCost = 2, hp = 130, zoc = 90",
+            "manaCost = 2, hp = 210, zoc = 90"
+        ],
+        "_skills": [
+            {
+                "name": null,
+                "desc": null,
+                "id": "manaGun",
+                "ani": "cast async col punch 0.1 -30",
+                "fxCast": "parCast_firearm_gold 2",
+                "fx": "parFly_bullet_gold",
+                "fxHit": "parHit_base_gold 0.6",
+                "snd": "cast firearm, hit hitFirearm, miss missBullet~3",
+                "data": [
+                    "type = castDir, passBlock=abyss, atk=2, playTime=0.3, flySpeed = 6400, atkTimes=5, aimError=7.5",
+                    "type = castDir, passBlock=abyss, atk=4, playTime=0.3, flySpeed = 6400, atkTimes=6, aimError=7.5",
+                    "type = castDir, passBlock=abyss, atk=6, playTime=0.3, flySpeed = 6400, atkTimes=7, aimError=7.5",
+                    "type = castDir, passBlock=abyss, atk=8, playTime=0.3, flySpeed = 6400, atkTimes=8, aimError=7.5",
+                    "type = castDir, passBlock=abyss, atk=10, playTime=0.3, flySpeed = 6400, atkTimes=9, aimError=7.5"
+                ]
+            },
+            {
+                "name": "一起射击",
+                "desc": "朝附近远程友军射击的方向追加射击",
+                "id": "skill_1",
+                "fx": "fly parFly_bullet_gold Ox0.15 1 1 1 false true",
+                "fxHit": "parHit_base_gold",
+                "snd": "cast firearm, hit hitFirearm, miss missBullet~3",
+                "castType": "objAction, , caster isAlly, skillTag range, selfNotFrozen, skillCastType",
+                "data": [
+                    "type = castDir, passBlock=abyss, atk=4, playTime=0.3, flySpeed = 6400, atkTimes=3, aimError=7.5",
+                    "type = castDir, passBlock=abyss, atk=8, playTime=0.3, flySpeed = 6400, atkTimes=3, aimError=7.5",
+                    "type = castDir, passBlock=abyss, atk=12, playTime=0.3, flySpeed = 6400, atkTimes=3, aimError=7.5",
+                    "type = castDir, passBlock=abyss, atk=24, playTime=0.3, flySpeed = 6400, atkTimes=3, aimError=7.5",
+                    "type = castDir, passBlock=abyss, atk=48, playTime=0.3, flySpeed = 6400, atkTimes=3, aimError=7.5"
+                ]
+            },
+            {
+                "name": "粗糙子弹",
+                "desc": "攻击+{0}，精准+{1} #1 1 #2 2 #3 3 #4 4 #5 5",
+                "id": "skill_2",
+                "wikiTips": "atk aimError",
+                "castType": "pass",
+                "objMod": [
+                    "atk +10, aimError -1",
+                    "atk +20, aimError -2",
+                    "atk +30, aimError -3",
+                    "atk +40, aimError -4",
+                    "atk +50, aimError -5"
+                ]
+            }
+        ],
+        "_campSkillDesc": null
+    },
+    { //高级女射手
+        "_name": "高阶女枪手",
+        "_desc": "",
+        "_id": "zaku_range_dagger",
+        "_pfb": "char",
+        "_img": "GregRes/ic_npc_mb2.png",
+        "_cardImg": "GregRes/npc_mb2.png",
+        "_cardBg": "green",
+        "_showSize": 44,
+        "_tag": "unit1 range ur",
+        "_sort": 36000,
+        "_trueName": "精心培养的女特工",
+        "_sndType": "FCS25",
+        "_snd": "+0.02|atk Weak attack~5, atkL Medium attack~5, atkSA Strong attack~5, hit Damage~5, hitL Large damage~4, die damage~5, select Choice~2, thanks Thank you~2",
+        "_data": [
+            "manaCost = 1, hp = 80, zoc = 200",
+            "manaCost = 2, hp = 120, zoc = 200",
+            "manaCost = 2, hp = 160, zoc = 200",
+            "manaCost = 2, hp = 280, zoc = 200",
+            "manaCost = 2, hp = 350, zoc = 200"
+        ],
+        "_skills": [
+            {
+                "name": null,
+                "desc": null,
+                "id": "manaGun",
+                "ani": "cast async col punch 0.1 -30",
+                "fxCast": "parCast_firearm_gold 2",
+                "fx": "parFly_bullet_gold",
+                "fxHit": "parHit_base_gold 0.6",
+                "snd": "cast firearm, hit hitFirearm, miss missBullet~3",
+                "data": [
+                    "type = castDir, passBlock=abyss, atk=4, playTime=0.3, flySpeed = 6400, atkTimes=3",
+                    "type = castDir, passBlock=abyss, atk=8, playTime=0.3, flySpeed = 6400, atkTimes=3",
+                    "type = castDir, passBlock=abyss, atk=12, playTime=0.3, flySpeed = 6400, atkTimes=3",
+                    "type = castDir, passBlock=abyss, atk=24, playTime=0.3, flySpeed = 6400, atkTimes=3",
+                    "type = castDir, passBlock=abyss, atk=48, playTime=0.3, flySpeed = 6400, atkTimes=3"
+                ]
+            },
+            {
+                "name": "跟随射击",
+                "desc": "向友军击中的目标追加射击",
+                "id": "skill_1",
+                "fx": "fly parFly_bullet_gold Ox0.15 1 1 1 false true",
+                "fxHit": "parHit_base_gold",
+                "snd": "cast firearm, hit hitFirearm, miss missBullet~3",
+                "castType": "objHit, aimTarget, caster isAlly, target isEnemy, selfNotFrozen, skillCastType",
+                "data": [
+                    "type = castDir, passBlock = abyss, zoc = 1600, atk = 4, playTime=0.2, atkTimes=3",
+                    "type = castDir, passBlock = abyss, zoc = 1600, atk = 8, playTime=0.2, atkTimes=3",
+                    "type = castDir, passBlock = abyss, zoc = 1600, atk = 16, playTime=0.2, atkTimes=3",
+                    "type = castDir, passBlock = abyss, zoc = 1600, atk = 32, playTime=0.2, atkTimes=3",
+                    "type = castDir, passBlock = abyss, zoc = 1600, atk = 64, playTime=0.2, atkTimes=3"
+                ]
+            },
+            {
+                "name": "精准射击",
+                "desc": "攻击+{0}，精准+{1} #2 2 #4 4 #8 8 #12 12 #24 24",
+                "id": "skill_2",
+                "wikiTips": "atk aimError",
+                "castType": "pass",
+                "objMod": [
+                    "atk +20, aimError -2",
+                    "atk +40, aimError -4",
+                    "atk +80, aimError -8",
+                    "atk +100, aimError -12",
+                    "atk +120, aimError -24"
+                ]
+            },
+            {
+                "name": "反击",
+                "desc": "友军被击中时，向敌人还击",
+                "id": "skill_3",
+                "fx": "fly parFly_bullet_gold Ox0.15 1 1 1 false true",
+                "fxHit": "parHit_base_gold",
+                "snd": "cast firearm, hit hitFirearm, miss missBullet~3",
+                "castType": "objAtk, aimCaster, target isAlly, caster isEnemy, selfNotFrozen, skillCastType",
+                "data": [
+                    "type = castDir, passBlock = abyss, zoc = 1600, atk = 4, playTime=0.2, atkTimes=3",
+                    "type = castDir, passBlock = abyss, zoc = 1600, atk = 8, playTime=0.2, atkTimes=3",
+                    "type = castDir, passBlock = abyss, zoc = 1600, atk = 16, playTime=0.2, atkTimes=3",
+                    "type = castDir, passBlock = abyss, zoc = 1600, atk = 32, playTime=0.2, atkTimes=3",
+                    "type = castDir, passBlock = abyss, zoc = 1600, atk = 64, playTime=0.2, atkTimes=3"
+                ]
+            }
+        ],
+        "_campSkillDesc": null
+    },
+    { //绝色指挥官
+        "_name": "绝色指挥官",
+        "_desc": "",
+        "_id": "zaku_range_shortbow",
+        "_pfb": "char",
+        "_img": "GregRes/ic_mn_00001.png",
+        "_cardImg": "GregRes/mn_00001.png",
+        "_cardBg": "green",
+        "_showSize": 44,
+        "_tag": "unit1 range ur",
+        "_sort": 36001,
+        "_trueName": "精心培养的女特工",
+        "_sndType": "FCS23",
+        "_snd": "+0.02|atk Weak attack~5, atkL Medium attack~5, atkSA Strong attack~5, hit Damage~5, hitL Large damage~4, die damage~5, select Choice~2, thanks Thank you~2",
+        "_data": [
+            "manaCost = 1, hp = 80, zoc = 400,aimError=-99",
+            "manaCost = 1, hp = 160, zoc = 600,aimError=-99",
+            "manaCost = 1, hp = 320, zoc = 600,aimError=-99",
+            "manaCost = 1, hp = 640, zoc = 800,aimError=-99",
+            "manaCost = 1, hp = 1280, zoc = 800,aimError=-99"
+        ],
+        "_skills": [
+            {
+                "name": null,
+                "desc": null,
+                "id": "manaGun",
+                "ani": "cast async col punch 0.1 -30",
+                "fxCast": "parCast_firearm_gold 2",
+                "fx": "parFly_bullet_gold",
+                "fxHit": "parHit_base_gold 0.6",
+                "snd": "cast firearm, hit hitFirearm, miss missBullet~3",
+                "data": [
+                    "type = castDir, passBlock=abyss, atk=24, playTime=0.3, flySpeed = 6400",
+                    "type = castDir, passBlock=abyss, atk=48, playTime=0.3, flySpeed = 6400",
+                    "type = castDir, passBlock=abyss, atk=96, playTime=0.3, flySpeed = 6400",
+                    "type = castDir, passBlock=abyss, atk=192, playTime=0.3, flySpeed = 6400",
+                    "type = castDir, passBlock=abyss, atk=384, playTime=0.3, flySpeed = 6400"
+                ]
+            },
+            {
+                "name": "警戒射击",
+                "desc": "向进入警戒范围的移动敌人射击",
+                "id": "skill_1",
+                "ani": "cast async col punch 0.1 20",
+                "fx": "parFly_bullet_gold",
+                "fxHit": "parHit_base_gold 0.6",
+                "snd": "cast firearm, hit hitFirearm, miss missBullet~3",
+                "castType": "objMove, aimCaster, caster isEnemy, caster disSelf < 1600, selfNotFrozen",
+                "data": [
+                    "type = castDir, passBlock=abyss, atk=10, playTime=0.3, atkTimes=-100",
+                    "type = castDir, passBlock=abyss, atk=20, playTime=0.3, atkTimes=-100",
+                    "type = castDir, passBlock=abyss, atk=30, playTime=0.3, atkTimes=-100",
+                    "type = castDir, passBlock=abyss, atk=40, playTime=0.3, atkTimes=-100",
+                    "type = castDir, passBlock=abyss, atk=50, playTime=0.3, atkTimes=-100"
+                ]
+            },
+            {
+                "name": "色欲激发",
+                "desc": "在场时友军攻击+{0}，移速+{1}，精准+{2} #20 10% 1 #30 15% 2 #40 20% 3 #60 25% 4 #80 30% 5",
+                "id": "skill_2",
+                "wikiTips": "atk speed aimError",
+                "fxCast": "parCast_music",
+                "snd": "cast castMusic",
+                "castType": "objStay, aimSelf, caster isSelf",
+                "data": [
+                    "type = buff, hitRadius = -10000"
+                ],
+                "buffs": [
+                    "#ally atk +20, #ally speed +0.1, #ally aimError -1",
+                    "#ally atk +30, #ally speed +0.15, #ally aimError -2",
+                    "#ally atk +40, #ally speed +0.2, #ally aimError -3",
+                    "#ally atk +80, #ally speed +0.25, #ally aimError -4",
+                    "#ally atk +160, #ally speed +0.3, #ally aimError -5"
+                ]
+            }
+        ],
+        "_campSkillDesc": null
+    },
+    { //特工女王
+        "_name": "特工女王",
+        "_desc": "",
+        "_id": "unit_range_king",
+        "_pfb": "veteran",
+        "_img": "GregRes/range/ic_mn_00001_.png",
+        "_cardImg": "GregRes/range/mn_00001_.png",
+        "_cardBg": "green",
+        "_showSize": 65,
+        "_colSize": 44,
+        "_tag": "unit2 range ur blessed",
+        "_sort": 56999,
+        "_trueName": "超级美女特工",
+        "_sndType": "FCS25",
+        "_snd": "+0.02|atk Weak attack~5, atkL Medium attack~5, atkSA Strong attack~5, hit Damage~5, hitL Large damage~4, die damage~5, select Choice~2, thanks Thank you~2",
+        "_data": [
+            "manaCost = 1, hp =  60, zoc = 350, armor = 20, atk +16, aimError -2",
+            "manaCost = 1, hp = 120, zoc = 350, armor = 40, atk +24, aimError -4",
+            "manaCost = 2, hp = 240, zoc = 350, armor = 80, atk +48, aimError -4",
+            "manaCost = 2, hp = 360, zoc = 350, armor = 90, atk +64, aimError -4",
+            "manaCost = 2, hp = 480, zoc = 350, armor = 99, atk +96, aimError -4"
+        ],
+        "_skills": [
+            {
+                "name": null,
+                "desc": null,
+                "id": "manaGun",
+                "ani": "cast async col punch 0.08 -10",
+                "fxCast": "parCast_firearm_gold 2",
+                "fx": "parFly_bullet_gold",
+                "fxHit": "parHit_base_gold 0.6",
+                "snd": "cast castMachineGun, hit hitFirearm, miss missBullet~3",
+                "data": [
+                    "type = castDir, passBlock = abyss, zoc = 1600, playTime=0.1, flySpeed = 6400",
+                    "type = castDir, passBlock = abyss, zoc = 1600, playTime=0.1, flySpeed = 6400",
+                    "type = castDir, passBlock = abyss, zoc = 1600,  playTime=0.1, flySpeed = 6400",
+                    "type = castDir, passBlock = abyss, zoc = 1600,  playTime=0.1, flySpeed = 6400",
+                    "type = castDir, passBlock = abyss, zoc = 1600,  playTime=0.1, flySpeed = 6400"
+                ]
+            },
+            {
+                "ani": "cast async col punch 0.08 -10",
+                "fx": "parFly_bullet_gold",
+                "fxHit": "parHit_base_gold 0.6",
+                "snd": "cast castMachineGun, hit hitFirearm, miss missBullet~3",
+                "name": "跟随射击",
+                "desc": "向友军击中的目标追加射击",
+                "id": "skill_1",
+                "castType": "objHit, aimTarget, caster isAlly, target isEnemy, selfNotFrozen, skillCastType",
+                "data": [
+                    "type = castDir, passBlock = abyss, zoc = 1600, playTime=0.1, flySpeed = 6400",
+                    "type = castDir, passBlock = abyss, zoc = 1600, playTime=0.1, flySpeed = 6400",
+                    "type = castDir, passBlock = abyss, zoc = 1600,  playTime=0.1, flySpeed = 6400",
+                    "type = castDir, passBlock = abyss, zoc = 1600,  playTime=0.1, flySpeed = 6400",
+                    "type = castDir, passBlock = abyss, zoc = 1600,  playTime=0.1, flySpeed = 6400"
+                ]
+            },
+            {
+                "name": "连续扫射",
+                "desc": "射击+{0} 分裂+{1} #3 3 #6 3 #9 3 #12 5 #15 5",
+                "id": "skill_3",
+                "castType": "pass",
+                "objMod": [
+                    "atkTimes +1, flySpread +3, castAngle +20",
+                    "atkTimes +2, flySpread +3, castAngle +20",
+                    "atkTimes +3, flySpread +3, castAngle +20",
+                    "atkTimes +4, flySpread +5, castAngle +30",
+                    "atkTimes +5, flySpread +5, castAngle +30"
+                ]
+            }
+        ],
+        "_campSkillDesc": null
+    },
+    { 
+        "_name": "女家丁",
+        "_desc": "最廉价的近战单位",
+        "_id": "zaku_base_spear",
+        "_pfb": "char",
+        "_img": "GregRes/ic_mn_00002.png",
+        "_cardImg": "GregRes/mn_00002.png",
+        "_showSize": 44,
+        "_tag": "unit0 melee um",
+        "_sort": 18000,
+        "_trueName": "江湖好手，能打能干",
+        "_sndType": "FCS20",
+        "_snd": "+0.02|atk Weak attack~3, atkL Medium attack~3, atkSA Strong attack~3, hit Damage~3, hitL Large damage~3, die damage~4, select Choice~2, thanks Thank you~2",
+        "_data": [
+            "manaCost = 1, hp = 50, zoc = 160, parry = 2, atkMin = 5",
+            "manaCost = 1, hp = 75, zoc = 160, parry = 3, atkMin = 10",
+            "manaCost = 1, hp = 125, zoc = 160, parry = 5, atkMin = 15",
+            "manaCost = 1, hp = 200, zoc = 160, parry = 8, atkMin = 20",
+            "manaCost = 1, hp = 325, zoc = 160, parry = 11, atkMin = 25"
+        ],
+        "_skills": [
+            {
+                "name": null,
+                "desc": null,
+                "id": "base",
+                "fxCast": "parCast_move",
+                "fxHit": "parHit_base_gold",
+                "snd": "hit slash~3, miss miss~3",
+                "data": [
+                    "type = charge, atk = 4, pierce=2",
+                    "type = charge, atk = 6, pierce=2",
+                    "type = charge, atk = 8, pierce=2",
+                    "type = charge, atk = 11, pierce=2",
+                    "type = charge, atk = 20, pierce=2"
+                ]
+            },
+            {
+                "name": "铁制苦无",
+                "desc": "攻击+{0} #5 #7 #9 #12 #25",
+                "id": "skill_1",
+                "wikiTips": "atk",
+                "castType": "pass",
+                "objMod": [
+                    "atk +2",
+                    "atk +4",
+                    "atk +8",
+                    "atk +16",
+                    "atk +32"
+                ]
+            },
+            {
+                "id": "skill_2",
+                "name": "剑出无我",
+                "desc": "向友军击中的目标打出斩击",
+                "ani": "cast block noCol jump 0.2 120",
+                "fxCast": "parCast_enchant_gold",
+                "fx": "parFly_groundSlash",
+                "camShake": "cast 16",
+                "snd": "cast castGroundSlash, hit slash~3, miss miss~3",
+                "castType": "objHit, aimTarget, caster isAlly, target isEnemy, skillCastType, selfNotFrozen",
+                "data": [
+                    "type = castDir, passBlock = abyss, atk = 2, playTime=0.25, range = 500, pierce = 100, flyCol = 20, flySpeed = 1500, aimError = -5",
+                    "type = castDir, passBlock = abyss, atk = 4, playTime=0.25, range = 600, pierce = 100, flyCol = 20, flySpeed = 1500, aimError = -5",
+                    "type = castDir, passBlock = abyss, atk = 8, playTime=0.25, range = 700, pierce = 100, flyCol = 20, flySpeed = 1500, aimError = -5",
+                    "type = castDir, passBlock = abyss, atk = 16, playTime=0.25, range = 1000, pierce = 100, flyCol = 20, flySpeed = 1500, aimError = -5",
+                    "type = castDir, passBlock = abyss, atk = 32, playTime=0.25, range = 1100, pierce = 100, flyCol = 20, flySpeed = 1500, aimError = -5"
+                ]
+            }
+        ],
+        "_initPersonality": "adventurer",
+        "_campSkillDesc": null
+    },
+	{
+		"_id": "zaku_guard_spear",
+		"_pfb": "char",
+        "_img": "GregRes/infantry/ic_infantry_1.png",
+        "_cardImg": "GregRes/infantry/infantry_1.png",
+		"_cardBg": "blue",
+		"_tag": "unit1 guard ug",
+		"_sort": 26001,
+		"_trueName": "classGuard",
+        "_sndType": "FCS20",
+        "_snd": "+0.02|atk Weak attack~3, atkL Medium attack~3, atkSA Strong attack~3, hit Damage~3, hitL Large damage~3, die damage~4, select Choice~2, thanks Thank you~2",
+		"_showSize": 54,
+		"_colSize": 42,
+		"_data": [
+            "manaCost = 1, parryHold = 0.5, hp = 80, zoc = 160, parry = 24, atkMin = 15, pierce = 1",
+            "manaCost = 1, parryHold = 0.5, hp = 200, zoc = 160, parry = 48, atkMin = 30, pierce = 1",
+            "manaCost = 1, parryHold = 0.5, hp = 300, zoc = 160, parry = 96, atkMin = 45, pierce = 1",
+            "manaCost = 2, parryHold = 0.5, hp = 425, zoc = 160, parry = 128, atkMin = 60, pierce = 1",
+            "manaCost = 2, parryHold = 0.5, hp = 800, zoc = 160, parry = 192, atkMin = 75, pierce = 1"
+		],
+		"_skills": [
+			{"id": "base",
+				"fxCast": "parCast_move",
+				"fxHit": "parHit_base_gold",
+				"snd": "hit slash~3, miss miss~3",
+				"data": [
+					"type = charge, atk = 6, chargeTime = 1.35",
+					"type = charge, atk = 12, chargeTime = 1.35",
+					"type = charge, atk = 24, chargeTime = 1.35",
+					"type = charge, atk = 48, chargeTime = 1.35",
+					"type = charge, atk = 72, chargeTime = 1.35"
+				],
+				"buffs": ["objHit self endMove 2.5 2.5"]
+			},
+			{"id": "skill_1",
+				"wikiTips": "atk thorns",
+				"snd": "cast weaponDraw",
+				"castType": "objStay, aimSelf, caster isSelf",
+				"data": ["type = buff"],
+				"buffs":[
+					"#self atk team0Count*1, #self thorns team0Count*1",
+					"#self atk team0Count*2, #self thorns team0Count*2",
+					"#self atk team0Count*4, #self thorns team0Count*4",
+					"#self atk team0Count*8, #self thorns team0Count*8",
+					"#self atk team0Count*12, #self thorns team0Count*12"
+				]
+			},
+            {
+                "name": "混战",
+                "desc": "攻击靠近的敌人",
+                "id": "skill_1",
+                "fxCast": "parCast_move",
+                "fxHit": "parHit_base_gold",
+                "snd": "hit slash~3, miss miss~3",
+                "castType": "objMove, aimCaster, caster isEnemy, caster disSelf < 480, selfNotFrozen",
+                "data": [
+                    "type = charge, atk = 20, chargeTime = 0.1, chargeEnd = 1",
+                    "type = charge, atk = 40, chargeTime = 0.2, chargeEnd = 1",
+                    "type = charge, atk = 80, chargeTime = 0.3, chargeEnd = 1",
+                    "type = charge, atk = 160, chargeTime = 0.4, chargeEnd = 1",
+                    "type = charge, atk = 240, chargeTime = 0.5, chargeEnd = 1"
+                ],
+                "buffs": [
+                    "objHit self endMove 1 1"
+                ]
+            }
+		],
+	},
+    
+    { //江芷薇-纵横江湖
+        "_id": "zaku_melee_hammer",
+        "_name": "洗剑阁嫡传女弟子",
+        "_desc": "正规军",
+        "_pfb": "char",
+        "_img": "GregRes/ic_mn_00005.png",
+        "_cardImg": "GregRes/mn_00005.png",
+        "_cardBg": "red",
+        "_trueName": "绝剑仙子",
+        "_sort": 16001,
+        "_tag": "unit1 melee um",
+        "_powerCost": 1,
+        "_showSize": 44,
+        "_colSize": 36,
+        "_data": [
+            "manaCost = 1, hp = 80, zoc = 160, parry = 24, atkMin = 15",
+            "manaCost = 1, hp = 200, zoc = 160, parry = 48, atkMin = 30",
+            "manaCost = 1, hp = 300, zoc = 160, parry = 96, atkMin = 45",
+            "manaCost = 2, hp = 425, zoc = 160, parry = 128, atkMin = 60",
+            "manaCost = 2, hp = 800, zoc = 160, parry = 192, atkMin = 75"
+        ],
+        "_sndType": "FCS20",
+        "_snd": "+0.03|enter Start~2, enterBad Dying turn~2, atk Weak attack~5, atkL Medium attack~5, atkSA Strong attack~5, hit Damage~5, hitL Large damage~5, die Unable to fight~2, cheer Victory~2, select Choice~2, thanks Thank you~2, lvUp growth_Level up~2",
+        "_reAction": 0,
+        "_skills": [
+            {
+                "name": null,
+                "desc": null,
+                "id": "base",
+                "fxCast": "parCast_move",
+                "fxHit": "parHit_base_gold",
+                "snd": "hit slash~3, miss miss~3",
+                "data": [
+                    "type = charge, atk = 5, pierce=2",
+                    "type = charge, atk = 10, pierce=2",
+                    "type = charge, atk = 20, pierce=2",
+                    "type = charge, atk = 40, pierce=2",
+                    "type = charge, atk = 80, pierce=2"
+                ]
+            },
+            {
+                "id": "skill_1",
+                "name": "少女对剑的执着",
+                "desc": "攻击+{0}，击破+{1} #2 4 #4 8 #8 16 #16 32 #32 64",
+                "castType": "pass",
+                "data": [],
+                "wikiTips": "atk parryBreak",
+                "objMod": [
+                    "atk +4, parryBreak +4",
+                    "atk +8, parryBreak +8",
+                    "atk +16, parryBreak +16",
+                    "atk +32, parryBreak +32",
+                    "atk +64, parryBreak +48"
+                ]
+            },
+            {
+                "id": "skill_2",
+                "name": "剑出无我",
+                "desc": "向友军击中的目标打出斩击",
+                "ani": "cast block noCol jump 0.2 120",
+                "fxCast": "parCast_enchant_gold",
+                "fx": "parFly_groundSlash",
+                "camShake": "cast 16",
+                "snd": "cast castGroundSlash, hit slash~3, miss miss~3",
+                "castType": "objHit, aimTarget, caster isAlly, target isEnemy, skillCastType, selfNotFrozen",
+                "data": [
+                    "type = castDir, passBlock = abyss, atk = 2, playTime=0.1, range = 1100, pierce = 100, flyCol = 20, flySpeed = 1500, aimError = -5",
+                    "type = castDir, passBlock = abyss, atk = 4, playTime=0.1, range = 1500, pierce = 100, flyCol = 20, flySpeed = 1500, aimError = -5",
+                    "type = castDir, passBlock = abyss, atk = 8, playTime=0.1, range = 1800, pierce = 100, flyCol = 20, flySpeed = 1500, aimError = -5",
+                    "type = castDir, passBlock = abyss, atk = 16, playTime=0.1, range = 3000, pierce = 100, flyCol = 20, flySpeed = 1500, aimError = -5",
+                    "type = castDir, passBlock = abyss, atk = 32, playTime=0.1, range = 3000, pierce = 100, flyCol = 20, flySpeed = 1500, aimError = -5"
+                ]
+            },
+            {
+                "name": "剑气勃发",
+                "desc": "射击+{0} 分裂+{1} #1 0 #2 0 #2 3 #2 3 #3 5",
+                "id": "skill_3",
+                "castType": "pass",
+                "objMod": [
+                    "atkTimes +1",
+                    "atkTimes +2",
+                    "atkTimes +2, flySpread +3, castAngle +20",
+                    "atkTimes +2, flySpread +3, castAngle +30",
+                    "atkTimes +3, flySpread +5, castAngle +45"
+                ]
+            }
+        ],
+        "_initSkills": null,
+        "_ai": [],
+        "_ai1": [],
+        "_ai2": [],
+        "_initCardsGrp": null,
+        "_campSkillDesc": "zaku_melee_hammer_campSkillDesc",
+        "_campSkillFail": "zaku_melee_hammer_campSkillFail",
+        "_campSkillCmd": null,
+        "_initGender": null,
+        "_initPersonality": null,
+        "_initAge": 0,
+        "_initAgeMax": 0,
+        "_initFeatures": [],
+        "_idleMove": null
+    },
+    { //盾娘芷若
+        "_name": "持盾女兵",
+        "_desc": "最廉价的防御单位",
+        "_id": "zaku_base_shield",
+        "_pfb": "char",
+        "_img": "GregRes/ic_npc_mb3.png",
+        "_cardImg": "GregRes/npc_mb3.png",
+        "_tag": "unit0 guard ug",
+        "_sort": 28000,
+        "_trueName": "classGuard",
+        "_sndType": "FCS23",
+        "_snd": "+0.02|atk Weak attack~5, atkL Medium attack~5, atkSA Strong attack~5, hit Damage~5, hitL Large damage~4, die damage~5, select Choice~2, thanks Thank you~2",
+        "_showSize": 54,
+        "_colSize": 42,
+        "_data": [
+            "manaCost = 1, parryHold = 0.5, hp = 180, zoc = 160, parry = 4, thorns = 10",
+            "manaCost = 1, parryHold = 0.5, hp = 270, zoc = 160, parry = 6, thorns = 10",
+            "manaCost = 1, parryHold = 0.5, hp = 360, zoc = 160, parry = 8, thorns = 20",
+            "manaCost = 1, parryHold = 0.5, hp = 450, zoc = 160, parry = 10, thorns = 20",
+            "manaCost = 1, parryHold = 0.5, hp = 540, zoc = 160, parry = 12, thorns = 30"
+        ],
+        "_skills": [
+            {
+                "name": null,
+                "desc": null,
+                "id": "base",
+                "fxCast": "parCast_move",
+                "fxHit": "parHit_base_gold",
+                "snd": "hit slash~3, miss miss~3",
+                "data": [
+                    "type = charge, atk = 40, chargeTime = 1.35",
+                    "type = charge, atk = 60, chargeTime = 1.35",
+                    "type = charge, atk = 80, chargeTime = 1.35",
+                    "type = charge, atk = 100, chargeTime = 1.35",
+                    "type = charge, atk = 160, chargeTime = 1.35"
+                ],
+                "buffs": [
+                    "objHit self endMove 2 2"
+                ]
+            },
+            {
+                "name": "嘲讽",
+                "desc": "在场时，嘲讽所有敌人，每个敌人提供{0}格挡 #$@1_3+buffLv",
+                "id": "skill_1",
+                "wikiTips": "parry",
+                "fxCast": "parCast_taunt 2",
+                "snd": "cast buff_parryAdd",
+                "castType": "objStay, aimEnemy, caster isSelf",
+                "data": [
+                    "type = buff, hitRadius = 4000, passBlock = abyss wall block"
+                ],
+                "buffs": [
+                    "taunt, objStay self parryAdd 1 1",
+                    "taunt, objStay self parryAdd 2 2",
+                    "taunt, objStay self parryAdd 4 4",
+                    "taunt, objStay self parryAdd 8 8",
+                    "taunt, objStay self parryAdd 16 16"
+                ]
+            },
+            {
+                "name": "防守反击",
+                "desc": "反击+{0}，格挡+{1} #20 10 #40 20 #80 40 #160 80 #240 120",
+                "id": "skill_2",
+                "wikiTips": "thorns parry",
+                "castType": "pass",
+                "objMod": [
+                    "thorns +20, parry +10",
+                    "thorns +40, parry +20",
+                    "thorns +80, parry +40",
+                    "thorns +160, parry +80",
+                    "thorns +240, parry +120"
+                ]
+            }
+        ],
+        "_campSkillDesc": null
+    },
+    { //易芷若
+        "_name": "易芷若",
+        "_desc": "正规军",
+        "_id": "zaku_guard_longsword",
+        "_pfb": "char",
+        "_img": "GregRes/ic_mn_26042301_.png",
+        "_cardImg": "GregRes/mn_26042301_.png",
+        "_cardBg": "blue",
+        "_tag": "unit1 guard ug",
+        "_sort": 26000,
+        "_trueName": "classGuard",
+        "_sndType": "FCS23",
+        "_snd": "+0.02|atk Weak attack~5, atkL Medium attack~5, atkSA Strong attack~5, hit Damage~5, hitL Large damage~4, die damage~5, select Choice~2, thanks Thank you~2",
+        "_showSize": 54,
+        "_colSize": 42,
+        "_data": [
+            "manaCost = 1, parryHold = 0.5, hp = 240, zoc = 480, parry = 40, thorns = 10",
+            "manaCost = 1, parryHold = 0.5, hp = 500, zoc = 480, parry = 60, thorns = 20",
+            "manaCost = 1, parryHold = 0.5, hp = 1000, zoc = 480, parry = 80, thorns = 40",
+            "manaCost = 2, parryHold = 0.5, hp = 1500, zoc = 480, parry = 100, thorns = 80",
+            "manaCost = 2, parryHold = 0.5, hp = 3000, zoc = 480, parry = 120, thorns = 120"
+        ],
+        "_skills": [
+            {
+                "name": null,
+                "desc": null,
+                "id": "base",
+                "fxCast": "parCast_move",
+                "fxHit": "parHit_base_gold",
+                "snd": "hit slash~3, miss miss~3",
+                "data": [
+                    "type = charge, atk = 20, chargeTime = 1.35",
+                    "type = charge, atk = 40, chargeTime = 1.35",
+                    "type = charge, atk = 60, chargeTime = 1.35",
+                    "type = charge, atk = 80, chargeTime = 1.35",
+                    "type = charge, atk = 120, chargeTime = 1.35"
+                ],
+                "buffs": [
+                    "objHit self endMove 2 2"
+                ]
+            },
+            {
+                "name": "混战",
+                "desc": "攻击靠近的敌人",
+                "id": "skill_1",
+                "fxCast": "parCast_move",
+                "fxHit": "parHit_base_gold",
+                "snd": "hit slash~3, miss miss~3",
+                "castType": "objMove, aimCaster, caster isEnemy, caster disSelf < 480, selfNotFrozen",
+                "data": [
+                    "type = charge, atk = 20, chargeTime = 0.1, chargeEnd = 1",
+                    "type = charge, atk = 40, chargeTime = 0.1, chargeEnd = 1",
+                    "type = charge, atk = 80, chargeTime = 0.1, chargeEnd = 1",
+                    "type = charge, atk = 160, chargeTime = 0.1, chargeEnd = 1",
+                    "type = charge, atk = 240, chargeTime = 0.1, chargeEnd = 1"
+                ],
+                "buffs": [
+                    "objHit self endMove 1 1"
+                ]
+            },
+            {
+                "name": "芷若的守护",
+                "desc": "入场和每回合开始时，为附近最近的友军+{0}格挡 #10 #20 #40 #80 #160",
+                "id": "skill_2",
+                "wikiTips": "parry",
+                "fxCast": "parCast_magic_earth",
+                "fxHit": "fx_scaleIn fx_shield Ox0.5 1 1 1 false true",
+                "snd": "cast buff_parryAdd",
+                "castType": "objStay, aimAlly:pos, caster isSelf",
+                "data": [
+                    "type = buff, trigger = 1, passBlock = wall abyss block"
+                ],
+                "buffs": [
+                    "parryAdd 20",
+                    "parryAdd 40",
+                    "parryAdd 80",
+                    "parryAdd 120",
+                    "parryAdd 260"
+                ]
+            }
+        ],
+        "_campSkillDesc": null
+    },
+    { 
+        "_name": "初级女法师",
+        "_desc": "最廉价的魔法远程单位",
+        "_id": "zaku_base_mana",
+        "_pfb": "char",
+        "_img": "GregRes/ic_npc_fs4.png",
+        "_cardImg": "GregRes/npc_fs4.png",
+        "_tag": "unit0 aoe uao",
+        "_sort": 48000,
+        "_trueName": "陆家冰女初长成",
+        "_sndType": "FCS20",
+        "_snd": "+0.02|atk Weak attack~3, atkL Medium attack~3, atkSA Strong attack~3, hit Damage~3, hitL Large damage~3, die damage~4, select Choice~2, thanks Thank you~2",
+        "_showSize": 44,
+        "_data": [
+            "manaCost = 1, hp = 24, zoc = 90",
+            "manaCost = 1, hp = 48, zoc = 90",
+            "manaCost = 1, hp = 96,  zoc = 90",
+            "manaCost = 1, hp = 144, zoc = 90",
+            "manaCost = 1, hp = 288, zoc = 90"
+        ],
+        "_skills": [
+            {
+                "id": "base",
+                "name": null,
+                "desc": null,
+                "fx": "flyDelay fly_ice 32/192 1 1 1 false true",
+                "fxHit": "parHit_base_blue",
+                "snd": "cast castIce, hit slash~3, miss missArrow~3",
+                "castType": "cast",
+                "data": [
+                    "type = castDir, passBlock=abyss, atkM=4, playTime=0.2, atkTimes=5, aimError = 0, pierce=10, flyCol=20",
+                    "type = castDir, passBlock=abyss, atkM=8, playTime=0.2, atkTimes=6, aimError = 0, pierce=10, flyCol=20",
+                    "type = castDir, passBlock=abyss, atkM=16, playTime=0.2, atkTimes=7, aimError = 0, pierce=10, flyCol=40",
+                    "type = castDir, passBlock=abyss, atkM=32, playTime=0.2, atkTimes=8, aimError = 0, pierce=10, flyCol=40",
+                    "type = castDir, passBlock=abyss, atkM=64, playTime=0.2, atkTimes=9, aimError = 0, pierce=10, flyCol=40"
+                ],
+                "exData": "posSelf randPosOff -120 120 40 120"
+            },
+            {
+                "name": "寒冰冻结",
+                "desc": "被击中3次的敌人，将陷入冻结，触发{0}次 #2 #3 #4 #5 #6",
+                "id": "skill_1",
+                "fxHit": "parCast_magic_ice",
+                "castType": "objHit, aimTarget, caster isSelf",
+                "data": [
+                    "type = buff, trigger = 2, triggerPeriod = 3",
+                    "type = buff, trigger = 3, triggerPeriod = 3",
+                    "type = buff, trigger = 4, triggerPeriod = 3",
+                    "type = buff, trigger = 5, triggerPeriod = 3",
+                    "type = buff, trigger = 6, triggerPeriod = 3"
+                ],
+                "buffs": [
+                    "frozen"
+                ]
+            }
+        ],
+        "_campSkillDesc": null
+    },
+    { //陆雪琪·II型
+        "_name": "陆雪琪·II型",
+        "_desc": "最廉价的魔法远程单位",
+        "_id": "zaku_aoe_explode",
+        "_pfb": "char",
+        "_img": "GregRes/ic_npc_fs2.png",
+        "_cardImg": "GregRes/npc_fs2.png",
+        "_cardBg": "purple",
+        "_tag": "unit1 aoe uao",
+        "_sort": 46001,
+        "_trueName": "陆家火女初长成",
+        "_sndType": "FCS20",
+        "_snd": "+0.02|atk Weak attack~3, atkL Medium attack~3, atkSA Strong attack~3, hit Damage~3, hitL Large damage~3, die damage~4, select Choice~2, thanks Thank you~2",
+        "_showSize": 44,
+        "_data": [
+            "manaCost = 1, hp = 50, zoc = 200",
+            "manaCost = 1, hp = 80, zoc = 200",
+            "manaCost = 2, hp = 130, zoc = 200",
+            "manaCost = 2, hp = 210, zoc = 200",
+            "manaCost = 3, hp = 340, zoc = 200"
+        ],
+        "_skills": [
+            {
+                "name": null,
+                "desc": null,
+                "id": "fireball",
+                "ani": "cast async col punch 0.1 20",
+                "fxCast": "parCast_magic_fire",
+                "fx": "parFly_fireball",
+                "fxHit": "parHit_magic_fire 1.35",
+                "fxEnd": "parHit_magic_fire 1.35",
+                "snd": "cast castFire, hit hitFireL",
+                "data": [
+                    "type = castDir, passBlock=abyss, atkM = 8, hitRadius=200, flyCol=60, flySpeed=1200, playTime=0.5, flySpread = 3, castAngle = 30, aimError -2",
+                    "type = castDir, passBlock=abyss, atkM = 12, hitRadius=300, flyCol=60, flySpeed=1200, playTime=0.5, atkTimes=2, flySpread = 3, castAngle = 30, aimError -3",
+                    "type = castDir, passBlock=abyss, atkM = 16, hitRadius=400, flyCol=60, flySpeed=1200, playTime=0.5, atkTimes=3, flySpread = 4, castAngle = 50, aimError -5",
+                    "type = castDir, passBlock=abyss, atkM = 24, hitRadius=500, flyCol=60, flySpeed=1200, playTime=0.5, atkTimes=4, flySpread = 4, castAngle = 50, aimError -5",
+                    "type = castDir, passBlock=abyss, atkM = 32, hitRadius=600, flyCol=60, flySpeed=1200, playTime=0.5, atkTimes=5, flySpread = 5, castAngle = 80, aimError -5"
+                ]
+            },
+            {
+                "name": "野火蔓延",
+                "desc": "火球爆炸后形成烈焰地带，持续2回合",
+                "id": "skill_1",
+                "fx": "parAoeStay_fire 1.35",
+                "fxHit": "parHit_magic_fire 0.35",
+                "snd": "hit hitFire, miss missMagic",
+                "castType": "castHit, , caster isSelf, isCfgSkill",
+                "exData": "posEvt",
+                "data": [
+                    "type = castPos, passBlock=abyss wall, atkM=6, hitRadius=160, atkTimes=-100, exDamage=2",
+                    "type = castPos, passBlock=abyss wall, atkM=12, hitRadius=160, atkTimes=-100, exDamage=2",
+                    "type = castPos, passBlock=abyss wall, atkM=24, hitRadius=160, atkTimes=-100, exDamage=2",
+                    "type = castPos, passBlock=abyss wall, atkM=48, hitRadius=160, atkTimes=-100, exDamage=2",
+                    "type = castPos, passBlock=abyss wall, atkM=96, hitRadius=160, atkTimes=-100, exDamage=2"
+                ]
+            },
+            {
+                "name": "燎原之火",
+                "desc": "在场时，每打出攻击或防御牌，该角色魔法+{0}，范围+{1} #$@0_2 $@1_2",
+                "id": "skill_2",
+                "wikiTips": "atkM hitRadius",
+                "fxHit": "parCast_magic_fire",
+                "snd": "cast castFire",
+                "castType": "cardFire, aimSelf, isCardSkill, cardTag atk def",
+                "data": [
+                    "type = buff"
+                ],
+                "buffs": [
+                    "#self atkM +1, #self hitRadius +20",
+                    "#self atkM +2, #self hitRadius +20",
+                    "#self atkM +4, #self hitRadius +20",
+                    "#self atkM +8, #self hitRadius +20",
+                    "#self atkM +16, #self hitRadius +20"
+                ]
+            }
+        ],
+        "_campSkillDesc": null
+    },
+    { //寒冰仙子·佩
+        "_name": "冰法师·佩儿",
+        "_desc": "",
+        "_id": "zaku_aoe_arcArrow",
+        "_pfb": "char",
+        "_img": "GregRes/aoe/ic_mn_00009_.png",
+        "_cardImg": "GregRes/aoe/mn_00009_.png",
+        "_cardBg": "purple",
+        "_tag": "unit1 aoe uao",
+        "_sort": 46000,
+        "_trueName": "classMage",
+        "_sndType": "FCS20",
+        "_snd": "+0.02|atk Weak attack~3, atkL Medium attack~3, atkSA Strong attack~3, hit Damage~5, hitL Large damage~5, die damage~5, select Choice~2, thanks Thank you~2",
+        "_showSize": 44,
+        "_data": [
+            "manaCost = 2, hp = 72, zoc = 90, atkM=6",
+            "manaCost = 2, hp = 144, zoc = 90, atkM=8",
+            "manaCost = 2, hp = 288, zoc = 90, atkM=12",
+            "manaCost = 2, hp = 576, zoc = 90, atkM=16",
+            "manaCost = 2, hp = 1152, zoc = 90, atkM=24"
+        ],
+        "_skills": [
+            {
+                "name": null,
+                "desc": null,
+                "id": "base",
+                "fx": "flyDelay fly_ice 32/192 1 1 1 false true",
+                "fxHit": "parHit_base_blue",
+                "snd": "cast castIce, hit slash~3, miss missArrow~3",
+                "exData": "posSelf randPosOff -120 120 40 120",
+                "data": [
+                    "type = castDir, passBlock=abyss, atkM=8, playTime=0.2, atkTimes=5, aimError = 0, pierce=10, flyCol=20, flySpread = 2, castAngle = 15",
+                    "type = castDir, passBlock=abyss, atkM=16, playTime=0.2, atkTimes=8, aimError = 0, pierce=10, flyCol=20, flySpread = 3, castAngle = 30",
+                    "type = castDir, passBlock=abyss, atkM=32, playTime=0.2, atkTimes=11, aimError = 0, pierce=10, flyCol=20, flySpread = 4, castAngle = 45",
+                    "type = castDir, passBlock=abyss, atkM=64, playTime=0.2, atkTimes=14, aimError = 0, pierce=10, flyCol=20, flySpread = 5, castAngle = 60",
+                    "type = castDir, passBlock=abyss, atkM=128, playTime=0.2, atkTimes=17, aimError = 0, pierce=10, flyCol=20, flySpread = 6, castAngle = 75"
+                ]
+            },
+            {
+                "id": "skill_1",
+                "name": "寒冰冻结",
+                "desc": "被击中3次的敌人，将陷入冻结，触发{0}次 #2 #3 #4 #5 #6",
+                "fxHit": "parCast_magic_ice",
+                "castType": "objHit, aimTarget, caster isSelf",
+                "data": [
+                    "type = buff, trigger = 2, triggerPeriod = 3",
+                    "type = buff, trigger = 3, triggerPeriod = 3",
+                    "type = buff, trigger = 4, triggerPeriod = 3",
+                    "type = buff, trigger = 5, triggerPeriod = 3",
+                    "type = buff, trigger = 6, triggerPeriod = 3"
+                ],
+                "buffs": [
+                    "frozen"
+                ]
+            },
+            {
+                "name": "冰霜之心",
+                "desc": "魔法+{0}, 必伤+{1}, +{2}%暴击 #3 1 50 #6 2 75 #12 4 100 #24 8 125 #48 16 150",
+                "id": "skill_2",
+                "wikiTips": "atkM atkMin",
+                "castType": "pass",
+                "objMod": [
+                    "atkM +3, atkMin +1, fatalPower +0.5",
+                    "atkM +6, atkMin +2, fatalPower +0.75",
+                    "atkM +12, atkMin +4, fatalPower +1.0",
+                    "atkM +24, atkMin +8, fatalPower +1.25",
+                    "atkM +48, atkMin +16, fatalPower +1.5"
+                ]
+            },
+            {
+                "name": "冰霜反噬",
+                "desc": "友军被击中时，向敌人发射冰锥",
+                "id": "skill_3",
+                "fx": "flyDelay fly_ice 32/192 1 1 1 false true",
+                "fxHit": "parHit_base_blue",
+                "snd": "cast castIce, hit slash~3, miss missArrow~3",
+                "castType": "objAtk, aimCaster, target isAlly, caster isEnemy, selfNotFrozen, skillCastType",
+                "exData": "posSelf randPosOff -120 120 40 120",
+                "data": [
+                    "type = castDir, passBlock=abyss, atkM=8, playTime=0.2, atkTimes=5, aimError = 0, pierce=10, flyCol=20, flySpread = 2, castAngle = 15",
+                    "type = castDir, passBlock=abyss, atkM=16, playTime=0.2, atkTimes=8, aimError = 0, pierce=10, flyCol=20, flySpread = 3, castAngle = 30",
+                    "type = castDir, passBlock=abyss, atkM=32, playTime=0.2, atkTimes=11, aimError = 0, pierce=10, flyCol=20, flySpread = 4, castAngle = 45",
+                    "type = castDir, passBlock=abyss, atkM=64, playTime=0.2, atkTimes=14, aimError = 0, pierce=10, flyCol=20, flySpread = 5, castAngle = 60",
+                    "type = castDir, passBlock=abyss, atkM=128, playTime=0.2, atkTimes=17, aimError = 0, pierce=10, flyCol=20, flySpread = 6, castAngle = 75"
+                ]
+            }
+        ],
+    },
+    { //陆雪琪·终末
+        "_name": "陆雪琪·终末",
+        "_desc": "",
+        "_id": "zaku_aoe_fanArrow",
+        "_pfb": "veteran",
+        "_img": "GregRes/ic_npc_fs3.png",
+        "_cardImg": "GregRes/npc_fs3.png",
+        "_cardBg": "purple",
+        "_tag": "unit2 aoe uao blessed",
+        "_sort": 44000,
+        "_trueName": "冰与火之歌",
+        "_sndType": "FCS20",
+        "_snd": "+0.02|atk Weak attack~3, atkL Medium attack~3, atkSA Strong attack~3, hit Damage~5, hitL Large damage~5, die damage~5, select Choice~2, thanks Thank you~2",
+        "_showSize": 60,
+        "_colSize": 42,
+        "_data": [
+            "manaCost = 2, hp = 60, zoc = 350, castAngle=30, flySpread=3",
+            "manaCost = 2, hp = 120, zoc = 350, castAngle=30, flySpread=3",
+            "manaCost = 3, hp = 180, zoc = 350, castAngle=30, flySpread=3",
+            "manaCost = 3, hp = 240, zoc = 350, castAngle=30, flySpread=3",
+            "manaCost = 3, hp = 300, zoc = 350, castAngle=30, flySpread=3"
+        ],
+        "_skills": [
+            {
+                "name": null,
+                "desc": null,
+                "id": "base",
+                "fxCast": "parCast_magic_light",
+                "fx": "beam_light",
+                "fxHit": "parHit_magic_fire 0.5",
+                "snd": "cast castBeam, hit hitFire",
+                "exData": "posSelf rotBeam 45 -45 1.5",
+                "hintType": "area 90 range",
+                "data": [
+                    "type = castDir, passBlock=abyss, playTime = 0.5, aimError=5, exDamage=-1",
+                    "type = castDir, passBlock=abyss, playTime = 0.5, aimError=5, exDamage=-1",
+                    "type = castDir, passBlock=abyss, playTime = 0.5, aimError=5, exDamage=-1",
+                    "type = castDir, passBlock=abyss, playTime = 0.5, aimError=5, exDamage=-1",
+                    "type = castDir, passBlock=abyss, playTime = 0.5, aimError=5, exDamage=-1"
+                ]
+            },
+            {
+                "name": "寒冰冻结",
+                "desc": "被击中3次的敌人，将陷入冻结，触发{0}次 #2 #3 #4 #5 #6",
+                "id": "skill_1",
+                "fxHit": "parCast_magic_ice",
+                "castType": "objHit, aimTarget, caster isSelf",
+                "data": [
+                    "type = buff, trigger = 2, triggerPeriod = 3",
+                    "type = buff, trigger = 3, triggerPeriod = 3",
+                    "type = buff, trigger = 4, triggerPeriod = 3",
+                    "type = buff, trigger = 5, triggerPeriod = 3",
+                    "type = buff, trigger = 6, triggerPeriod = 3"
+                ],
+                "buffs": [
+                    "frozen"
+                ]
+            },
+            {
+                "name": "强化光线",
+                "desc": "魔法+{0}，弹射+{1} #2 1 #4 2 #8 3 #16 4 #32 5",
+                "id": "skill_1",
+                "wikiTips": "atkM reflect",
+                "castType": "pass",
+                "objMod": [
+                    "atkM +2, reflect +1",
+                    "atkM +4, reflect +2",
+                    "atkM +8, reflect +3",
+                    "atkM +16, reflect +4",
+                    "atkM +32, reflect +5"
+                ]
+            }
+        ],
+        "_campSkillDesc": null
+    },
+]

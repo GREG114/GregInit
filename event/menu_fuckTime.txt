@@ -1,0 +1,85 @@
+[],
+[		
+	"bg: lastBg",
+	"char: storyChar 3 none 0.382 fade",
+	"charAni: storyChar shake 16",
+	"msg: ? 美女，陪我可好？",
+	"charAni: storyChar shake",
+    "msg: storyChar 什。。。什么......@Get shocked1/Get shocked2 ",
+    "msg: storyChar 我...最近的确窘迫了些，如果你肯给钱......",
+    "glbVal temp:msgBox = none",
+    [
+		
+		"roleHire",
+		"waitUi: ui_matBox",
+			[
+			"isRoleVal storyChar roleHire != none",
+			"msg: storyChar 那。。那就开始吧！",
+
+			"glbVal temp:showVal1 = 100",
+			{
+				"Fuck#isGlbVal temp:showVal1 >= 0":[	
+					"snd punch1",
+					"msg: ? 粗暴的享用了<storyChar>的躯体。。。",
+					"charAni: storyChar shake 16",
+					"msg: storyChar #onSellXO",	
+					"snd punch2",
+					"charAni: storyChar shake 32",
+					"msg: storyChar #onSellXO",
+					"glbVal temp:showVal1 - 33",	
+					"stay",
+				],
+				"精神控制#isGlbVal temp:showVal1 < 20":[	
+					"heal storyChar 0.2 tip",						
+					"msg: ? 趁机给<storyChar>洗脑，现在她是你的了。。。",
+					"roleJoin storyChar slave 100",
+					"snd bag",
+					"roleRobbed",
+					"waitUi: ui_reward",					
+					"relationship storyChar player - 5",
+					"charAni: storyChar shake 16",
+					"msg: storyChar ......@Weep1/Weep2",
+					"msg: storyChar 请。。请你珍惜我。。。！",
+					"dayCost",
+				],
+				"奸杀#isGlbVal temp:showVal1 < 0":[	
+					"snd punch1",
+					"msg: ? 粗暴的享用了<storyChar>的躯体。。。",
+					"charAni: storyChar shake 16",
+					"msg: storyChar .....@Large damage5",	
+					"msg: storyChar #onDuelLose",						
+					"snd punch1",
+					"charAni: storyChar shake 48",
+					"msg: storyChar .....",				
+					"roleRobbed",
+					"roleKill",						
+					"charAni: storyChar bodyFell",
+					"msg: storyChar <storyChar>的健康度跌至：<showVal1>， <storyChar>死亡...",	
+					"addItem 1Hand/2Hand/range/staff/sp/lArmor/mArmor/hArmor/robe/clothes/ring/necklace/shoe/helm:enchant2:0",
+					"dayCost"
+				],
+				"结束":[	
+					[
+						"isRoleTakeChild",
+						"msg: storyChar #onBabyTeach",
+						"roleTakeCareBaby storyChar player teach",
+					],					
+					"return",
+				]
+			},
+
+
+			"msg: storyChar #onHireOk", 
+			"msg: ? （<storyChar>临时加入队伍，30天后自动离开）", 
+			"return"
+			],
+			["isRoleVal storyChar roleHire == none", "msg: storyChar #onNoAction"],
+
+			["isRoleMoodTalkStop", "msg: storyChar #onMoodTalkStop", "dayCost"],	
+
+			"return",
+
+	],
+    "charOut: all",
+	"dayCost",
+]

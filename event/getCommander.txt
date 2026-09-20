@@ -1,0 +1,27 @@
+[],
+[
+	"bg: lastBg",
+	
+	[
+		"isGlbVal temp:battleEnd == win",
+		"char: zaku_range_shortbow/绝色指挥官 0 none 0.382 fade",	
+		"msg: ? （你赢得了战斗）",
+		
+		"charAni: 绝色指挥官 shake",
+		"msg: 绝色指挥官/ 可恶，竟然不是对手......@DuelLose",
+		"msg: 绝色指挥官/ ......",		
+		"msg: player 哼，不自量力，拿你的全部来补偿我吧！！！",		
+		
+		"msg: 绝色指挥官/ 可恶，不要啊......@DuelLose",
+
+		"showTip #ffff00ff 得到了 绝色指挥官 以及从她身上搜刮出的宝物",
+
+
+		"addItem lvMat2 20",
+		"addCard zaku_range_shortbow",
+	],
+	[
+		"isGlbVal temp:battleEnd != win",	
+		"charOut: all",
+	],
+]

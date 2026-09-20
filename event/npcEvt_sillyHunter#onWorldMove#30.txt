@@ -1,0 +1,84 @@
+[
+],
+[
+	"glbVal temp:meetGirl = nowDay+180",
+	
+	"bg: hbg_grassland",
+	
+	"char: tempChar0.girl.battleNpc|SR/陌生少女 0 none 0.2 fade",
+	"char: zaku_guard_longsword/佣兵A -480 none 0.2 fade",
+	"char: zaku_guard_longsword/佣兵B 480 none 0.2 fade",
+	
+	"msg: 陌生少女/ 喂！等等！@Call strongly1",
+	"msg: 陌生少女/ 我们正寻找一伙强盗，它们就在附近活动和抢掠。",
+	"msg: 陌生少女/ 路上有看见任何可疑的家伙吗？",
+	
+	{
+		"什么都没看见": [
+			"msg: ? （你摇摇头，表示什么都没看见）",
+			"return",
+		],
+		"说谎": [
+			"msg: ? （你装着恍然大悟，告诉对方可能去了西边）",
+			
+			"msg: 陌生少女/ 西边......@Amazed1/Amazed2",
+			"msg: 陌生少女/ 难道错过了......",
+			"msg: 陌生少女/ 感谢你的消息...所有人，都跟我来！",
+			
+			"charOut: all",
+			"msg: ? （对方急匆匆带着队伍离开了）",
+		],
+	},
+	
+	"msg: 陌生少女/ 什么都没看见吗......@Suspicious1",
+	
+	"char: zaku_guard_longsword/佣兵B 240 none 0.2",
+	"wait: 1.0",
+	"char: zaku_guard_longsword/佣兵B 480 none 0.3",
+	"msg: ? （你注意到有人在少女耳边说了些什么，气氛一下紧张起来）",
+	
+	"msg: 陌生少女/ 说起来，你们看上去很面生......@Amazed1/Amazed2",
+	"msg: 陌生少女/ 似乎并非附近的居民，是哪里来的外乡人吗？",
+	"msg: 陌生少女/ 能否请你们放下武器，和大家好好说明一下？",
+	
+	{
+		"同意": [
+			"msg: ? （你强调自己是清白的，同意解除武装）",
+			
+			"maskTween:",
+			"msg: ? （经过检查，对方也意识到了错误）",
+			"charAni: 陌生少女 jump -40",
+			"msg: 陌生少女/ 真对不起，是我们搞错了......@Apologize1/Apologize2",
+			
+			"snd bag",
+			"addItem lvMat0 10",
+			"waitUi: ui_reward",
+			
+			"msg: 陌生少女/ 请收下这些，以表示我们的歉意......",
+			"msg: 陌生少女/ 那么祝你们旅途平安，我们先离开了......",
+			"charOut: all",
+		],
+		"除非胜过我": [
+			"msg: player 那要看看，你是否有这样的实力。",
+			
+			"charAni: 陌生少女 shake",
+			"msg: 陌生少女/ 取决于实力吗！@Laugh1/Laugh2",
+			"msg: 陌生少女/ 就让我见识一下你的力量！",
+			
+			"#onBattleEnd: startStory npcEvt_sillyHunter_end",
+			
+			"toBattle goblin 0 buff tempChar0:300:-1:5~7 cmd:noPlayerDie:banHero:banUnit:noDrop forest",
+		],
+		"拒绝": [
+			"msg: ? （你不可能接受这种屈辱，也不寄希望对方没有恶意）",
+			
+			"snd sysAlert",
+			"charAni: 陌生少女 shake",
+			"msg: 陌生少女/ ！！！",
+			
+			"#onBattleEnd: startStory npcEvt_sillyHunter_end",
+			
+			"toBattle townGuard:-1 9 buff tempChar0:300:-1:5~7 cmd:noPlayerDie:noHeroDie:noUnitDie:noDrop forest",
+		],
+	},
+]

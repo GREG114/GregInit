@@ -1,0 +1,45 @@
+[
+],
+[
+	"bg: ? #000000ff",
+	"subBg: 偶遇冒险者 vbg_adventureCamp",
+
+	"msg: ? 宿营的时候，你遇见一位冒险者。\n\n对方看上去是个厉害的老手，经过一番交流，果然让你获得许多宝贵的冒险经验。\n\n一时间，大家在篝火边笑得十分愉快。",
+	
+	{
+		"请求指点·选择并升级一位佣兵#isCardCanLvUp unit":[
+			"msg: ? 你认为这是难得的机会，于是请求对方指点自己下属的战斗技巧。\n\n对方欣然同意。",
+			"snd paper",
+			"cardSelLvUp unit",
+			"waitUi: ui_selector",
+			"return",
+		],
+		
+		"比武交流·随机升级三位佣兵#isCardCanLvUp unit":[
+			"msg: ? 你认为这是难得的机会，不如以实战演练作为闲暇的娱乐。\n\n对方欣然同意，年轻气盛的佣兵们全都跃跃欲试。",
+			"cardLvUp unit 3",
+			
+			"waitUi: ui_reward",
+			"return",
+		],
+		
+		"邀请加入·花费800金币，随机获得一位老练佣兵#isItemNum gold >= 800":[
+			"msg: ? 你越发觉得对方是作为伙伴的难得人选，于是邀请他加入佣兵团。\n\n对方略微考虑一番，最后同意了你的邀请。",
+			"addItem gold -800 tip",
+			"snd paper",
+			"addCard unit1 1 0 0",
+		],
+		
+		"躺下休息":[
+			"msg: ? 你突然感觉十分困倦。\n\n向对方抱歉之后，回到自己的帐篷躺了下来。",
+			
+			"snd castHeal",
+			"heal all 0.05",
+			
+			"waitUi: ui_reward",
+			"return",
+		],
+	},
+	
+	"msg: ? 一夜过去，你们在早餐后相互告别。\n\n而后，再度踏上各自的旅途。",
+]

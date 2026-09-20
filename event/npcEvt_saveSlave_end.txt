@@ -1,0 +1,33 @@
+[],
+[
+	"char: tempChar0/陌生少女 0 none 0.382 fade",
+	"charAni: 陌生少女 shake",
+	"msg: 陌生少女/ 谢谢...谢谢你出手救下我......@Weep1/Weep2",
+	"msg: 陌生少女/ 如果没有你......",
+	"msg: 陌生少女/ 我一定会被折磨到死......",
+	
+	"msg: player 安心吧，威胁你的家伙已经不会再来了......",
+	
+	"charAni: 陌生少女 shake",
+	"msg: 陌生少女/ 我...我不知道该如何感谢......@Weep1/Weep2",
+	"msg: 陌生少女/ 今后就让我服侍你吧...我的主人......",
+	
+	{
+		"作为同伴": [
+			"roleJoin tempChar0 none 100",
+			"return",
+		],
+		"作为侍女": [
+			"roleJoin tempChar0 slave 100",
+			"return",
+		],
+	},
+	
+	"msg: player 如果你坚持......",
+	"msg: player 那就跟上来吧......",
+	
+	"char: tempChar0/陌生少女/clear",
+	"msg: tempChar0 是，主人...我是<tempChar0>......@Weep1/Weep2",
+	"msg: tempChar0 感谢你的仁慈......",
+	"relationship tempChar0 player + 60",
+]

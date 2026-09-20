@@ -1,0 +1,108 @@
+[
+	"isStayPos tag townM/townL/townH",
+	"isDaysPast > 360",
+],
+[
+	"char: tempChar0.girl.battleNpc/陌生女子 0 none 0.382 fade",
+	
+	"msg: 陌生女子/ 请问...是<player>团长吗？@Call1/Call2",
+	"msg: player 没错，有什么能帮助你？",
+	"charAni: 陌生女子 jump",
+	"msg: 陌生女子/ 太好了！竟然真的见到本人！@Joy1/Joy2/Joy3",
+	"msg: 陌生女子/ 没有比这更幸运的事了！",
+	"msg: 陌生女子/ 你可是大家口中传说的人物，就像史诗里的角色。",
+	"msg: 陌生女子/ 我是你的忠实崇拜者，能请你和我握手吗？",
+	{
+		"同意": [
+			"msg: ? （你友善握住了对方的手）",
+			"return",
+		],
+		"婉拒": [
+			"msg: player 抱歉，我还有急事要处理......",
+			"msg: player 无法在这个地方长时间停留。",
+			
+			"charAni: 陌生女子 shake",
+			"msg: 陌生女子/ 这...这样啊......@Bitter smile1/Bitter smile2",
+			"msg: 陌生女子/ 对不起，是这边打扰了......",
+			
+			"msg: ? （对方沉默无言，满眼失望的离开了）",
+		],
+	},
+	
+	"charAni: 陌生女子 jump",
+	"msg: 陌生女子/ 感觉一整年都不想洗手了！@Laugh1/Laugh2",
+	"msg: player ......",
+	
+	"msg: 陌生女子/ 其实...还有个小小请求......@Request1",
+	["isRandVal 1~100 < 50", "msg: 陌生女子/ 我的孩子<name>也很崇拜你......"],
+	"msg: 陌生女子/ 可...可以请你去我家坐坐吗......",
+	{
+		"同意": [
+			"msg: player 只是一小会儿的话......",
+			"msg: 陌生女子/ 太好了！请让我为你带路吧！@Joy1/Joy2/Joy3",
+
+			"msgHide",
+			"charOut: all",
+			[
+				"isRandVal 1~100 <= 65",
+				
+				"bg: hbg_roomCommon1 #ffffffff 1",
+				"char: tempChar0/陌生女子 0 none 0.382 fade",
+				"charAni: 陌生女子 jump",
+				"msg: 陌生女子/ <player>大人想必已经渴了吧，请尝尝我泡的茶。@Laugh1/Laugh2",
+				"msg: player ......",
+				"maskTween:",
+				
+				"msg: 陌生女子/ 我已经准备好了午餐，请<player>大人试试。@Joy1/Joy2/Joy3",
+				"msg: player ......",
+				"maskTween:",
+				
+				"msg: ? （时间在对方的热情招待下，不知不觉过去）",
+				"msg: ? （直到太阳快要下山时，你才得以离开）",
+				
+				"heal player +0.5",
+				"dayCost",
+			],
+			[
+				"skipCheck",
+			
+				"bg: hbg_roomCommon1 #ffffffff 1",
+				"char: tempChar0/陌生女子 0 none 0.382 fade",
+				"msg: 陌生女子/ <player>大人想必已经渴了，请尝尝我泡的茶。@Laugh1/Laugh2",
+				"msg: 陌生女子/ 等你品鉴过...还有特别的服务想请你......",
+				"msg: player ......",
+				"maskTween:",
+				
+				"snd crushCrystal1/crushCrystal2",
+				"maskTween: #ff0000ff 0.01 0.01",
+				"screenShake: 0.6",
+				"heal player -0.5 tip",
+				
+				"msg: player 这味道...有毒......",
+				"msg: player 你到底是什么人...做这种事......",
+				
+				"msg: 陌生女子/ 果然只是用下半身行动的家伙......@Laugh1/Laugh2",
+				"msg: 陌生女子/ 竟然也算传说中的人物，多少有点失望呢......",
+				"msg: 陌生女子/ 即便不动手...迟早也会死在别的地方......",
+				
+				"msg: player ......",
+				
+				"msg: 陌生女子/ 哎，可惜有人不想再看到你。@Amazed1/Amazed2",
+				"msg: 陌生女子/ 还是早点送你上路吧...不要怪我......",
+				
+				"#onBattleEnd: startStory townEvt_assassin_end",			
+				"toBattle goblin 0 buff tempChar0:300:-2:5~7 cmd:banHero:banUnit:reward castle",
+			]
+		],
+		
+		"婉拒": [
+			"msg: player 抱歉，我还有急事要处理......",
+			"msg: player 也许以后还有机会。",
+			
+			"msg: 陌生女子/ 明白，<player>大人。@Ok1/Ok2/Ok3",
+			"msg: 陌生女子/ 今天的我已经足够幸运和开心了！",
+			"msg: 陌生女子/ 不该因为贪心，耽误你更多时间。",
+			"msg: 陌生女子/ 那么，愿女神保佑你了！@Good bye1/Good bye2",
+		],
+	},
+]

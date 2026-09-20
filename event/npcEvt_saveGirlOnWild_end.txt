@@ -1,0 +1,42 @@
+[],
+[
+	"bg: lastBg",
+	
+	"char: tempChar0/陌生少女 0 none 0.382 fade",
+	"charAni: 陌生少女 shake",
+	"msg: 陌生少女/ 谢谢...谢谢你出手救下我......@Weep1/Weep2",
+	"msg: 陌生少女/ 如果没有你出现......",
+	"msg: ? （顺着对方目光，你看到许多商队成员的遗体）",
+	
+	"msg: player 安心吧，已经没有危险了......",
+	"msg: player 接下来，你有什么打算？",
+	
+	"charAni: 陌生少女 shake",
+	"msg: 陌生少女/ 我...我不知道......@Weep1/Weep2",
+	"msg: 陌生少女/ <name>...<nameF>...都已经......",
+	"msg: 陌生少女/ 只留下我...没有可以回去的地方了...",
+	
+	"msg: player 这样吗......",
+	
+	"char: tempChar0/陌生少女/clear",
+	"charAni: tempChar0 shake",
+	"msg: tempChar0 我是<tempChar0>，请让我追随你吧......@Weep1/Weep2",
+	"msg: tempChar0 我什么都能做的......",
+	"msg: tempChar0 请别扔下我......",
+	
+	{
+		"作为同伴": [
+			"roleJoin tempChar0 none 100",
+			"return",
+		],
+		"作为侍女": [
+			"roleJoin tempChar0 slave 100",
+			"return",
+		],
+	},
+	
+	"msg: player 那就跟上来吧......",
+	
+	"msg: tempChar0 谢谢......@Weep1/Weep2",
+	"relationship tempChar0 player + 60",
+]

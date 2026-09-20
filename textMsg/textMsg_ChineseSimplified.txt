@@ -1,0 +1,14 @@
+base onForceXO: 放...放开我......@Large damage4/@Large damage5 | 为什么...要做这样的事......@Large damage4/@Large damage5
+base onForceXO: 求...求求你......@Large damage4/@Large damage5 | 放过...放过我吧......@Large damage4/@Large damage5
+base onForceXO: 被...被做出这种事......@Large damage4/@Large damage5 | 我已经没有未来了......@Large damage4/@Large damage5
+
+base adventurer_happy: 今天去哪霍霍？@Laugh1/Laugh2 | 让我们一起加油吧！
+base adventurer_happy: 我们去钻小树林吧？@Laugh1/Laugh2 | 迫不及待了啊我！
+base adventurer_questClear: 只要我们一起出马......@Victory1/Victory2 | 没有什么是搞不定的！
+base adventurer_questClear: 这次任务差不多结束了......@Victory1/Victory2 | 下一次又要等到什么时候呢？
+
+base onSellXO: 啊!! 。。。不！！@Large damage5
+base onSellXO: 呀。。好厉害。。好疼。。。爽啊@Large damage5/Large damage4/Large damage3
+base onSellXO: 要！！。。。要死了！！@Large damage5/@Large damage4/@Large damage3
+
+hero_raicys onKillMon: 如果有爆破弹药的话......@Discover1 | 想必扫除会更快。

@@ -1,0 +1,10 @@
+[
+    {
+        "_name": "石匠",
+        "_desc": "每月生产[粗糙石块]x10",
+        "_id": "npcProduct_crystal2",
+        "_tag": "npc0",
+        "_weight": 1000,
+        "_exData": "product stone0 10"
+    }
+]

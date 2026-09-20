@@ -1,0 +1,27 @@
+[
+	"isGlbVal game:superAgent == 1",
+	"isStayPos tag townM/townL/townH"
+],
+[
+	"char: unit_range_king/超级女特工 3",
+
+	"charAni: 超级女特工 shake",
+	"msg: 超级女特工/ 谢谢...谢谢你出手救下我......@Weep1/Weep2",
+	"msg: 超级女特工/ 如果没有你......",
+	"msg: 超级女特工/ 我一定会被折磨到死......",
+	
+	"msg: player 安心吧，威胁你的家伙已经不会再来了......",
+	
+	"charAni: 超级女特工 shake",
+	"msg: 超级女特工/ 我...我不知道该如何感谢......@Laugh1/Laugh2",
+	"msg: 超级女特工/ 今后就让我服侍你吧...我的主人......",
+	
+
+	"msg: player 如果你坚持......",
+	"msg: player 那就跟上来吧......",
+	
+	"msg: 超级女特工/ 是，主人...@Ok1/Ok2",
+	"msg: 超级女特工/ 感谢你的仁慈......",
+	"addCard unit_range_king",
+	"glbVal game:superAgent = 0"
+]

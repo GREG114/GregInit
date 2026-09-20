@@ -1,0 +1,56 @@
+[
+],
+[
+	"glbVal temp:meetGirl = nowDay+360",
+	
+	"snd sysAlert",
+	"bg: hbg_grassland",
+	
+	"msg: ? （你远远撞见一场战斗）",
+	"char: tempChar0.girl.commonNpc|SR/陌生少女 0 none 0.382 fade",
+	"charAni: 陌生少女 shake",
+	"msg: 陌生少女/ 呀！！！@Damage1/Damage2/Damage3/Damage4/Damage5",
+	
+	"char: storyMon1/mon1 704 0.2",
+	"char: storyMon/mon 256 0.2",
+	
+	"snd chaos_hitL1/chaos_hitL2",
+	"snd chaos_hitL1/chaos_hitL2",
+	"snd chaos_hitL1/chaos_hitL2",
+	"charAni: mon shake 32",
+	"wait: 0.1",
+	"snd slash1/slash2/slash3",
+	"fx: parHit_base_red 5 | 80 -160",
+	"wait: 0.1",
+				
+	"char: tempChar0.girl/陌生少女 -384",
+	"msg: 陌生少女/ 好痛......@Damage1/Damage2/Damage3/Damage4/Damage5",
+	
+	"msg: ? （一名少女在大量怪物围攻下岌岌可危）",
+	"msg: ? （若无意外，其结果必定是被怪物杀死或捉住）",
+	
+	{
+		"出手": [
+			"snd sysAlert",
+			"msg: ? （既然被你遇见，没有视而不见的理由）",
+			
+			"#onBattleEnd: isGlbVal temp:battleEnd == win | townRelation range:480 +10 tip",
+			"#onBattleEnd: isGlbVal temp:battleEnd == win | startStory npcEvt_saveGirlOnWild_end",
+			
+			"toBattle troop:eliteGrp 9 buff none cmd:reward forest",
+		],
+		"避开": [
+			"msg: ? （你不想让自己人陷入多余的麻烦）",
+			
+			"charAni: 陌生少女 shake",
+			"msg: 陌生少女/ 不要......@DuelLose",
+			"charAni: 陌生少女 bodyFell -1080 0.382 noWait",
+			"wait: 0.275",
+			"snd bodyFell",
+			
+			"msg: ? （少女很快就支持不住倒下）",
+			"msg: ? （你悄然离开现场）",
+			"msg: ? （至于对方命运会如何，那是由诸神来决定的）",
+		],
+	},
+]

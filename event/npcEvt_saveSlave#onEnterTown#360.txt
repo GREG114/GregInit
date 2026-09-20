@@ -1,0 +1,104 @@
+[
+	"isStayPos tag townM/townL/townH",
+],
+[	
+	"msg: ? （突然间，一个人影扑进你怀里）",
+	
+	"char: tempChar0.girl.commonNpc|SR/陌生少女 3",
+	"snd punch1",
+	"charAni: 陌生少女 shake",
+	"msg: 陌生少女/ 求求你，救救我......@Weep1/Weep2",
+	
+	"char: npc_badNoble/贵族 384",
+	"char: tempChar0/陌生少女 -384",
+	
+	"charAni: 贵族 shake",
+	"msg: 贵族/ 该死的，给我站住！",
+	"msg: 贵族/ 这卑贱的家伙，竟然趁人不注意逃走！",
+	"msg: 贵族/ 等下抓到你，我会让你知道胆敢违抗我的后果！",
+	
+	"charAni: 陌生少女 shake",
+	"msg: 陌生少女/ 不...不要......@Weep1/Weep2",
+	"msg: 陌生少女/ 佣兵大人...求求你救救我......",
+	"msg: 陌生少女/ 别把我交给那个恶魔...我什么都愿意为你做......",
+	"msg: ? （少女体力虚弱，只以祈求的目光望着你）",
+	"msg: player ......",
+	
+	"charAni: 贵族 shake",
+	"msg: 贵族/ 哼，区区佣兵也想阻挡本男爵吗！",
+	"msg: 贵族/ 她是我的财产！我的！",
+	"msg: 贵族/ 不想死的话，就赶紧把本男爵的奴隶交出来！",
+	"msg: 贵族/ 抢夺贵族私产，可是处以极刑的重罪！",
+	
+	{
+		"买下": [
+			"msg: player 可以的话，能否让我买下她。",
+			"msg: player 我愿意支付让你足够满意的数额。",
+			
+			"charAni: 贵族 shake",
+			"msg: 贵族/ 哼，你这种穷鬼也支付得起吗？",
+			"msg: 贵族/ 1000金币.....",
+			"msg: 贵族/ 不...3000金币......",
+			"msg: 贵族/ 只要拿得出3000金币，这种货色也不是不能给你。",
+			
+			{
+				"同意#isItemNum gold >= 3000": [
+					"snd coins1/coins2/coins3",
+					"addItem gold -3000 tip",
+					
+					"charAni: 贵族 shake",
+					"msg: 贵族/ 啧...居然真有这么多钱......",
+					"msg: 贵族/ 该死的逃奴，算是便宜你了！",
+					"msg: 贵族/ 哼！都给我本男爵滚开！",
+					
+					"charOut: all",
+					
+					"appendStory npcEvt_saveSlave_end",
+				],
+				"拒绝": [
+					"snd sysAlert",
+
+					"charAni: 贵族 shake",
+					"msg: 贵族/ 竟...竟敢耍我......",
+					"msg: 贵族/ 给我到冥河去后悔吧！",
+					
+					"townRelation stayTown -50 tip",
+					
+					"#onBattleEnd: isGlbVal temp:battleEnd == win | startStory npcEvt_saveSlave_end",
+					"toBattle townGuard:-1 townLv buff mon_badNoble cmd:noDrop castle",
+				],
+			},
+		],
+		"拔剑": [
+			"snd sysAlert",
+			"msg: ? （看见对方那高高在上的臭脸，你只是默默拔出剑刃）",
+			
+			"charAni: 贵族 shake",
+			"msg: 贵族/ ！！！",
+			"msg: 贵族/ 卫兵！卫兵！",
+			
+			"townRelation stayTown -20 tip",
+			
+			"#onBattleEnd: isGlbVal temp:battleEnd == win | startStory npcEvt_saveSlave_end",
+			"toBattle townGuard:-1 townLv buff npc_mb9 cmd:noDrop castle",
+		],
+		"交出": [
+			"msg: ? （你不想卷入无谓的纷争，将少女交了出去）",
+			
+			"charAni: 陌生少女 shake",
+			"msg: 陌生少女/ 不...不要这样......@Weep1/Weep2",
+			
+			"charAni: 贵族 shake",
+			"msg: 贵族/ 哼，算你聪明！",
+			"msg: 贵族/ 胆敢反抗贵族的蠢货，绝对活不到今晚日落！",
+			"msg: 贵族/ 给我过来吧，你这个贱货！",
+			
+			"charAni: 陌生少女 shake",
+			"msg: 陌生少女/ 神啊...请救救我......@Weep1/Weep2",
+			
+			"charOut: all",
+			
+			"msg: ? （你冷漠看着少女被贵族粗暴的拖走了）",
+		],
+	},
+]

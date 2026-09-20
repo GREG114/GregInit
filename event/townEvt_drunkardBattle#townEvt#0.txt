@@ -1,0 +1,42 @@
+[],
+[
+	"char: npc_bandit3/喝醉的酒鬼",
+	"snd punch1",
+	"charAni: 喝醉的酒鬼 shake",
+	"char: npc_mb1/侍女A 480 none 0.2 fade",
+	"char: npc_mb2/侍女A -480 none 0.2 fade",
+	
+	"snd humanStr_hit2",
+	"msg: 喝醉的酒鬼/ ！！！",
+	"snd bodyFell",
+	"msg: ? （你突然被撞了一下，對方摔在地上滿身酒氣）",
+	
+	"charAni: 喝醉的酒鬼 shake",
+	"msg: 喝醉的酒鬼/ 什么東西，敢撞你大爺！",
+	"charAni: 喝醉的酒鬼 shake",
+	"msg: 喝醉的酒鬼/ 趕緊給我滾出來跪下道歉！",
+	"msg: 喝醉的酒鬼/ 不然的話......",
+	"charAni: 喝醉的酒鬼 shake",
+	"msg: 喝醉的酒鬼/ 你們可以有幸體會被自己腸子吊死！",
+	{
+		"賠錢道歉#isItemNum gold >= 3000": [
+			"snd coins1/coins2/coins3",
+			"addItem gold -3000 tip",
+			"relationship townNpc:-30:100 player - 10",
+			
+			"msg: 喝醉的酒鬼/ 哈哈哈，是個懂事的聰明人......",
+			"msg: 喝醉的酒鬼/ 記得以后給我好好看路......",
+			"msg: 喝醉的酒鬼/ 要不是本大爺好說話，你現在已經躺在郊外被野狗啃了......",
+		],
+		"拒絕": [
+			"charAni: 喝醉的酒鬼 shake",
+			"msg: 喝醉的酒鬼/ 混蛋，竟敢瞧不起你大爺！",
+			"charAni: 喝醉的酒鬼 shake",
+			"msg: 喝醉的酒鬼/ 姑娘们，上！",
+
+			"snd sysAlert",
+				
+			"toBattle npc_mb5:-1/npc_mb2:-1 1 buff npc_mb9:-1 cmd:reward castle",
+		],
+	},
+]

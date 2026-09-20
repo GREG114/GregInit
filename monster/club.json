@@ -1,0 +1,521 @@
+[
+        { //绝色指挥官
+        "_name": "绝色指挥官",
+        "_desc": "",
+        "_id": "npc_commander_01",
+        "_img": "GregRes/ic_mn_00001.png",
+        "_cardImg": "GregRes/mn_00001.png",
+        "_cardBg": "green",
+        "_showSize": 44,
+        "_tag": "bandit range",
+        "_powerCost": 3,
+        "_trueName": "精心培养的女特工",
+        "_sndType": "FCS23",
+        "_snd": "+0.02|atk Weak attack~5, atkL Medium attack~5, atkSA Strong attack~5, hit Damage~5, hitL Large damage~4, die damage~5, select Choice~2, thanks Thank you~2",
+        "_data": [
+            "manaCost = 1, hp = 80, zoc = 400,aimError=-99",
+            "manaCost = 1, hp = 160, zoc = 600,aimError=-99",
+            "manaCost = 1, hp = 320, zoc = 600,aimError=-99",
+            "manaCost = 1, hp = 640, zoc = 800,aimError=-99",
+            "manaCost = 1, hp = 1280, zoc = 800,aimError=-99"
+        ],
+        "_skills": [
+            {
+                "name": null,
+                "desc": null,
+                "id": "manaGun",
+                "ani": "cast async col punch 0.1 -30",
+                "fxCast": "parCast_firearm_gold 2",
+                "fx": "parFly_bullet_gold",
+                "fxHit": "parHit_base_gold 0.6",
+                "snd": "cast firearm, hit hitFirearm, miss missBullet~3",
+                "data": [
+                    "type = castDir, passBlock=abyss, atk=2, playTime=0.3, flySpeed = 6400",
+                    "type = castDir, passBlock=abyss, atk=4, playTime=0.3, flySpeed = 6400",
+                    "type = castDir, passBlock=abyss, atk=8, playTime=0.3, flySpeed = 6400",
+                    "type = castDir, passBlock=abyss, atk=16, playTime=0.3, flySpeed = 6400",
+                    "type = castDir, passBlock=abyss, atk=32, playTime=0.3, flySpeed = 6400"
+                ]
+            }
+        ],
+        "_campSkillDesc": null
+    },
+    { //迎宾少女·佩儿
+        "_id": "npc_mb1",
+        "_name": "迎宾少女·佩儿",
+        "_desc": "???",
+        "_trueName": "精心调教出的少女",
+        "_img": "GregRes/club/ic_mn_00003_.png",
+        "_cardImg": "GregRes/club/mn_00003_.png",
+        "_snd": "hit Damage~4, hitL Large damage~3, die Large damage~4",
+        "_sndType": "FCS20",
+        "_showSize": 45,
+        "_colSize": 44,
+        "_powerCost": 3,
+        "_tag": "bandit melee",
+        "_data": [
+            "hp = 90, randAtk = 8, parry = 8",
+            "hp = 180, randAtk = 16, parry = 16",
+            "hp = 360, randAtk = 32, parry = 32",
+            "hp = 720, randAtk = 64, parry = 64",
+            "hp = 980, randAtk = 64, parry = 64"
+        ],
+        "_skills": [
+            {
+                "name": null,
+                "desc": null,
+                "id": "base",
+                "fxCast": "parCast_move",
+                "fxHit": "parHit_base_gold",
+                "snd": "hit slash~3, miss miss~3",
+                "data": [
+                    "type = charge, atk = 3, chargeSpeed = 1200, chargeEnd = 1.5",
+                    "type = charge, atk = 6, chargeSpeed = 1200, chargeEnd = 1.5",
+                    "type = charge, atk = 12, chargeSpeed = 1200, chargeEnd = 1.5",
+                    "type = charge, atk = 24, chargeSpeed = 1200, chargeEnd = 1.5",
+                    "type = charge, atk = 48, chargeSpeed = 1200, chargeEnd = 1.5"
+                ],
+                "buffs": [
+                    "objHit self endMove 1 2"
+                ]
+            },
+            {
+                "name": "咒骂",
+                "desc": "被击中时，对攻击者施加诅咒伤害",
+                "id": "skill_1",
+                "fxHit": "parHit_blood",
+                "snd": "cast castBlood",
+                "castType": "objHit, aimCaster, target isSelf, caster isEnemy",
+                "data": [
+                    "type = buff"
+                ],
+                "buffs": [
+                    "hpDec 2 2",
+                    "hpDec 4 4",
+                    "hpDec 8 8",
+                    "hpDec 9 9",
+                    "hpDec 12 12"
+                ]
+            }
+        ],
+        "_ai": [
+            "rand 65"
+        ],
+        "_campSkillDesc": null
+    },
+    { //迎宾少女·玉书
+        "_id": "npc_mb2",
+        "_name": "迎宾少女·玉书",
+        "_desc": "???",
+        "_trueName": "精心调教出的少女",
+        "_img": "GregRes/club/ic_mn_00002_.png",
+        "_cardImg": "GregRes/club/mn_00002_.png",
+        "_snd": "hit Damage~4, hitL Large damage~3, die Large damage~4",
+        "_sndType": "FCS20",
+        "_showSize": 50,
+        "_colSize": 44,
+        "_powerCost": 2,
+        "_tag": "bandit melee",
+        "_data": [
+            "hp = 45, randAtk = 4, parry = 4",
+            "hp = 90, randAtk = 8, parry = 8",
+            "hp = 180, randAtk = 16, parry = 16",
+            "hp = 360, randAtk = 32, parry = 32",
+            "hp = 720, randAtk = 64, parry = 64"
+        ],
+        "_skills": [
+            {
+                "name": null,
+                "desc": null,
+                "id": "base",
+                "fxCast": "parCast_move",
+                "fxHit": "parHit_base_gold",
+                "snd": "hit slash~3, miss miss~3",
+                "data": [
+                    "type = charge, atk = 1, chargeSpeed = 1200, chargeEnd = 1.5",
+                    "type = charge, atk = 2, chargeSpeed = 1200, chargeEnd = 1.5",
+                    "type = charge, atk = 4, chargeSpeed = 1200, chargeEnd = 1.5",
+                    "type = charge, atk = 8, chargeSpeed = 1200, chargeEnd = 1.5",
+                    "type = charge, atk = 16, chargeSpeed = 1200, chargeEnd = 1.5"
+                ],
+                "buffs": [
+                    "objHit self endMove 1 2"
+                ]
+            },
+            {
+                "name": "搂搂抱抱",
+                "desc": "反击+{0} #3 #6 #12 #24 #48",
+                "id": "skill_1",
+                "castType": "pass",
+                "objMod": [
+                    "thorns +3",
+                    "thorns +6",
+                    "thorns +12",
+                    "thorns +24",
+                    "thorns +48"
+                ]
+            }
+        ],
+        "_ai": [
+            "rand 65"
+        ],
+        "_campSkillDesc": null
+    },
+    { //女哨兵·芷若
+        "_id": "npc_mb3",
+        "_name": "女哨兵·芷若",
+        "_desc": "???",
+        "_trueName": "精心调教出的少女",
+        "_img": "GregRes/club/ic_mn_00005_.png",
+        "_cardImg": "GregRes/club/mn_00005_.png",
+        "_snd": "hit Damage~4, hitL Large damage~3, die Large damage~4",
+        "_sndType": "FCS20",
+        "_showSize": 60,
+        "_colSize": 60,
+        "_powerCost": 2,
+        "_tag": "bandit range",
+        "_data": [
+            "hp = 40, randAtk = 4",
+            "hp = 60, randAtk = 8",
+            "hp = 80, randAtk = 16",
+            "hp = 120, randAtk = 32",
+            "hp = 240, randAtk = 64"
+        ],
+        "_skills": [
+            {
+                "name": null,
+                "desc": null,
+                "id": "base",
+                "fx": "fly fly_arrow 16/96 1 1 1 false true #ffff20ff",
+                "fxHit": "parHit_base_gold 0.5",
+                "snd": "cast bow~3, hit pierce~3, miss missArrow~3",
+                "data": [
+                    "type = castDir, passBlock=abyss, atk=3, playTime=0.5, atkTimes=3, aimError = 7.5",
+                    "type = castDir, passBlock=abyss, atk=6, playTime=0.5, atkTimes=3, aimError = 7.5",
+                    "type = castDir, passBlock=abyss, atk=12, playTime=0.5, atkTimes=3, aimError = 7.5",
+                    "type = castDir, passBlock=abyss, atk=24, playTime=0.5, atkTimes=3, aimError = 7.5",
+                    "type = castDir, passBlock=abyss, atk=48, playTime=0.5, atkTimes=3, aimError = 7.5"
+                ]
+            },
+            {
+                "name": "少女强弓",
+                "desc": "穿甲+{0}% #30 #35 #40 #45 #50",
+                "id": "skill_1",
+                "castType": "pass",
+                "objMod": [
+                    "armorPierce +0.3",
+                    "armorPierce +0.35",
+                    "armorPierce +0.4",
+                    "armorPierce +0.45",
+                    "armorPierce +0.5"
+                ]
+            }
+        ],
+        "_ai": [
+            "rand 75"
+        ],
+        "_campSkillDesc": null
+    },
+    { //精英女保安·娜娜
+        "_id": "npc_mb4",
+        "_name": "精英女保安·娜娜",
+        "_desc": "???",
+        "_trueName": "卖艺不卖身的女刺客",
+        "_img": "GregRes/club/ic_mn_00007_.png",
+        "_cardImg": "GregRes/club/mn_00007_.png",
+        "_snd": "hit Damage~4, hitL Large damage~3, die Large damage~4",
+        "_sndType": "FCS20",
+        "_showSize": 75,
+        "_colSize": 70,
+        "_powerCost": 3,
+        "_tag": "bandit elite melee",
+        "_data": [
+            "hp = 120, randAtk = 12, parry = 6, atkMin = 2",
+            "hp = 140, randAtk = 24, parry = 12, atkMin = 4",
+            "hp = 180, randAtk = 48, parry = 24, atkMin = 8",
+            "hp = 600, randAtk = 96, parry = 48, atkMin = 16",
+            "hp = 900, randAtk = 96, parry = 48, atkMin = 16"
+        ],
+        "_skills": [
+            {
+                "name": null,
+                "desc": null,
+                "id": "base",
+                "fxCast": "parCast_move",
+                "fxHit": "parHit_base_gold",
+                "snd": "hit slash~3, miss miss~3",
+                "data": [
+                    "type = charge, atk = 2, chargeSpeed = 1200, chargeEnd = 2",
+                    "type = charge, atk = 4, chargeSpeed = 1200, chargeEnd = 2",
+                    "type = charge, atk = 8, chargeSpeed = 1200, chargeEnd = 2",
+                    "type = charge, atk = 16, chargeSpeed = 1200, chargeEnd = 2",
+                    "type = charge, atk = 32, chargeSpeed = 1200, chargeEnd = 2"
+                ]
+            },
+            {
+                "name": "嗜血",
+                "desc": "行动结束时攻击永久+{0} #1 #2 #4 #8 #16",
+                "id": "skill_1",
+                "castType": "objStop, aimSelf, caster isSelf, skillCastType",
+                "data": [
+                    "type = buff"
+                ],
+                "buffs": [
+                    "#self atk +1 keep",
+                    "#self atk +2 keep",
+                    "#self atk +3 keep",
+                    "#self atk +4 keep",
+                    "#self atk +5 keep"
+                ]
+            },
+            {
+                "name": "反击回旋",
+                "desc": "被击中时向攻击者短距移动，并发动回旋斩",
+                "id": "skill_2",
+                "fxCast": "parCast_move",
+                "castType": "objHit, aimCaster, target isSelf, caster isEnemy, selfNotFrozen",
+                "data": [
+                    "type = charge, pierce = 1, atk = -10000, atkX = -10, atkMin = -10000, chargeSpeed = 1200, chargeTime = 0.1, chargeEnd = 1"
+                ],
+                "buffs": [
+                    "objHit self endMove 1 1.5"
+                ]
+            },
+            {
+                "name": null,
+                "desc": null,
+                "id": "skill_2_sub",
+                "tag": "melee sub",
+                "fx": "aoe_slashCircle gfx_slashCircle Ox1 1 1 1 false true #ffffdfff",
+                "fxHit": "parHit_base_gold",
+                "snd": "cast castCircleSlash, hit slash~3, miss miss~3",
+                "castType": "objMove, aimSelf, caster isSelf, isId skill_2",
+                "data": [
+                    "type = castPos, atk = -3, hitRadius = 120, playTime = 0.2",
+                    "type = castPos, atk = -6, hitRadius = 120, playTime = 0.2",
+                    "type = castPos, atk = -12, hitRadius = 120, playTime = 0.2",
+                    "type = castPos, atk = -24, hitRadius = 120, playTime = 0.2",
+                    "type = castPos, atk = -48, hitRadius = 120, playTime = 0.2"
+                ]
+            }
+        ],
+        "_ai": [
+            "rand 65"
+        ],
+        "_campSkillDesc": null
+    },
+    { //精英女刺客·芷若
+        "_id": "npc_mb5",
+        "_name": "精英女刺客·芷若",
+        "_desc": "???",
+        "_trueName": "卖艺不卖身的女刺客",
+        "_img": "GregRes/club/ic_mn_00005_.png",
+        "_cardImg": "GregRes/club/mn_00005_.png",
+        "_snd": "hit Damage~4, hitL Large damage~3, die Large damage~4",
+        "_sndType": "FCS20",
+        "_showSize": 75,
+        "_colSize": 70,
+        "_powerCost": 3,
+        "_tag": "bandit elite range",
+        "_data": [
+            "hp = 40, randAtk = 6, atkMin = 1",
+            "hp = 80, randAtk = 12, atkMin = 2",
+            "hp = 160, randAtk = 24, atkMin = 4",
+            "hp = 320, randAtk = 48, atkMin = 8",
+            "hp = 480, randAtk = 96, atkMin = 16"
+        ],
+        "_skills": [
+            {
+                "name": null,
+                "desc": null,
+                "id": "base",
+                "ani": "cast async col punch 0.1 20",
+                "fx": "fly fly_arrow 16/96x2 1 1 1 false true #ffff20ff",
+                "fxHit": "parHit_base_gold",
+                "snd": "cast swingH~3, hit pierce~3, miss missArrow~3",
+                "data": [
+                    "type = castDir, passBlock=abyss, atk=3, playTime=0.5, atkTimes=3, aimError = 7.5",
+                    "type = castDir, passBlock=abyss, atk=6, playTime=0.5, atkTimes=3, aimError = 7.5",
+                    "type = castDir, passBlock=abyss, atk=12, playTime=0.5, atkTimes=3, aimError = 7.5",
+                    "type = castDir, passBlock=abyss, atk=24, playTime=0.5, atkTimes=3, aimError = 7.5",
+                    "type = castDir, passBlock=abyss, atk=48, playTime=0.5, atkTimes=3, aimError = 7.5"
+                ]
+            },
+            {
+                "name": "简易陷阱",
+                "desc": "回合开始，在周围布下9个陷阱",
+                "id": "skill_1",
+                "tag": "trap",
+                "fx": "trap fx_trap Ox0.75",
+                "fxHit": "parHit_base_gold",
+                "snd": "hit slash~3, miss miss~3",
+                "castType": "newTurn, aimSelf",
+                "exData": "posSelf rand 160 480 checkBlock",
+                "data": [
+                    "type = castPos, passBlock=abyss wall, atkDecay=1, atk=-10000, hitRadius=30, playTime = 0.1, atkTimes=9"
+                ],
+                "buffs": [
+                    "objHit target endMove 2 2"
+                ]
+            },
+            {
+                "name": "捕杀猎物",
+                "desc": "向触发陷阱的敌军投掷标枪",
+                "id": "skill_2",
+                "ani": "cast async col punch 0.1 20",
+                "fx": "fly fly_arrow 16/96x2 1 1 1 false true #ffff20ff",
+                "fxHit": "parHit_base_gold",
+                "snd": "cast swingH~3, hit pierce~3, miss missArrow~3",
+                "castType": "objHit, aimTarget, target isEnemy, skillTag trap, selfNotFrozen",
+                "data": [
+                    "type = castDir, passBlock=abyss, atk=1, playTime=0.5, atkTimes=1, aimError = 7.5",
+                    "type = castDir, passBlock=abyss, atk=2, playTime=0.5, atkTimes=1, aimError = 7.5",
+                    "type = castDir, passBlock=abyss, atk=4, playTime=0.5, atkTimes=1, aimError = 7.5",
+                    "type = castDir, passBlock=abyss, atk=8, playTime=0.5, atkTimes=1, aimError = 7.5",
+                    "type = castDir, passBlock=abyss, atk=16, playTime=0.5, atkTimes=1, aimError = 7.5"
+                ]
+            }
+        ],
+        "_ai": [
+            "rand 75"
+        ],
+        "_campSkillDesc": null
+    },
+    { //夜店副总裁·芷若
+        "_id": "npc_mb8",
+        "_name": "夜店副总裁·芷若",
+        "_desc": "???",
+        "_trueName": "出淤泥而不染的梦中女神",
+        "_img": "GregRes/ic_npc_mb11.png",
+        "_cardImg": "GregRes/npc_mb11.png",
+        "_snd": "hit Damage~5, hitL Large damage~5, die Large damage~5",
+        "_sndType": "FCS21",
+        "_showSize": 88,
+        "_colSize": 74,
+        "_powerCost": 4,
+        "_tag": "bandit elite range",
+        "_data": [
+            "hp = 80, randAtkM = 3, atkMin = 1",
+            "hp = 120, randAtkM = 6, atkMin = 2",
+            "hp = 240, randAtkM = 12, atkMin = 4",
+            "hp = 960, randAtkM = 24, atkMin = 8",
+            "hp = 1600, randAtkM = 48, atkMin = 16"
+        ],
+        "_skills": [
+            {
+                "name": null,
+                "desc": null,
+                "id": "base",
+                "fx": "parFlyPara_fireball 2",
+                "fxEnd": "parAoe_cannonExplode 2",
+                "snd": "cast castGernade, hit cannonExplode",
+                "castType": "cast, aimEnemy",
+                "data": [
+                    "type=castPos, passBlock=abyss wall block, atkM=4, atkTimes = 3, playTime=0.2, hitRadius=160, aimError=320",
+                    "type=castPos, passBlock=abyss wall block, atkM=8, atkTimes = 3, playTime=0.2, hitRadius=160, aimError=320",
+                    "type=castPos, passBlock=abyss wall block, atkM=16, atkTimes = 3, playTime=0.2, hitRadius=160, aimError=320",
+                    "type=castPos, passBlock=abyss wall block, atkM=32, atkTimes = 3, playTime=0.2, hitRadius=160, aimError=320",
+                    "type=castPos, passBlock=abyss wall block, atkM=64, atkTimes = 3, playTime=0.2, hitRadius=160, aimError=320"
+                ]
+            },
+            {
+                "name": "殉爆",
+                "desc": "死亡时发生大爆炸",
+                "id": "skill_1",
+                "tag": "fixedSkillData",
+                "fx": "parAoe_cannonExplode 2",
+                "snd": "cast cannonExplode",
+                "castType": "objKill, aimSelf, target isSelf",
+                "exData": "posSelf rand 0 160",
+                "data": [
+                    "type = castPos, atkM=5, atkTimes = 3, playTime=0.2, hitRadius=160, trigger=1",
+                    "type = castPos, atkM=10, atkTimes = 3, playTime=0.2, hitRadius=160, trigger=1",
+                    "type = castPos, atkM=20, atkTimes = 3, playTime=0.2, hitRadius=160, trigger=1",
+                    "type = castPos, atkM=40, atkTimes = 3, playTime=0.2, hitRadius=160, trigger=1",
+                    "type = castPos, atkM=80, atkTimes = 3, playTime=0.2, hitRadius=160, trigger=1"
+                ]
+            },
+            {
+                "name": "爆炸冲击",
+                "desc": "{0}%几率使击中的敌人眩晕 #30 #35 #40 #45 #50",
+                "id": "skill_2",
+                "castType": "objHit, aimTarget, caster isSelf, target isEnemy",
+                "data": [
+                    "type = buff, buffPierce = 0.3",
+                    "type = buff, buffPierce = 0.35",
+                    "type = buff, buffPierce = 0.4",
+                    "type = buff, buffPierce = 0.45",
+                    "type = buff, buffPierce = 0.5"
+                ],
+                "buffs": [
+                    "faint 1 0 2"
+                ]
+            }
+        ],
+        "_ai": [
+            "rand 65"
+        ],
+        "_campSkillDesc": null
+    },
+    { //夜店女王
+        "_id": "npc_mb9",
+        "_name": "夜店女王",
+        "_desc": "???",
+        "_trueName": "花魁",
+        "_img": "GregRes/ic_npc_mb11.png",
+        "_cardImg": "GregRes/npc_mb11.png",   
+        "_showSize": 98,
+        "_colSize": 94,
+        "_powerCost": 3,
+        "_tag": "elite range",
+        "_sndType": "FCS25",
+        "_snd": "+0.02|atk Weak attack~5, atkL Medium attack~5, atkSA Strong attack~5, hit Damage~5, hitL Large damage~4, die damage~5, select Choice~2, thanks Thank you~2",
+        "_data": [
+            "hp = 120, randAtkM = 3, atkMin = 1",
+            "hp = 240, randAtkM = 6, atkMin = 2",
+            "hp = 480, randAtkM = 12, atkMin = 3",
+            "hp = 1600, randAtkM = 24, atkMin = 4",
+            "hp = 3200, randAtkM = 48, atkMin = 5"
+        ],
+        "_skills": [
+            {
+                "name": null,
+                "desc": null,
+                "id": "manaGun",
+                "ani": "cast async col punch 0.08 -10",
+                "fxCast": "parCast_firearm_gold 2",
+                "fx": "parFly_bullet_gold",
+                "fxHit": "parHit_base_gold 0.6",
+                "snd": "cast castMachineGun, hit hitFirearm, miss missBullet~3",
+                "data": [
+                    "type = castDir, passBlock = abyss, zoc = 400, playTime=0.1, flySpeed = 6400",
+                    "type = castDir, passBlock = abyss, zoc = 400, playTime=0.1, flySpeed = 6400",
+                    "type = castDir, passBlock = abyss, zoc = 400,  playTime=0.1, flySpeed = 6400",
+                    "type = castDir, passBlock = abyss, zoc = 400,  playTime=0.1, flySpeed = 6400",
+                    "type = castDir, passBlock = abyss, zoc = 400,  playTime=0.1, flySpeed = 6400"
+                ]
+            },
+            {
+                "ani": "cast async col punch 0.08 -10",
+                "fx": "parFly_bullet_gold",
+                "fxHit": "parHit_base_gold 0.6",
+                "snd": "cast castMachineGun, hit hitFirearm, miss missBullet~3",
+                "name": "跟随射击",
+                "desc": "向友军击中的目标追加射击",
+                "id": "skill_1",
+                "castType": "objHit, aimTarget, caster isAlly, target isEnemy, selfNotFrozen, skillCastType",
+                "data": [
+                    "type = castDir, passBlock = abyss, zoc = 400, playTime=0.1, flySpeed = 6400",
+                    "type = castDir, passBlock = abyss, zoc = 400, playTime=0.1, flySpeed = 6400",
+                    "type = castDir, passBlock = abyss, zoc = 400,  playTime=0.1, flySpeed = 6400",
+                    "type = castDir, passBlock = abyss, zoc = 400,  playTime=0.1, flySpeed = 6400",
+                    "type = castDir, passBlock = abyss, zoc = 400,  playTime=0.1, flySpeed = 6400"
+                ]
+            }
+        ],
+        "_ai": [
+            "rand 65"
+        ],
+        "_campSkillDesc": null
+    },
+]

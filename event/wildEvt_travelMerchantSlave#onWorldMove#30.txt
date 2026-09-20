@@ -1,0 +1,73 @@
+[],
+[
+	"bg: hbg_wildCampNight #ffffffff 0.6",
+	
+	"char: commonerBoy3/旅行商人 0 none 0.382 fade",
+	"msg: ? （露营时，你偶然遇到一个商队）",
+	"msg: ? （大家围坐在篝火前，很快便无话不谈了）",
+
+	"msg: 旅行商人/ 说起来，你们佣兵的日常危险又辛苦......",
+	"msg: 旅行商人/ 战斗之外的饮食起居总需要有人打理才行。",
+	"msg: 旅行商人/ 刚好我带了不少好货，也许有适合你们的。",
+	"msg: 旅行商人/ 要看看吗？",
+	
+	{
+		"看看": [
+		
+			"msgHide",
+			"cardSel tempChar0.girl|tempChar1.girl|tempChar2.girl|tempChar3.girl",
+			"waitUi: ui_selector",
+			
+			"glbVal temp:msgBox = none",
+			[
+				"isRoleExist select",
+				
+				"msg: 旅行商人/ 很有眼光啊...那么5000金币就让给你了，这可以远低于市场价的！！",
+			
+				"msgBox null 要花5000金币买下来吗？ confirm",
+				"waitUi: ui_msgBox",
+				"return",
+			],
+			[
+				"isGlbVal temp:msgBox == ok",
+				
+				[
+					"isItemNum gold >= 5000",
+					
+					"snd coins1/coins2/coins3",
+					"addItem gold -5000 tip",
+					
+					"roleJoin select slave",
+					
+					"waitUi: ui_reward",
+					"msg: 旅行商人/ 感谢惠顾！",
+					"glbVal temp:msgBox = end",
+					"return",
+				],
+				[
+					"isGlbVal temp:msgBox == ok, isItemNum gold < 5000",
+					
+					"msg: 旅行商人/ 没有足够的钱吗......",
+					"return",
+				],
+				"return",
+			],
+			
+			"msg: 旅行商人/ 这可都是难得一见的好物！",
+			"msg: 旅行商人/ 错过就真的亏大了。",
+			
+			"charOut: all",
+			"msg: ? （一夜过去，你们相互告别后，便再度踏上各自的旅程）",
+		],
+		"拒绝": [
+			"msg: player 最近手头有些紧......",
+			"msg: player 感谢好意，下次一定......",
+			
+			"msg: 旅行商人/ 这样吗......",
+			"msg: 旅行商人/ 真是可惜了......",
+			
+			"charOut: all",
+			"msg: ? （一夜过去，你们相互告别后，便再度踏上各自的旅程）",
+		],
+	},
+]

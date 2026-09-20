@@ -1,0 +1,54 @@
+[],
+[
+	"bg: lastBg",
+	
+	[
+		"isGlbVal temp:battleEnd == win",
+		
+		"char: zaku_range_shortbow/美貌女子 0 none 0.2 fade",
+		"msg: ? （你赢得了战斗）",
+		
+		"charAni: 美貌女子 shake",
+		"msg: 美貌女子/ 可恶，竟然不是对手......@DuelLose",
+		"msg: 美貌女子/ ......",
+		
+		"msg: player 喂喂，别用那种眼神，明明挑起纷争的是你们。",
+		"msg: player 被人污蔑的也是我。",
+		
+		"msg: 美貌女子/ 对...对不起......@Apologize1/Apologize2",
+		"msg: 美貌女子/ 是我们搞错了......",
+		"msg: 美貌女子/ 恳请你原谅......",
+		
+		"msg: player 既然挑起纷争，仅仅几句抱歉就想脱罪吗？",
+		
+		"msg: 美貌女子/ ......",
+		
+		"msg: player 其它人可以离开，你就作为俘虏留下赎罪吧！",
+		
+		"msg: 美貌女子/ 我...我明白了......@Apologize1/Apologize2",
+		"msg: 美貌女子/ 这一切都是对自己鲁莽的惩罚......",
+		"addCard zaku_range_shortbow 1 2 2",
+	],
+	[
+		"isGlbVal temp:battleEnd != win",
+		
+		"char: tempChar0/美貌女子 0 none 0.2 fade",
+		"char: zaku_guard_longsword/佣兵A -480 none 0.2 fade",
+		"char: zaku_guard_longsword/佣兵B 480 none 0.2 fade",
+		
+		"msg: ? （你输掉了战斗）",
+		"msg: ? （经过强制检查，对方也意识到这是个错误）",
+		"charAni: 美貌女子 shake",
+		"msg: 美貌女子/ 真对不起，是我们搞错了......@Apologize1/Apologize2",
+		"msg: 美貌女子/ 这实在是严重的误会......",
+		
+		"snd bag",
+		"addItem lvMat0 10",
+		"waitUi: ui_reward",
+		
+		"msg: 美貌女子/ 请收下这些，以表示我们的歉意......",
+		"msg: player ......",
+		"msg: 美貌女子/ 那么祝你们旅途平安，我们先离开了......@Bitter smile1/Bitter smile2",
+		"charOut: all",
+	],
+]

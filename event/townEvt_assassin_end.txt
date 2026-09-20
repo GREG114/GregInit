@@ -1,0 +1,26 @@
+[],
+[
+	"bg: lastBg",
+	
+	[
+		"isGlbVal temp:battleEnd == win",
+		
+		"char: tempChar0/陌生少女 0 none 0.2 fade",
+		"msg: ? （你赢得了战斗）",
+		
+		"charAni: 陌生少女 shake",
+		"msg: 陌生少女/ 可恶，竟然不是对手......@DuelLose",
+		"msg: 陌生少女/ ......",		
+		"msg: player 哼，不自量力，拿你的全部来补偿我吧！！！",		
+		
+		"char: tempChar0/陌生少女/clear",
+		"msg: tempChar0 我<tempChar0>完了，我的人生......",
+		"showTip #ffff00ff 得到了<tempChar0>以及从她身上搜刮出的宝物",
+		"addItem lvMat3 10",
+		"roleJoin tempChar0 slave",
+	],
+	[
+		"isGlbVal temp:battleEnd != win",	
+		"charOut: all",
+	],
+]

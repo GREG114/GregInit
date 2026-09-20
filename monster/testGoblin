@@ -1,24 +1,227 @@
 [
-	{
-		"_id": "mon_goblin2sp",
-		"_name": "脑残女刀客",
-		"_desc": "自幼投敌哥布林,成为了压寨夫人",
-        "_showSize": 80,
-        "_colSize": 80,		
-        "_img": "GregRes/enemy_katana_ic.png",
-        "_cardImg": "GregRes/enemy_katana.png",
-		"_imgFaceR": false,		
-        -- "_snd": "-0.04|hit humanF_hit~2, hitL humanF_hitL~2, die humanF_die",
-		"_sndType": "FCS23",
-    	"_snd": "+0.035|enter Start~2, enterBad Dying turn~2, atk Weak attack~5, atkL Medium attack~5, atkSA Strong attack~5, hit Damage~5, hitL Large damage~5, die Unable to fight~2, cheer Victory~2, select Choice~2, thanks Thank you~2, lvUp growth_Level up~2",
-        "_powerCost": 10,
-        "_tag": "hide melee",
+ {
+
+        "_id": "mon_bug2",
+        "_imgFaceR": false,
+        "_name": "女哨兵·芷若",
+        "_desc": "???",
+        "_trueName": "精心调教出的少女",
+        "_img": "GregRes/club/ic_mn_00005_.png",
+        "_cardImg": "GregRes/club/mn_00005_.png",
+        "_snd": "hit Damage~4, hitL Large damage~3, die Large damage~4",
+        "_sndType": "FCS20",
+        "_showSize": 52,
+        "_colSize": 48,
+        "_powerCost": 2,
+        "_tag": "bug zaku melee",
         "_data": [
-            "hp = 150, randAtk = 6",
-            "hp = 300, randAtk = 12",
-            "hp = 600, randAtk = 24",
-            "hp = 1200, randAtk = 48",
-            "hp = 2400, randAtk = 96"
+            "hp = 40, randAtk = 6, parry = 4",
+            "hp = 80, randAtk = 12, parry = 8",
+            "hp = 160, randAtk = 24, parry = 16",
+            "hp = 320, randAtk = 48, parry = 32",
+            "hp = 640, randAtk = 96, parry = 64"
+        ],
+        "_skills": [
+            {
+                "name": null,
+                "desc": null,
+                "id": "base",
+                "fxCast": "parCast_move",
+                "fxHit": "parHit_base_gold",
+                "snd": "hit stab~3, miss miss~3",
+                "data": [
+                    "type = charge, atk = 1, chargeSpeed = 1200, chargeEnd = 1.5",
+                    "type = charge, atk = 2, chargeSpeed = 1200, chargeEnd = 1.5",
+                    "type = charge, atk = 4, chargeSpeed = 1200, chargeEnd = 1.5",
+                    "type = charge, atk = 8, chargeSpeed = 1200, chargeEnd = 1.5",
+                    "type = charge, atk = 16, chargeSpeed = 1200, chargeEnd = 1.5"
+                ],
+                "buffs": [
+                    "objHit self endMove 1 2"
+                ]
+            },
+            {
+                "name": "收缩形态",
+                "desc": "每回合第一次被击中时，护甲+{0}，移速-{1}% #$@0_1 $@1_1",
+                "id": "skill_1",
+                "fxCast": "parCast_magic_earth",
+                "fxHit": "fx_scaleIn fx_shield Ox0.4 1 1 1 false true",
+                "snd": "cast buff_parryAdd",
+                "castType": "objHit, aimTarget, target isSelf, caster isEnemy, self hp > 0",
+                "data": [
+                    "type = buff, trigger = 1"
+                ],
+                "buffs": [
+                    "armorAdd 10, speedDec 25",
+                    "armorAdd 20, speedDec 25",
+                    "armorAdd 40, speedDec 25",
+                    "armorAdd 80, speedDec 25",
+                    "armorAdd 160, speedDec 25"
+                ]
+            }
+        ],
+        "_ai": [
+            "rand 45"
+        ],
+        "_campSkillDesc": null
+    },
+    { //失身·巧缘
+        "_name": "失身·巧缘",
+        "_desc": "???",
+        "_id": "mon_chaos5_A",
+        "_img": "GregRes/icon_wild_01.png",
+        "_cardImg": "GregRes/wild_01.png",
+        "_snd": "hit Damage~4, hitL Large damage~3, die Large damage~4",
+        "_sndType": "FCS23",
+        "_showSize": 50,
+        "_powerCost": 3,
+        "_tag": "chaos elite melee",
+        "_data": [
+            "hp = 140, randAtkM = 4, atkMin = 1, pierce = 1",
+            "hp = 280, randAtkM = 8, atkMin = 2, pierce = 1",
+            "hp = 360, randAtkM = 16, atkMin = 4, pierce = 1",
+            "hp = 420, randAtkM = 32, atkMin = 8, pierce = 1",
+            "hp = 640, randAtkM = 64, atkMin = 16, pierce = 1"
+        ],
+        "_skills": [
+            {
+                "name": null,
+                "desc": null,
+                "id": "base",
+                "fxCast": "parCast_move",
+                "fxHit": "parHit_magic_shadow",
+                "snd": "cast castShadow, hit hitShadow, miss missMagic",
+                "data": [
+                    "type = charge, passBlock=abyss block wall, atkM = 4, chargeTime = 1.35, chargeSpeed = 1600, chargeEnd = 2, aimError = 10",
+                    "type = charge, passBlock=abyss block wall, atkM = 8, chargeTime = 1.35, chargeSpeed = 1600, chargeEnd = 2, aimError = 10",
+                    "type = charge, passBlock=abyss block wall, atkM = 16, chargeTime = 1.35, chargeSpeed = 1600, chargeEnd = 2, aimError = 10",
+                    "type = charge, passBlock=abyss block wall, atkM = 32, chargeTime = 1.35, chargeSpeed = 1600, chargeEnd = 2, aimError = 10",
+                    "type = charge, passBlock=abyss block wall, atkM = 64, chargeTime = 1.35, chargeSpeed = 1600, chargeEnd = 2, aimError = 10"
+                ],
+                "buffs": [
+                    "objHit self endMove 1.5 2"
+                ]
+            },
+            {
+                "name": "混沌生物",
+                "desc": "魔抗+35%",
+                "id": "skill_1",
+                "castType": "pass",
+                "objMod": [
+                    "resistM +0.35"
+                ]
+            },
+            {
+                "name": "轰炸飞行",
+                "desc": "移动时，向附近的敌人射击",
+                "id": "skill_2",
+                "fx": "parFly_shadow",
+                "fxHit": "parHit_magic_shadow",
+                "snd": "cast castShadow, hit hitShadow, miss missMagic",
+                "castType": "objMove, aimEnemy:pos, caster isSelf, selfNotFrozen, selfAiAwake, skillCastType",
+                "data": [
+                    "type = castDir, passBlock=abyss, range = 400, pierce = -1000, atkM=1, atkTimes=1, playTime=0.5, aimError = 10",
+                    "type = castDir, passBlock=abyss, range = 400, pierce = -1000, atkM=2, atkTimes=1, playTime=0.5, aimError = 10",
+                    "type = castDir, passBlock=abyss, range = 400, pierce = -1000, atkM=4, atkTimes=1, playTime=0.5, aimError = 10",
+                    "type = castDir, passBlock=abyss, range = 400, pierce = -1000, atkM=8, atkTimes=1, playTime=0.5, aimError = 10",
+                    "type = castDir, passBlock=abyss, range = 400, pierce = -1000, atkM=16, atkTimes=1, playTime=0.5, aimError = 10"
+                ]
+            },
+            {
+                "name": "连续移动",
+                "desc": "每当有敌人行动结束，随机变换位置",
+                "id": "skill_3",
+                "castType": "objStop, aimEnemy:pos, caster isEnemy, isSkill, skillCastType, selfNotFrozen, selfAiAwake",
+                "data": [
+                    "type = charge, atk = -10000, atkM = -10000, atkMin = -10000, passBlock=abyss block wall, chargeTime = 0.1, chargeSpeed = 1600, chargeEnd = 1.5, aimError = 180"
+                ]
+            }
+        ],
+        "_ai": [
+            "rand 65"
+        ],
+        "_campSkillDesc": null
+    },
+    { //失身·杨静
+        "_name": "失身·杨静",
+        "_desc": "???",
+        "_id": "mon_undeadLord1",
+        "_img": "GregRes/icon_wild_02.png",
+        "_cardImg": "GregRes/wild_02.png",
+        "_snd": "hit Damage~4, hitL Large damage~3, die Large damage~4",
+        "_sndType": "FCS22",
+        "_showSize": 70,
+        "_colSize": 56,
+        "_powerCost": 3,
+        "_tag": "wild zaku melee",
+        "_data": [
+            "hp = 100, randAtk = 4, parry = 4, armor = 2",
+            "hp = 190, randAtk = 8, parry = 8, armor = 4",
+            "hp = 280, randAtk = 16, parry = 16, armor = 8",
+            "hp = 460, randAtk = 32, parry = 32, armor = 16",
+            "hp = 920, randAtk = 64, parry = 64, armor = 32"
+        ],
+        "_skills": [
+            {
+                "name": null,
+                "desc": null,
+                "id": "base",
+                "fxCast": "parCast_move",
+                "fxHit": "parHit_base_gold",
+                "snd": "hit slash~3, miss miss~3",
+                "data": [
+                    "type = charge, atk = 2, chargeSpeed = 1200, chargeEnd = 1.5",
+                    "type = charge, atk = 4, chargeSpeed = 1200, chargeEnd = 1.5",
+                    "type = charge, atk = 8, chargeSpeed = 1200, chargeEnd = 1.5",
+                    "type = charge, atk = 16, chargeSpeed = 1200, chargeEnd = 1.5",
+                    "type = charge, atk = 32, chargeSpeed = 1200, chargeEnd = 1.5"
+                ],
+                "buffs": [
+                    "objHit self endMove 1 2"
+                ]
+            },
+            {
+                "name": "咬住",
+                "desc": "使近战击中自己的敌人-{0}生命，且无法继续行动，每回合一次 #$@0_1",
+                "id": "skill_1",
+                "fxHit": "parHit_base_gold",
+                "snd": "hit slash~3, miss miss~3",
+                "castType": "objHit, aimCaster, caster isEnemy, target isSelf, selfNotFrozen, isSkill, skillTag melee, caster hitPower < 1",
+                "data": [
+                    "type = buff, trigger = 1"
+                ],
+                "buffs": [
+                    "hpDec 6 0, speedDec 200, freezeAdd 1",
+                    "hpDec 12 0, speedDec 200, freezeAdd 1",
+                    "hpDec 24 0, speedDec 200, freezeAdd 1",
+                    "hpDec 48 0, speedDec 200, freezeAdd 1",
+                    "hpDec 96 0, speedDec 200, freezeAdd 1"
+                ]
+            }
+        ],
+        "_ai": [
+            "rand 45"
+        ],
+        "_campSkillDesc": null
+    },
+    { //失身·张妙
+        "_name": "失身·张妙",
+        "_desc": "???",
+        "_id": "mon_boneBeast3",
+        "_img": "GregRes/icon_wild_03.png",
+        "_cardImg": "GregRes/wild_03.png",
+        "_snd": "hit Damage~4, hitL Large damage~3, die Large damage~4",
+        "_sndType": "FCS21",
+        "_showSize": 80,
+        "_colSize": 38,
+        "_powerCost": 3,
+        "_tag": "undeadLord elite melee",
+        "_data": [
+            "hp = 150, randAtk = 6, parry = 3, atkMin = 1",
+            "hp = 200, randAtk = 12, parry = 6, atkMin = 2",
+            "hp = 300, randAtk = 24, parry = 12, atkMin = 4",
+            "hp = 500, randAtk = 48, parry = 24, atkMin = 8",
+            "hp = 800, randAtk = 96, parry = 48, atkMin = 16"
         ],
         "_skills": [
             {
@@ -29,39 +232,233 @@
                 "fxHit": "parHit_punch_gold",
                 "snd": "hit punch~3, miss swingH~3",
                 "data": [
-                    "type = charge, hitPower = 240, atk = 7, chargeSpeed = 1600, chargeEnd = 1.5",
-                    "type = charge, hitPower = 240, atk = 14, chargeSpeed = 1600, chargeEnd = 1.5",
-                    "type = charge, hitPower = 240, atk = 28, chargeSpeed = 1600, chargeEnd = 1.5",
-                    "type = charge, hitPower = 240, atk = 56, chargeSpeed = 1600, chargeEnd = 1.5",
-                    "type = charge, hitPower = 240, atk = 112, chargeSpeed = 1600, chargeEnd = 1.5"
-                ],
-                "buffs": [
-                    "objHit self speedDec 300 0"
+                    "type = charge, atk = 4, chargeSpeed = 1200, chargeEnd = 2",
+                    "type = charge, atk = 8, chargeSpeed = 1200, chargeEnd = 2",
+                    "type = charge, atk = 16, chargeSpeed = 1200, chargeEnd = 2",
+                    "type = charge, atk = 32, chargeSpeed = 1200, chargeEnd = 2",
+                    "type = charge, atk = 64, chargeSpeed = 1200, chargeEnd = 2"
                 ]
             },
             {
-                "name": null,
-                "desc": null,
+                "name": "吸收生命",
+                "desc": "每当有非召唤角色死亡，生命+{0} #5 #10 #20 #40 #80",
                 "id": "skill_1",
-                "ani": "cast async col punch 0.1 40",
-                "fx": "fly fx_rock Ox0.5 1 1 1 false false",
-                "fxHit": "parHit_rock",
-                "fxEnd": "parHit_rock",
-                "snd": "cast castRock, hit hitRock, miss hitRock",
+                "fxCast": "parHit_buffHeal",
+                "snd": "cast castHeal",
+                "castType": "objKill, aimSelf, target noTag summon",
                 "data": [
-                    "type=castDir, passBlock=abyss, atk=6, playTime=0.5, flyCol=40, hitRadius=160, aimError=15, atkTimes = 3",
-                    "type=castDir, passBlock=abyss, atk=12, playTime=0.5, flyCol=40, hitRadius=160, aimError=15, atkTimes = 3",
-                    "type=castDir, passBlock=abyss, atk=24, playTime=0.5, flyCol=40, hitRadius=160, aimError=15, atkTimes = 3",
-                    "type=castDir, passBlock=abyss, atk=48, playTime=0.5, flyCol=40, hitRadius=160, aimError=15, atkTimes = 3",
-                    "type=castDir, passBlock=abyss, atk=96, playTime=0.5, flyCol=40, hitRadius=160, aimError=15, atkTimes = 3"
+                    "type = buff"
+                ],
+                "buffs": [
+                    "hpAdd 5",
+                    "hpAdd 10",
+                    "hpAdd 20",
+                    "hpAdd 40",
+                    "hpAdd 80"
+                ]
+            },
+            {
+                "name": "啃食血肉",
+                "desc": "每有单位被杀死，攻击+{0} #2 #4 #8 #16 #32",
+                "id": "skill_2",
+                "fxCast": "parHit_buffHeal",
+                "snd": "cast castHeal",
+                "castType": "objKill, aimSelf",
+                "data": [
+                    "type = buff"
+                ],
+                "buffs": [
+                    "#self atk +2 keep",
+                    "#self atk +4 keep",
+                    "#self atk +8 keep",
+                    "#self atk +16 keep",
+                    "#self atk +32 keep"
+                ]
+            },
+            {
+                "name": "转化食尸鬼",
+                "desc": "每当有非召唤单位被杀死，召唤一个食尸鬼",
+                "id": "skill_3",
+                "tag": "fixedSkillData",
+                "fxCast": "parCast_area_shadow 0.35",
+                "fxHit": "parCast_magic_shadow 1.25",
+                "snd": "cast castShadow",
+                "castType": "objKill, aimTarget, self hp > 0, hasCorpse",
+                "exData": "posEvt",
+                "data": [
+                    "type=summon, summon=mon_ghoul, playTime=0.35, atkTimes=1"
                 ]
             }
         ],
         "_ai": [
-            "atk, atk, stay, cast",
-            "cast, cast, stay, atk",
-            "atk, stay, cast, rand"
+            "rand 65"
         ],
         "_campSkillDesc": null
-	},
+    },
+    { //失身·公主
+        "_name": "失身·公主",
+        "_desc": "???",
+        "_id": "mon_chaos4",
+        "_img": "GregRes/icon_wild_03.png",
+        "_cardImg": "GregRes/wild_03.png",
+        "_snd": "hit Damage~4, hitL Large damage~3, die Large damage~4",
+        "_sndType": "FCS20",
+        "_showSize": 64,
+        "_colSize": 44,
+        "_powerCost": 3,
+        "_tag": "chaos elite range",
+        "_data": [
+            "hp = 40, randAtkM = 4, atkMin = 1",
+            "hp = 80, randAtkM = 8, atkMin = 2",
+            "hp = 160, randAtkM = 16, atkMin = 4",
+            "hp = 320, randAtkM = 32, atkMin = 8",
+            "hp = 640, randAtkM = 64, atkMin = 16"
+        ],
+        "_skills": [
+            {
+                "name": null,
+                "desc": null,
+                "id": "base",
+                "fx": "parFly_shadow",
+                "fxHit": "parHit_magic_shadow",
+                "snd": "cast castShadow, hit hitShadow, miss missMagic",
+                "data": [
+                    "type = castDir, passBlock=abyss, atkM=5, atkTimes=3, playTime=0.5",
+                    "type = castDir, passBlock=abyss, atkM=10, atkTimes=3, playTime=0.5",
+                    "type = castDir, passBlock=abyss, atkM=20, atkTimes=3, playTime=0.5",
+                    "type = castDir, passBlock=abyss, atkM=40, atkTimes=3, playTime=0.5",
+                    "type = castDir, passBlock=abyss, atkM=80, atkTimes=3, playTime=0.5"
+                ]
+            },
+            {
+                "name": "混沌生物",
+                "desc": "魔抗+35%",
+                "id": "skill_1",
+                "castType": "pass",
+                "objMod": [
+                    "resistM +0.35"
+                ]
+            },
+            {
+                "name": "混乱之语",
+                "desc": "敌人入场时{0}%几率触发混乱，精准极大降低 #30 #35 #40 #45 #50",
+                "id": "skill_2",
+                "fxCast": "parCast_magic_shadow",
+                "fxHit": "parHit_magic_shadow",
+                "snd": "cast castShadow",
+                "castType": "objEnter, aimCaster, caster isEnemy",
+                "data": [
+                    "type = buff, buffPierce = 0.3",
+                    "type = buff, buffPierce = 0.35",
+                    "type = buff, buffPierce = 0.4",
+                    "type = buff, buffPierce = 0.45",
+                    "type = buff, buffPierce = 0.5"
+                ],
+                "buffs": [
+                    "chaos 20 0"
+                ]
+            },
+            {
+                "name": "困惑凝视",
+                "desc": "攻击命中时，{0}%几率令目标眩晕 #30 #35 #40 #45 #50",
+                "id": "skill_3",
+                "castType": "objHit, aimTarget, caster isSelf",
+                "data": [
+                    "type = buff, buffPierce = 0.3",
+                    "type = buff, buffPierce = 0.35",
+                    "type = buff, buffPierce = 0.4",
+                    "type = buff, buffPierce = 0.45",
+                    "type = buff, buffPierce = 0.5"
+                ],
+                "buffs": [
+                    "faint 1 0 2"
+                ]
+            }
+        ],
+        "_ai": [
+            "rand 75"
+        ],
+        "_campSkillDesc": null
+    },
+    { //失身·大公主
+        "_name": "失身·大公主",
+        "_desc": "???",
+        "_id": "mon_chaos5",
+        "_img": "GregRes/icon_wild_04.png",
+        "_cardImg": "GregRes/wild_04.png",
+        "_snd": "hit Damage~4, hitL Large damage~3, die Large damage~4",
+        "_sndType": "FCS20",
+        "_showSize": 64,
+        "_colSize": 44,
+        "_powerCost": 5,
+        "_tag": "chaos elite range",
+        "_data": [
+            "hp = 40, randAtkM = 4, atkMin = 1, pierce = 1",
+            "hp = 80, randAtkM = 8, atkMin = 2, pierce = 1",
+            "hp = 160, randAtkM = 16, atkMin = 4, pierce = 1",
+            "hp = 320, randAtkM = 32, atkMin = 8, pierce = 1",
+            "hp = 640, randAtkM = 64, atkMin = 16, pierce = 1"
+        ],
+        "_skills": [
+            {
+                "name": null,
+                "desc": null,
+                "id": "base",
+                "fxCast": "parCast_move",
+                "fxHit": "parHit_magic_shadow",
+                "snd": "cast castShadow, hit hitShadow, miss missMagic",
+                "data": [
+                    "type = charge, passBlock=abyss block wall, atkM = 4, chargeTime = 1.35, chargeSpeed = 1600, chargeEnd = 2, aimError = 5",
+                    "type = charge, passBlock=abyss block wall, atkM = 8, chargeTime = 1.35, chargeSpeed = 1600, chargeEnd = 2, aimError = 5",
+                    "type = charge, passBlock=abyss block wall, atkM = 16, chargeTime = 1.35, chargeSpeed = 1600, chargeEnd = 2, aimError = 5",
+                    "type = charge, passBlock=abyss block wall, atkM = 32, chargeTime = 1.35, chargeSpeed = 1600, chargeEnd = 2, aimError = 5",
+                    "type = charge, passBlock=abyss block wall, atkM = 64, chargeTime = 1.35, chargeSpeed = 1600, chargeEnd = 2, aimError = 5"
+                ],
+                "buffs": [
+                    "objHit self endMove 1.5 2"
+                ]
+            },
+            {
+                "name": "混沌生物",
+                "desc": "魔抗+35%",
+                "id": "skill_1",
+                "castType": "pass",
+                "objMod": [
+                    "resistM +0.35"
+                ]
+            },
+            {
+                "name": "折返攻击",
+                "desc": "行动结束时，再次对最近的敌人发动突击",
+                "id": "skill_2",
+                "fxCast": "parCast_move",
+                "fxHit": "parHit_magic_shadow",
+                "snd": "cast castShadow, hit hitShadow, miss missMagic",
+                "castType": "objStop, aimEnemy:pos, caster isSelf, selfNotFrozen, selfAiAwake, skillCastType",
+                "data": [
+                    "type = charge, passBlock=abyss block wall, atkM = 1, chargeTime = 1.35, chargeSpeed = 1600, chargeEnd = 2, aimError = 5, trigger = 1",
+                    "type = charge, passBlock=abyss block wall, atkM = 2, chargeTime = 1.35, chargeSpeed = 1600, chargeEnd = 2, aimError = 5, trigger = 1",
+                    "type = charge, passBlock=abyss block wall, atkM = 4, chargeTime = 1.35, chargeSpeed = 1600, chargeEnd = 2, aimError = 5, trigger = 1",
+                    "type = charge, passBlock=abyss block wall, atkM = 8, chargeTime = 1.35, chargeSpeed = 1600, chargeEnd = 2, aimError = 5, trigger = 1",
+                    "type = charge, passBlock=abyss block wall, atkM = 16, chargeTime = 1.35, chargeSpeed = 1600, chargeEnd = 2, aimError = 5, trigger = 1"
+                ],
+                "buffs": [
+                    "objHit self endMove 1.5 2"
+                ]
+            },
+            {
+                "name": "连续移动",
+                "desc": "每当有敌人行动结束，随机变换位置",
+                "id": "skill_3",
+                "castType": "objStop, aimEnemy:pos, caster isEnemy, isSkill, skillCastType, selfNotFrozen, selfAiAwake",
+                "data": [
+                    "type = charge, atk = -10000, atkM = -10000, atkMin = -10000, passBlock=abyss block wall, chargeTime = 0.1, chargeSpeed = 1600, chargeEnd = 1.5, aimError = 180"
+                ]
+            }
+        ],
+        "_ai": [
+            "rand 65"
+        ],
+        "_campSkillDesc": null
+    },
 ]

@@ -1,0 +1,81 @@
+[
+	"isStayPos tag townM/townL/townH",
+	"isDaysPast > 360",
+],
+[
+	"char: tempChar0.girl.battleNpc/陌生女子 0 none 0.382 fade",
+	
+	"msg: 陌生女子/ 请问...可以占用你一些时间吗？@Call1/Call2",
+	"msg: player 有什么能帮助你？",
+	
+	"msg: 陌生女子/ 我想...我可能有点迷路了......@Amazed1/Amazed2",
+	"msg: 陌生女子/ 因为第一次来这里...转过几个拐角就失去了方向......",
+	"msg: 陌生女子/ 如果可以...能否请你带我去一个地方......",
+	"msg: 陌生女子/ 拜托你了......",
+
+	{
+		"同意": [
+			"msg: player 如果不是太远的话......",
+			"msg: 陌生女子/ 太好了！感谢你的慷慨帮助！@Joy1/Joy2/Joy3",
+
+			"msgHide",
+			"charOut: all",
+			[
+				"isRandVal 1~100 <= 65",
+				
+				"bg: hbg_grassland #ffffffff 1",
+				"char: tempChar0/陌生女子 0 none 0.382 fade",
+				"charAni: 陌生女子 jump",
+				"msg: 陌生女子/ 看样子终于找到正确的方向了。@Laugh1/Laugh2",
+				"msg: 陌生女子/ 剩下的路程全是我熟悉的地方......",
+				"msg: 陌生女子/ 应该不会再迷失了......",
+				"msg: player 希望如此......",
+				
+				"charAni: 陌生女子 jump",
+				"msg: 陌生女子/ 再次感谢你把我带回正路......@Thank you1/Thank you2",
+				"msg: 陌生女子/ 也庆幸自己遇上的是好人。",
+				"msg: 陌生女子/ 这边会向所有人传颂你的事迹和美名的！",
+				"msg: player 只是一点小事......",
+				
+				"msg: 陌生女子/ 希望还能和你再会！@Good bye1/Good bye2",
+				"townRelation stayTown +1 tip",
+			],
+			[
+				"skipCheck",
+			
+				"bg: hbg_hill #ffffffff 1",
+				"char: tempChar0/陌生女子 0 none 0.382 fade",
+				"msg: ? （你带着对方走了很远，突然觉得周围偏僻得诡异）",
+				
+				"msg: player 这样的地方...方向真的没错吗......",
+				
+				"msg: 陌生女子/ 没错的，我们不是已经到了吗。@Laugh1/Laugh2",
+				"msg: 陌生女子/ 大家都已经快等不及了......",
+				"msg: 陌生女子/ 不赶紧进食的话，就要饿得自相残杀了。",
+				
+				"snd sysAlert",
+				"msg: player ！！！",
+				"msg: ? （你突然发现，自己被大量眼露凶光的怪物包围了）",
+				"msg: player 竟然是陷阱......",
+				"msg: player 你到底是谁...为什么算计我......",
+				
+				"msg: 陌生女子/ 哈哈哈，要怪就怪自己太愚蠢吧。@Laugh1/Laugh2",
+				"msg: 陌生女子/ 像这样好骗的家伙，简直比珍兽还稀有。",
+				"msg: 陌生女子/ 可惜有人希望你早点消失，不然我会很乐意收藏一下......",
+				"msg: 陌生女子/ 所以，就乖乖躺下被我的小狗们吃掉吧！",
+				
+				"#onBattleEnd: startStory townEvt_assassin_end",			
+				"toBattle troop:wild 5 buff tempChar0:300:-1:5~7 cmd:banHero:banUnit:reward forest",
+			]
+		],
+		
+		"婉拒": [
+			"msg: player 很遗憾，我也只是个新来的......",
+			"msg: player 完全没法帮到你，你大概需要一个本地人。",
+			
+			"msg: 陌生女子/ 原来我们都一样吗......@Bitter smile1/Bitter smile2",
+			"msg: 陌生女子/ 真是伤脑筋......",
+			"msg: 陌生女子/ 感谢你的建议，我会试试找到本地人。",
+		],
+	},
+]

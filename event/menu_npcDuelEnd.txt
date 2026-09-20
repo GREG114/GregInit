@@ -1,0 +1,119 @@
+[],
+[
+	[
+		"isGlbVal temp:battleEnd == win",
+		
+		"bg: lastBg",
+		"char: storyChar 3 none 0.382 fade",
+		"charAni: storyChar shake 16",
+		"msg: storyChar #onDuelLose",
+		
+		{
+			"羞辱": [
+				"msg: ? （你公开羞辱了<storyChar>，让其被所有人轻视）",
+				
+				"relationship storyChar player - 30",
+				"relationship storyChar:-100:100 storyChar - 10",
+				"charAni: storyChar shake 16",
+				"msg: storyChar ......@Weep1/Weep2",
+				[
+					"isGlbVal temp:raidType == team", 
+					
+					"relationship townNpc player - 1",
+					"townRelation stayTown -1 tip",
+					"return",
+				],
+				"dayCost",
+			],
+			"掠夺#isRoleItem storyChar allPack > 0": [
+				"msg: ? （你将<storyChar>的财富洗劫一空）",
+				
+				"snd bag",
+				"roleRobbed",
+				"waitUi: ui_reward",
+				
+				"relationship storyChar player - 40",
+				"relationship storyChar:60:100 storyChar - 40",
+				"relationship storyChar:30:59 storyChar - 20",
+				"charAni: storyChar shake 16",
+				"msg: storyChar ......@Weep1/Weep2",
+				[
+					"isGlbVal temp:raidType == team", 
+					
+					"relationship townNpc player - 10",
+					"townRelation stayTown -10 tip",
+					"return",
+				],
+				"dayCost",
+			],
+			"强迫": [
+				"appendStory menu_fuckSlave",
+			],
+			
+			"奴役#isItemNum spItem_slaveChain > 0,!isRoleTag storyChar slave": [
+				"msg: ? （你将<storyChar>殴打到无法动弹，毫不留情的套上了奴隶镣铐）",
+				
+				"snd mining2",
+				"roleEnslave",
+				
+				"relationship storyChar player - 100",
+				"relationship storyChar:60:100 storyChar - 100",
+				"relationship storyChar:30:59 storyChar - 50",
+				"charAni: storyChar shake 16",
+				"msg: storyChar ......@Weep1/Weep2",
+				[
+					"isGlbVal temp:raidType == team", 
+					
+					"relationship townNpc player - 20",
+					"townRelation stayTown -20 tip",
+					"return",
+				],
+				"addItem spItem_slaveChain -1 noUi",
+				"dayCost",
+			],
+			"杀死": [
+				"msgBox null 确定要杀死对方吗？\n\n·杀死对方将使其永远消失 confirm",
+				"waitUi: ui_msgBox",
+				
+				[
+					"isGlbVal temp:msgBox == ok",
+					
+					"msg: ? （你用力抓起武器，慢慢走向<storyChar>......）",
+					"msg: ? （突然将利刃刺进对方胸口，狠狠搅碎血肉）",
+
+					"relationship storyChar player - 200",
+					"relationship storyChar:60:100 storyChar - 200",
+					"relationship storyChar:30:59 storyChar - 100",
+					
+					"snd execute",
+					"fx: parHit_base_gold 4 | 0 -160",
+					"charAni: storyChar shake 16",
+					"wait: 0.1",
+					"msg: storyChar #onExecute",
+					
+					"charAni: storyChar bodyFell -1080 0.382 noWait",
+					"wait: 0.275",
+					"snd bodyFell",
+					
+					"msg: ? （<storyChar>倒在血泊中，彻底失去了生命的气息）",
+					[
+						"isGlbVal temp:raidType == team", 
+						
+						"relationship townNpc player - 30",
+						"townRelation stayTown -30 tip",
+						"return",
+					],
+					"roleKill",
+					"dayCost",
+				],
+			
+				"stay",
+			],	
+		},
+	],
+	[
+		"isGlbVal temp:battleEnd != win",
+		
+		"relationship storyChar player - 20",
+	],
+]

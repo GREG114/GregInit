@@ -1,0 +1,122 @@
+[
+	"isStayPos tag townM/townL/townH",
+	"isDaysPast > 360",
+],
+[
+	"char: tempChar0.girl.battleNpc/陌生女子",
+	"snd punch1",
+	"charAni: 陌生女子 shake",
+	
+	"msg: 陌生女子/ ！！！@Damage1/Damage2/Damage3/Damage4/Damage5",
+	"charAni: 陌生女子 bodyFell -1080 0.382 noWait",
+	"wait: 0.275",
+	"snd bodyFell",
+	"msg: ? （你不小心撞到一个人）",
+	
+	"maskTween:",
+	"char: tempChar0/陌生女子 0 none 0.382 fade",
+	"msg: ? （将其小心扶起来，但对方看上去有点摇晃）",
+	"msg: player 你没事吧......",
+	
+	"msg: 陌生女子/ 还好...没问题......",
+	"charAni: 陌生女子 shake",
+	"msg: 陌生女子/ ！！！@Damage1/Damage2/Damage3/Damage4/Damage5",
+	"charAni: 陌生女子 bodyFell -1080 0.382 noWait",
+	"wait: 0.275",
+	"snd bodyFell",
+	"msg: ? （想离开的对方再次摔倒）",
+	
+	"maskTween:",
+	"char: tempChar0/陌生女子 0 none 0.382 fade",
+	"msg: player 也许扭到了脚......",
+	"msg: player 真的非常抱歉......",
+	
+	{
+		"送对方回家": [
+			"msg: player 让我送你回家吧......",
+			"msg: 陌生女子/ 这样吗...那一切都拜托你了......@Thank you1",
+			"msgHide",
+			"charOut: all",
+			[
+				"isRandVal 1~100 <= 65",
+				
+				"bg: hbg_roomCommon1 #ffffffff 1",		
+				"char: tempChar0/陌生女子 0 none 0.382 fade",
+				"msg: ? （你将对方安全送回了家）",
+				
+				"msg: 陌生女子/ 感谢你把我送回来，休息几天就没事了。@Thank you1",
+				"msg: player 都是这边不对，感谢宽容。",
+				
+				"msg: 陌生女子/ 我也庆幸遇上的是好人呢。@Laugh1/Laugh2",
+				"townRelation stayTown +1 tip",
+			],
+			[
+				"skipCheck",
+			
+				"bg: hbg_alley #ffffffff 1",		
+				"char: tempChar0/陌生女子 0 none 0.382 fade",
+				"msg: ? （你扶着对方回家，突然觉得周围偏僻得诡异）",
+				
+				"msg: player 这样的地方...方向真的没错吗......",
+				"snd sysAlert",
+				"char: tempChar0/陌生女子 512",
+				"msg: ? （对方突然从你身边跳开，迎面飞来几只箭）",
+				"snd pierce1/pierce2/pierce3",
+				"fx: parHit_base_gold 4 | 80 -160",
+				"wait: 0.1",
+				"snd pierce1/pierce2/pierce3",
+				"fx: parHit_base_gold 4 | -40 0",
+				"wait: 0.1",
+				"snd pierce1/pierce2/pierce3",
+				"fx: parHit_base_gold 4 | 20 -200",
+				"wait: 0.1",
+				"maskTween: #ff0000ff 0.01 0.01",
+				"heal player -0.2 tip",
+				
+				"char: tempChar0/陌生女子 0",
+				"msg: player 可恶...竟然是陷阱......",
+				"msg: player 为什么...你到底是什么人......",
+				
+				"msg: 陌生女子/ 想不到还有这样天真的家伙......@Laugh1/Laugh2",
+				"msg: 陌生女子/ 实在省下不少功夫，真心感谢你呢......",
+				"msg: 陌生女子/ 至于我...不过是收钱替人做些脏活的......",
+				"msg: 陌生女子/ 总之你妨碍到了一些人...还是早点上路吧......",
+				"#onBattleEnd: startStory townEvt_assassin_end",			
+				"toBattle mon_bandit1:-1/mon_bandit2:-1 4 buff tempChar0:300:-1:5~7 cmd:banHero:banUnit:reward castle",
+			]
+		],
+		"使用小瓶治疗药水#isItemNum potion_healS >= 1": [
+			"maskTween:",
+			"snd castHeal",
+			"addItem potion_healS -1 tip",
+			"msg: ? （你使用药水为其进行了治疗）",
+			
+			"msg: 陌生女子/ 感谢你的治疗，已经彻底恢复了。@Thank you1",
+			"msg: player 都是这边不对，感谢宽容。",
+			
+			"msg: 陌生女子/ 我也庆幸遇上的是好人呢。@Laugh1/Laugh2",
+			"townRelation stayTown +1 tip",
+		],
+		"为其治疗#isLeaderData heal >= 3": [
+			"maskTween:",
+			"snd castHeal",
+			"msg: ? （这种程度的伤，以你的医术犹如喝水一样容易）",
+			
+			"msg: 陌生女子/ 感谢你的治疗，已经彻底恢复了。@Thank you1",
+			"msg: player 都是这边不对，感谢宽容。",
+			
+			"msg: 陌生女子/ 我也庆幸遇上的是好人呢。@Laugh1/Laugh2",
+			"townRelation stayTown +1 tip",
+		],
+		"赔偿1000金币#isItemNum gold >= 1000": [
+			"snd coins1/coins2/coins3",
+			"addItem gold -1000 tip",
+			"msg: player 请收下这些作为治疗费用......",
+			"msg: player 因为还有要紧事，无法全程处理自己的过失......",
+			"msg: player 请原谅这边的失礼......",
+			
+			"msg: 陌生女子/ 明白了......@Amazed1/Amazed2",
+			"msg: 陌生女子/ 这样的世道...也没什么好强求的......",
+		],
+	},
+]
