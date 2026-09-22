@@ -13,11 +13,11 @@
         "_sndType": "FCS23",
         "_snd": "+0.02|atk Weak attack~5, atkL Medium attack~5, atkSA Strong attack~5, hit Damage~5, hitL Large damage~4, die damage~5, select Choice~2, thanks Thank you~2",
         "_data": [
-            "manaCost = 1, hp = 80, zoc = 400,aimError=-99",
-            "manaCost = 1, hp = 160, zoc = 600,aimError=-99",
-            "manaCost = 1, hp = 320, zoc = 600,aimError=-99",
-            "manaCost = 1, hp = 640, zoc = 800,aimError=-99",
-            "manaCost = 1, hp = 1280, zoc = 800,aimError=-99"
+            "manaCost = 1, hp = 100, zoc = 400, aimError=-99",
+            "manaCost = 1, hp = 200, zoc = 600, aimError=-99",
+            "manaCost = 1, hp = 400, zoc = 600, aimError=-99",
+            "manaCost = 1, hp = 800, zoc = 800, aimError=-99",
+            "manaCost = 1, hp = 1600, zoc = 800, aimError=-99"
         ],
         "_skills": [
             {
@@ -30,11 +30,11 @@
                 "fxHit": "parHit_base_gold 0.6",
                 "snd": "cast firearm, hit hitFirearm, miss missBullet~3",
                 "data": [
-                    "type = castDir, passBlock=abyss, atk=2, playTime=0.3, flySpeed = 6400",
                     "type = castDir, passBlock=abyss, atk=4, playTime=0.3, flySpeed = 6400",
                     "type = castDir, passBlock=abyss, atk=8, playTime=0.3, flySpeed = 6400",
                     "type = castDir, passBlock=abyss, atk=16, playTime=0.3, flySpeed = 6400",
-                    "type = castDir, passBlock=abyss, atk=32, playTime=0.3, flySpeed = 6400"
+                    "type = castDir, passBlock=abyss, atk=32, playTime=0.3, flySpeed = 6400",
+                    "type = castDir, passBlock=abyss, atk=64, playTime=0.3, flySpeed = 6400"
                 ]
             }
         ],
@@ -54,11 +54,11 @@
         "_powerCost": 3,
         "_tag": "bandit melee",
         "_data": [
-            "hp = 90, randAtk = 8, parry = 8",
-            "hp = 180, randAtk = 16, parry = 16",
-            "hp = 360, randAtk = 32, parry = 32",
-            "hp = 720, randAtk = 64, parry = 64",
-            "hp = 980, randAtk = 64, parry = 64"
+            "hp = 120, randAtk = 10, parry = 10",
+            "hp = 240, randAtk = 20, parry = 20",
+            "hp = 480, randAtk = 40, parry = 40",
+            "hp = 960, randAtk = 80, parry = 80",
+            "hp = 1280, randAtk = 80, parry = 80"
         ],
         "_skills": [
             {
@@ -69,32 +69,14 @@
                 "fxHit": "parHit_base_gold",
                 "snd": "hit slash~3, miss miss~3",
                 "data": [
-                    "type = charge, atk = 3, chargeSpeed = 1200, chargeEnd = 1.5",
-                    "type = charge, atk = 6, chargeSpeed = 1200, chargeEnd = 1.5",
-                    "type = charge, atk = 12, chargeSpeed = 1200, chargeEnd = 1.5",
-                    "type = charge, atk = 24, chargeSpeed = 1200, chargeEnd = 1.5",
-                    "type = charge, atk = 48, chargeSpeed = 1200, chargeEnd = 1.5"
+                    "type = charge, atk = 5, chargeSpeed = 1200, chargeEnd = 1.5",
+                    "type = charge, atk = 10, chargeSpeed = 1200, chargeEnd = 1.5",
+                    "type = charge, atk = 20, chargeSpeed = 1200, chargeEnd = 1.5",
+                    "type = charge, atk = 40, chargeSpeed = 1200, chargeEnd = 1.5",
+                    "type = charge, atk = 80, chargeSpeed = 1200, chargeEnd = 1.5"
                 ],
                 "buffs": [
                     "objHit self endMove 1 2"
-                ]
-            },
-            {
-                "name": "咒骂",
-                "desc": "被击中时，对攻击者施加诅咒伤害",
-                "id": "skill_1",
-                "fxHit": "parHit_blood",
-                "snd": "cast castBlood",
-                "castType": "objHit, aimCaster, target isSelf, caster isEnemy",
-                "data": [
-                    "type = buff"
-                ],
-                "buffs": [
-                    "hpDec 2 2",
-                    "hpDec 4 4",
-                    "hpDec 8 8",
-                    "hpDec 9 9",
-                    "hpDec 12 12"
                 ]
             }
         ],
@@ -117,11 +99,11 @@
         "_powerCost": 2,
         "_tag": "bandit melee",
         "_data": [
-            "hp = 45, randAtk = 4, parry = 4",
-            "hp = 90, randAtk = 8, parry = 8",
-            "hp = 180, randAtk = 16, parry = 16",
-            "hp = 360, randAtk = 32, parry = 32",
-            "hp = 720, randAtk = 64, parry = 64"
+            "hp = 60, randAtk = 6, parry = 6",
+            "hp = 120, randAtk = 12, parry = 12",
+            "hp = 240, randAtk = 24, parry = 24",
+            "hp = 480, randAtk = 48, parry = 48",
+            "hp = 960, randAtk = 96, parry = 96"
         ],
         "_skills": [
             {
@@ -132,11 +114,11 @@
                 "fxHit": "parHit_base_gold",
                 "snd": "hit slash~3, miss miss~3",
                 "data": [
-                    "type = charge, atk = 1, chargeSpeed = 1200, chargeEnd = 1.5",
-                    "type = charge, atk = 2, chargeSpeed = 1200, chargeEnd = 1.5",
-                    "type = charge, atk = 4, chargeSpeed = 1200, chargeEnd = 1.5",
-                    "type = charge, atk = 8, chargeSpeed = 1200, chargeEnd = 1.5",
-                    "type = charge, atk = 16, chargeSpeed = 1200, chargeEnd = 1.5"
+                    "type = charge, atk = 3, chargeSpeed = 1200, chargeEnd = 1.5",
+                    "type = charge, atk = 6, chargeSpeed = 1200, chargeEnd = 1.5",
+                    "type = charge, atk = 12, chargeSpeed = 1200, chargeEnd = 1.5",
+                    "type = charge, atk = 24, chargeSpeed = 1200, chargeEnd = 1.5",
+                    "type = charge, atk = 48, chargeSpeed = 1200, chargeEnd = 1.5"
                 ],
                 "buffs": [
                     "objHit self endMove 1 2"
@@ -144,15 +126,15 @@
             },
             {
                 "name": "搂搂抱抱",
-                "desc": "反击+{0} #3 #6 #12 #24 #48",
+                "desc": "反击+{0} #5 #10 #20 #40 #80",
                 "id": "skill_1",
                 "castType": "pass",
                 "objMod": [
-                    "thorns +3",
-                    "thorns +6",
-                    "thorns +12",
-                    "thorns +24",
-                    "thorns +48"
+                    "thorns +5",
+                    "thorns +10",
+                    "thorns +20",
+                    "thorns +40",
+                    "thorns +80"
                 ]
             }
         ],
@@ -175,11 +157,11 @@
         "_powerCost": 2,
         "_tag": "bandit range",
         "_data": [
-            "hp = 40, randAtk = 4",
-            "hp = 60, randAtk = 8",
-            "hp = 80, randAtk = 16",
-            "hp = 120, randAtk = 32",
-            "hp = 240, randAtk = 64"
+            "hp = 55, randAtk = 6",
+            "hp = 80, randAtk = 12",
+            "hp = 120, randAtk = 24",
+            "hp = 200, randAtk = 48",
+            "hp = 320, randAtk = 96"
         ],
         "_skills": [
             {
@@ -190,24 +172,24 @@
                 "fxHit": "parHit_base_gold 0.5",
                 "snd": "cast bow~3, hit pierce~3, miss missArrow~3",
                 "data": [
-                    "type = castDir, passBlock=abyss, atk=3, playTime=0.5, atkTimes=3, aimError = 7.5",
-                    "type = castDir, passBlock=abyss, atk=6, playTime=0.5, atkTimes=3, aimError = 7.5",
-                    "type = castDir, passBlock=abyss, atk=12, playTime=0.5, atkTimes=3, aimError = 7.5",
-                    "type = castDir, passBlock=abyss, atk=24, playTime=0.5, atkTimes=3, aimError = 7.5",
-                    "type = castDir, passBlock=abyss, atk=48, playTime=0.5, atkTimes=3, aimError = 7.5"
+                    "type = castDir, passBlock=abyss, atk=5, playTime=0.5, atkTimes=3, aimError = 7.5",
+                    "type = castDir, passBlock=abyss, atk=10, playTime=0.5, atkTimes=3, aimError = 7.5",
+                    "type = castDir, passBlock=abyss, atk=20, playTime=0.5, atkTimes=3, aimError = 7.5",
+                    "type = castDir, passBlock=abyss, atk=40, playTime=0.5, atkTimes=3, aimError = 7.5",
+                    "type = castDir, passBlock=abyss, atk=80, playTime=0.5, atkTimes=3, aimError = 7.5"
                 ]
             },
             {
                 "name": "少女强弓",
-                "desc": "穿甲+{0}% #30 #35 #40 #45 #50",
+                "desc": "穿甲+{0}% #35 #40 #50 #60 #70",
                 "id": "skill_1",
                 "castType": "pass",
                 "objMod": [
-                    "armorPierce +0.3",
                     "armorPierce +0.35",
                     "armorPierce +0.4",
-                    "armorPierce +0.45",
-                    "armorPierce +0.5"
+                    "armorPierce +0.5",
+                    "armorPierce +0.6",
+                    "armorPierce +0.7"
                 ]
             }
         ],
@@ -230,11 +212,11 @@
         "_powerCost": 3,
         "_tag": "bandit elite melee",
         "_data": [
-            "hp = 120, randAtk = 12, parry = 6, atkMin = 2",
-            "hp = 140, randAtk = 24, parry = 12, atkMin = 4",
-            "hp = 180, randAtk = 48, parry = 24, atkMin = 8",
-            "hp = 600, randAtk = 96, parry = 48, atkMin = 16",
-            "hp = 900, randAtk = 96, parry = 48, atkMin = 16"
+            "hp = 150, randAtk = 15, parry = 8, atkMin = 3",
+            "hp = 200, randAtk = 30, parry = 16, atkMin = 6",
+            "hp = 300, randAtk = 60, parry = 32, atkMin = 12",
+            "hp = 750, randAtk = 120, parry = 60, atkMin = 24",
+            "hp = 1100, randAtk = 120, parry = 60, atkMin = 24"
         ],
         "_skills": [
             {
@@ -245,27 +227,27 @@
                 "fxHit": "parHit_base_gold",
                 "snd": "hit slash~3, miss miss~3",
                 "data": [
-                    "type = charge, atk = 2, chargeSpeed = 1200, chargeEnd = 2",
                     "type = charge, atk = 4, chargeSpeed = 1200, chargeEnd = 2",
                     "type = charge, atk = 8, chargeSpeed = 1200, chargeEnd = 2",
                     "type = charge, atk = 16, chargeSpeed = 1200, chargeEnd = 2",
-                    "type = charge, atk = 32, chargeSpeed = 1200, chargeEnd = 2"
+                    "type = charge, atk = 32, chargeSpeed = 1200, chargeEnd = 2",
+                    "type = charge, atk = 64, chargeSpeed = 1200, chargeEnd = 2"
                 ]
             },
             {
                 "name": "嗜血",
-                "desc": "行动结束时攻击永久+{0} #1 #2 #4 #8 #16",
+                "desc": "行动结束时攻击永久+{0} #2 #3 #5 #8 #12",
                 "id": "skill_1",
                 "castType": "objStop, aimSelf, caster isSelf, skillCastType",
                 "data": [
                     "type = buff"
                 ],
                 "buffs": [
-                    "#self atk +1 keep",
                     "#self atk +2 keep",
                     "#self atk +3 keep",
-                    "#self atk +4 keep",
-                    "#self atk +5 keep"
+                    "#self atk +5 keep",
+                    "#self atk +8 keep",
+                    "#self atk +12 keep"
                 ]
             },
             {
@@ -291,11 +273,11 @@
                 "snd": "cast castCircleSlash, hit slash~3, miss miss~3",
                 "castType": "objMove, aimSelf, caster isSelf, isId skill_2",
                 "data": [
-                    "type = castPos, atk = -3, hitRadius = 120, playTime = 0.2",
-                    "type = castPos, atk = -6, hitRadius = 120, playTime = 0.2",
-                    "type = castPos, atk = -12, hitRadius = 120, playTime = 0.2",
-                    "type = castPos, atk = -24, hitRadius = 120, playTime = 0.2",
-                    "type = castPos, atk = -48, hitRadius = 120, playTime = 0.2"
+                    "type = castPos, atk = -5, hitRadius = 140, playTime = 0.2",
+                    "type = castPos, atk = -10, hitRadius = 140, playTime = 0.2",
+                    "type = castPos, atk = -20, hitRadius = 140, playTime = 0.2",
+                    "type = castPos, atk = -40, hitRadius = 140, playTime = 0.2",
+                    "type = castPos, atk = -80, hitRadius = 140, playTime = 0.2"
                 ]
             }
         ],
@@ -318,11 +300,11 @@
         "_powerCost": 3,
         "_tag": "bandit elite range",
         "_data": [
-            "hp = 40, randAtk = 6, atkMin = 1",
-            "hp = 80, randAtk = 12, atkMin = 2",
-            "hp = 160, randAtk = 24, atkMin = 4",
-            "hp = 320, randAtk = 48, atkMin = 8",
-            "hp = 480, randAtk = 96, atkMin = 16"
+            "hp = 55, randAtk = 8, atkMin = 2",
+            "hp = 100, randAtk = 16, atkMin = 4",
+            "hp = 200, randAtk = 32, atkMin = 8",
+            "hp = 400, randAtk = 64, atkMin = 16",
+            "hp = 600, randAtk = 128, atkMin = 24"
         ],
         "_skills": [
             {
@@ -334,11 +316,11 @@
                 "fxHit": "parHit_base_gold",
                 "snd": "cast swingH~3, hit pierce~3, miss missArrow~3",
                 "data": [
-                    "type = castDir, passBlock=abyss, atk=3, playTime=0.5, atkTimes=3, aimError = 7.5",
-                    "type = castDir, passBlock=abyss, atk=6, playTime=0.5, atkTimes=3, aimError = 7.5",
-                    "type = castDir, passBlock=abyss, atk=12, playTime=0.5, atkTimes=3, aimError = 7.5",
-                    "type = castDir, passBlock=abyss, atk=24, playTime=0.5, atkTimes=3, aimError = 7.5",
-                    "type = castDir, passBlock=abyss, atk=48, playTime=0.5, atkTimes=3, aimError = 7.5"
+                    "type = castDir, passBlock=abyss, atk=5, playTime=0.5, atkTimes=3, aimError = 7.5",
+                    "type = castDir, passBlock=abyss, atk=10, playTime=0.5, atkTimes=3, aimError = 7.5",
+                    "type = castDir, passBlock=abyss, atk=20, playTime=0.5, atkTimes=3, aimError = 7.5",
+                    "type = castDir, passBlock=abyss, atk=40, playTime=0.5, atkTimes=3, aimError = 7.5",
+                    "type = castDir, passBlock=abyss, atk=80, playTime=0.5, atkTimes=3, aimError = 7.5"
                 ]
             },
             {
@@ -355,7 +337,7 @@
                     "type = castPos, passBlock=abyss wall, atkDecay=1, atk=-10000, hitRadius=30, playTime = 0.1, atkTimes=9"
                 ],
                 "buffs": [
-                    "objHit target endMove 2 2"
+                    "objHit target endMove 3 3"
                 ]
             },
             {
@@ -368,11 +350,11 @@
                 "snd": "cast swingH~3, hit pierce~3, miss missArrow~3",
                 "castType": "objHit, aimTarget, target isEnemy, skillTag trap, selfNotFrozen",
                 "data": [
-                    "type = castDir, passBlock=abyss, atk=1, playTime=0.5, atkTimes=1, aimError = 7.5",
-                    "type = castDir, passBlock=abyss, atk=2, playTime=0.5, atkTimes=1, aimError = 7.5",
-                    "type = castDir, passBlock=abyss, atk=4, playTime=0.5, atkTimes=1, aimError = 7.5",
-                    "type = castDir, passBlock=abyss, atk=8, playTime=0.5, atkTimes=1, aimError = 7.5",
-                    "type = castDir, passBlock=abyss, atk=16, playTime=0.5, atkTimes=1, aimError = 7.5"
+                    "type = castDir, passBlock=abyss, atk=2, playTime=0.5, atkTimes=2, aimError = 7.5",
+                    "type = castDir, passBlock=abyss, atk=4, playTime=0.5, atkTimes=2, aimError = 7.5",
+                    "type = castDir, passBlock=abyss, atk=8, playTime=0.5, atkTimes=2, aimError = 7.5",
+                    "type = castDir, passBlock=abyss, atk=16, playTime=0.5, atkTimes=2, aimError = 7.5",
+                    "type = castDir, passBlock=abyss, atk=32, playTime=0.5, atkTimes=2, aimError = 7.5"
                 ]
             }
         ],
@@ -395,11 +377,11 @@
         "_powerCost": 4,
         "_tag": "bandit elite range",
         "_data": [
-            "hp = 80, randAtkM = 3, atkMin = 1",
-            "hp = 120, randAtkM = 6, atkMin = 2",
-            "hp = 240, randAtkM = 12, atkMin = 4",
-            "hp = 960, randAtkM = 24, atkMin = 8",
-            "hp = 1600, randAtkM = 48, atkMin = 16"
+            "hp = 100, randAtkM = 4, atkMin = 2",
+            "hp = 160, randAtkM = 8, atkMin = 4",
+            "hp = 320, randAtkM = 16, atkMin = 8",
+            "hp = 1200, randAtkM = 32, atkMin = 16",
+            "hp = 2000, randAtkM = 64, atkMin = 32"
         ],
         "_skills": [
             {
@@ -411,11 +393,11 @@
                 "snd": "cast castGernade, hit cannonExplode",
                 "castType": "cast, aimEnemy",
                 "data": [
-                    "type=castPos, passBlock=abyss wall block, atkM=4, atkTimes = 3, playTime=0.2, hitRadius=160, aimError=320",
-                    "type=castPos, passBlock=abyss wall block, atkM=8, atkTimes = 3, playTime=0.2, hitRadius=160, aimError=320",
-                    "type=castPos, passBlock=abyss wall block, atkM=16, atkTimes = 3, playTime=0.2, hitRadius=160, aimError=320",
-                    "type=castPos, passBlock=abyss wall block, atkM=32, atkTimes = 3, playTime=0.2, hitRadius=160, aimError=320",
-                    "type=castPos, passBlock=abyss wall block, atkM=64, atkTimes = 3, playTime=0.2, hitRadius=160, aimError=320"
+                    "type=castPos, passBlock=abyss wall block, atkM=6, atkTimes = 3, playTime=0.2, hitRadius=180, aimError=320",
+                    "type=castPos, passBlock=abyss wall block, atkM=12, atkTimes = 3, playTime=0.2, hitRadius=180, aimError=320",
+                    "type=castPos, passBlock=abyss wall block, atkM=24, atkTimes = 3, playTime=0.2, hitRadius=180, aimError=320",
+                    "type=castPos, passBlock=abyss wall block, atkM=48, atkTimes = 3, playTime=0.2, hitRadius=180, aimError=320",
+                    "type=castPos, passBlock=abyss wall block, atkM=96, atkTimes = 3, playTime=0.2, hitRadius=180, aimError=320"
                 ]
             },
             {
@@ -428,24 +410,24 @@
                 "castType": "objKill, aimSelf, target isSelf",
                 "exData": "posSelf rand 0 160",
                 "data": [
-                    "type = castPos, atkM=5, atkTimes = 3, playTime=0.2, hitRadius=160, trigger=1",
-                    "type = castPos, atkM=10, atkTimes = 3, playTime=0.2, hitRadius=160, trigger=1",
-                    "type = castPos, atkM=20, atkTimes = 3, playTime=0.2, hitRadius=160, trigger=1",
-                    "type = castPos, atkM=40, atkTimes = 3, playTime=0.2, hitRadius=160, trigger=1",
-                    "type = castPos, atkM=80, atkTimes = 3, playTime=0.2, hitRadius=160, trigger=1"
+                    "type = castPos, atkM=8, atkTimes = 3, playTime=0.2, hitRadius=180, trigger=1",
+                    "type = castPos, atkM=16, atkTimes = 3, playTime=0.2, hitRadius=180, trigger=1",
+                    "type = castPos, atkM=32, atkTimes = 3, playTime=0.2, hitRadius=180, trigger=1",
+                    "type = castPos, atkM=64, atkTimes = 3, playTime=0.2, hitRadius=180, trigger=1",
+                    "type = castPos, atkM=128, atkTimes = 3, playTime=0.2, hitRadius=180, trigger=1"
                 ]
             },
             {
                 "name": "爆炸冲击",
-                "desc": "{0}%几率使击中的敌人眩晕 #30 #35 #40 #45 #50",
+                "desc": "{0}%几率使击中的敌人眩晕 #35 #40 #50 #60 #70",
                 "id": "skill_2",
                 "castType": "objHit, aimTarget, caster isSelf, target isEnemy",
                 "data": [
-                    "type = buff, buffPierce = 0.3",
                     "type = buff, buffPierce = 0.35",
                     "type = buff, buffPierce = 0.4",
-                    "type = buff, buffPierce = 0.45",
-                    "type = buff, buffPierce = 0.5"
+                    "type = buff, buffPierce = 0.5",
+                    "type = buff, buffPierce = 0.6",
+                    "type = buff, buffPierce = 0.7"
                 ],
                 "buffs": [
                     "faint 1 0 2"
@@ -471,11 +453,11 @@
         "_sndType": "FCS25",
         "_snd": "+0.02|atk Weak attack~5, atkL Medium attack~5, atkSA Strong attack~5, hit Damage~5, hitL Large damage~4, die damage~5, select Choice~2, thanks Thank you~2",
         "_data": [
-            "hp = 120, randAtkM = 3, atkMin = 1",
-            "hp = 240, randAtkM = 6, atkMin = 2",
-            "hp = 480, randAtkM = 12, atkMin = 3",
-            "hp = 1600, randAtkM = 24, atkMin = 4",
-            "hp = 3200, randAtkM = 48, atkMin = 5"
+            "hp = 150, randAtkM = 5, atkMin = 2",
+            "hp = 300, randAtkM = 10, atkMin = 4",
+            "hp = 600, randAtkM = 20, atkMin = 8",
+            "hp = 2000, randAtkM = 40, atkMin = 16",
+            "hp = 4000, randAtkM = 80, atkMin = 32"
         ],
         "_skills": [
             {

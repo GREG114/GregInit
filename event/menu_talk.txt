@@ -531,8 +531,23 @@
 					],
 					"stay",
 					
+				],		
+				"杀死":[	
+					"msgBox null 确定要杀死对方吗？\n\n·杀死对方将使其永远消失 confirm",
+					"waitUi: ui_msgBox",
+					[
+						"isGlbVal temp:msgBox == ok",
+						"snd punch1",						
+						"roleKill",	
+						"addItem soulRed 100",
+						"addItem 1Hand/2Hand/range/staff/sp/lArmor/mArmor/hArmor/robe/clothes/ring/necklace/shoe/helm:enchant2:0",
+						"dayCost"
+					],
+
 				],
-				
+				"强迫": [
+					"appendStory menu_fuckSlave",
+				],
 				"返回上级菜单":[
 					"return",
 				],

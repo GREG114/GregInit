@@ -1,4 +1,73 @@
-[
+[    {
+        "_name": "咒术士",
+        "_desc": "",
+        "_id": "zaku_assist_curse",
+        "_pfb": "char",
+        "_img": "zaku_assist_curse_ic",
+        "_cardImg": "zaku_assist_curse",
+        "_cardBg": "gold",
+        "_tag": "unit1 assist uas",
+        "_sort": 56002,
+        "_trueName": "classAssist",
+        "_snd": "hit human_hit~2, hitL human_hitL~2, die human_die",
+        "_showSize": 44,
+        "_data": [
+            "manaCost = 2, hp = 18, zoc = 90",
+            "manaCost = 2, hp = 36, zoc = 90",
+            "manaCost = 2, hp = 72, zoc = 90",
+            "manaCost = 2, hp = 144, zoc = 90",
+            "manaCost = 2, hp = 216, zoc = 90"
+        ],
+        "_skills": [
+            {
+                "name": null,
+                "desc": null,
+                "id": "base",
+                "fx": "parFly_shadow",
+                "fxHit": "parHit_magic_shadow",
+                "snd": "cast castShadow, hit hitShadow, miss missMagic",
+                "data": [
+                    "type = castDir, passBlock=abyss, flyCol=40, atkM=4, playTime=0.5, atkTimes=3",
+                    "type = castDir, passBlock=abyss, flyCol=40, atkM=8, playTime=0.5, atkTimes=3",
+                    "type = castDir, passBlock=abyss, flyCol=40, atkM=16, playTime=0.5, atkTimes=3",
+                    "type = castDir, passBlock=abyss, flyCol=40, atkM=32, playTime=0.5, atkTimes=3",
+                    "type = castDir, passBlock=abyss, flyCol=40, atkM=48, playTime=0.5, atkTimes=3"
+                ]
+            },
+            {
+                "name": "诅咒",
+                "desc": "击中的敌人本回合将叠加-{0}护甲 #1 #2 #4 #8 #12",
+                "id": "skill_1",
+                "wikiTips": "armor",
+                "castType": "objHit, aimTarget, caster isSelf",
+                "data": [
+                    "type = buff"
+                ],
+                "buffs": [
+                    "armorDec 1 1",
+                    "armorDec 2 2",
+                    "armorDec 4 4",
+                    "armorDec 8 8",
+                    "armorDec 12 12"
+                ]
+            },
+            {
+                "name": "腐朽之尘",
+                "desc": "必伤+{0}，魔法+{1} #2 1 #4 2 #8 4 #16 8 #24 12",
+                "id": "skill_2",
+                "wikiTips": "atkMin atkM",
+                "castType": "pass",
+                "objMod": [
+                    "atkMin +2, atkM +1",
+                    "atkMin +4, atkM +2",
+                    "atkMin +8, atkM +4",
+                    "atkMin +16, atkM +8",
+                    "atkMin +24, atkM +12"
+                ]
+            }
+        ],
+        "_campSkillDesc": null
+    },
     {//黑之使者
         "_name": "黑之使者",
         "_desc": "",

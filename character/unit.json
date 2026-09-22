@@ -309,9 +309,9 @@
         ],
         "_campSkillDesc": null
     },
-    { 
+    {//女家丁
         "_name": "女家丁",
-        "_desc": "最廉价的近战单位",
+        "_desc": "最廉价的近战单位，擅长穿透攻击",
         "_id": "zaku_base_spear",
         "_pfb": "char",
         "_img": "GregRes/ic_mn_00002.png",
@@ -323,11 +323,11 @@
         "_sndType": "FCS20",
         "_snd": "+0.02|atk Weak attack~3, atkL Medium attack~3, atkSA Strong attack~3, hit Damage~3, hitL Large damage~3, die damage~4, select Choice~2, thanks Thank you~2",
         "_data": [
-            "manaCost = 1, hp = 50, zoc = 160, parry = 2, atkMin = 5",
-            "manaCost = 1, hp = 75, zoc = 160, parry = 3, atkMin = 10",
-            "manaCost = 1, hp = 125, zoc = 160, parry = 5, atkMin = 15",
-            "manaCost = 1, hp = 200, zoc = 160, parry = 8, atkMin = 20",
-            "manaCost = 1, hp = 325, zoc = 160, parry = 11, atkMin = 25"
+            "manaCost = 1, hp = 70, zoc = 160, parry = 3, atkMin = 8",
+            "manaCost = 1, hp = 100, zoc = 160, parry = 4, atkMin = 12",
+            "manaCost = 1, hp = 150, zoc = 160, parry = 6, atkMin = 18",
+            "manaCost = 1, hp = 225, zoc = 160, parry = 9, atkMin = 25",
+            "manaCost = 1, hp = 350, zoc = 160, parry = 12, atkMin = 35"
         ],
         "_skills": [
             {
@@ -338,25 +338,25 @@
                 "fxHit": "parHit_base_gold",
                 "snd": "hit slash~3, miss miss~3",
                 "data": [
-                    "type = charge, atk = 4, pierce=2",
-                    "type = charge, atk = 6, pierce=2",
-                    "type = charge, atk = 8, pierce=2",
-                    "type = charge, atk = 11, pierce=2",
-                    "type = charge, atk = 20, pierce=2"
+                    "type = charge, atk = 8, pierce=3",
+                    "type = charge, atk = 12, pierce=3",
+                    "type = charge, atk = 18, pierce=3",
+                    "type = charge, atk = 28, pierce=3",
+                    "type = charge, atk = 40, pierce=3"
                 ]
             },
             {
-                "name": "铁制苦无",
-                "desc": "攻击+{0} #5 #7 #9 #12 #25",
+                "name": "长枪精通",
+                "desc": "攻击+{0}，穿透+{1} #4 1 #8 1 #14 1 #22 1 #32 1",
                 "id": "skill_1",
-                "wikiTips": "atk",
+                "wikiTips": "atk pierce",
                 "castType": "pass",
                 "objMod": [
-                    "atk +2",
-                    "atk +4",
-                    "atk +8",
-                    "atk +16",
-                    "atk +32"
+                    "atk +4, pierce +1",
+                    "atk +8, pierce +1",
+                    "atk +14, pierce +1",
+                    "atk +22, pierce +1",
+                    "atk +32, pierce +1"
                 ]
             },
             {
@@ -370,110 +370,58 @@
                 "snd": "cast castGroundSlash, hit slash~3, miss miss~3",
                 "castType": "objHit, aimTarget, caster isAlly, target isEnemy, skillCastType, selfNotFrozen",
                 "data": [
-                    "type = castDir, passBlock = abyss, atk = 2, playTime=0.25, range = 500, pierce = 100, flyCol = 20, flySpeed = 1500, aimError = -5",
-                    "type = castDir, passBlock = abyss, atk = 4, playTime=0.25, range = 600, pierce = 100, flyCol = 20, flySpeed = 1500, aimError = -5",
-                    "type = castDir, passBlock = abyss, atk = 8, playTime=0.25, range = 700, pierce = 100, flyCol = 20, flySpeed = 1500, aimError = -5",
-                    "type = castDir, passBlock = abyss, atk = 16, playTime=0.25, range = 1000, pierce = 100, flyCol = 20, flySpeed = 1500, aimError = -5",
-                    "type = castDir, passBlock = abyss, atk = 32, playTime=0.25, range = 1100, pierce = 100, flyCol = 20, flySpeed = 1500, aimError = -5"
+                    "type = castDir, passBlock = abyss, atk = 6, playTime=0.25, range = 600, pierce = 100, flyCol = 20, flySpeed = 1500, aimError = -5",
+                    "type = castDir, passBlock = abyss, atk = 10, playTime=0.25, range = 700, pierce = 100, flyCol = 20, flySpeed = 1500, aimError = -5",
+                    "type = castDir, passBlock = abyss, atk = 16, playTime=0.25, range = 800, pierce = 100, flyCol = 20, flySpeed = 1500, aimError = -5",
+                    "type = castDir, passBlock = abyss, atk = 24, playTime=0.25, range = 1000, pierce = 100, flyCol = 20, flySpeed = 1500, aimError = -5",
+                    "type = castDir, passBlock = abyss, atk = 36, playTime=0.25, range = 1200, pierce = 100, flyCol = 20, flySpeed = 1500, aimError = -5"
+                ]
+            },
+            {
+                "name": "突刺反击",
+                "desc": "被近战敌人击中时，反击{0}伤害 #8 #12 #18 #28 #40",
+                "id": "skill_3",
+                "fxCast": "parCast_move",
+                "fxHit": "parHit_base_gold",
+                "snd": "hit slash~3, miss miss~3",
+                "castType": "objAtk, aimCaster, target isSelf, caster isEnemy, caster disSelf < 200, selfNotFrozen",
+                "data": [
+                    "type = charge, atk = 8, chargeTime = 0.1, chargeEnd = 1",
+                    "type = charge, atk = 12, chargeTime = 0.1, chargeEnd = 1",
+                    "type = charge, atk = 18, chargeTime = 0.1, chargeEnd = 1",
+                    "type = charge, atk = 28, chargeTime = 0.1, chargeEnd = 1",
+                    "type = charge, atk = 40, chargeTime = 0.1, chargeEnd = 1"
+                ],
+                "buffs": [
+                    "objHit self endMove 1 1"
                 ]
             }
         ],
         "_initPersonality": "adventurer",
         "_campSkillDesc": null
     },
-	{
-		"_id": "zaku_guard_spear",
-		"_pfb": "char",
+    {//持矛女枪兵
+        "_name": "持矛女枪兵",
+        "_desc": "方阵枪兵，敌人靠近时发动反击，队友越多越强",
+        "_id": "zaku_guard_spear",
+        "_pfb": "char",
         "_img": "GregRes/infantry/ic_infantry_1.png",
         "_cardImg": "GregRes/infantry/infantry_1.png",
-		"_cardBg": "blue",
-		"_tag": "unit1 guard ug",
-		"_sort": 26001,
-		"_trueName": "classGuard",
+        "_cardBg": "blue",
+        "_tag": "unit1 guard ug",
+        "_sort": 26001,
+        "_trueName": "classGuard",
         "_sndType": "FCS20",
         "_snd": "+0.02|atk Weak attack~3, atkL Medium attack~3, atkSA Strong attack~3, hit Damage~3, hitL Large damage~3, die damage~4, select Choice~2, thanks Thank you~2",
-		"_showSize": 54,
-		"_colSize": 42,
-		"_data": [
-            "manaCost = 1, parryHold = 0.5, hp = 80, zoc = 160, parry = 24, atkMin = 15, pierce = 1",
-            "manaCost = 1, parryHold = 0.5, hp = 200, zoc = 160, parry = 48, atkMin = 30, pierce = 1",
-            "manaCost = 1, parryHold = 0.5, hp = 300, zoc = 160, parry = 96, atkMin = 45, pierce = 1",
-            "manaCost = 2, parryHold = 0.5, hp = 425, zoc = 160, parry = 128, atkMin = 60, pierce = 1",
-            "manaCost = 2, parryHold = 0.5, hp = 800, zoc = 160, parry = 192, atkMin = 75, pierce = 1"
-		],
-		"_skills": [
-			{"id": "base",
-				"fxCast": "parCast_move",
-				"fxHit": "parHit_base_gold",
-				"snd": "hit slash~3, miss miss~3",
-				"data": [
-					"type = charge, atk = 6, chargeTime = 1.35",
-					"type = charge, atk = 12, chargeTime = 1.35",
-					"type = charge, atk = 24, chargeTime = 1.35",
-					"type = charge, atk = 48, chargeTime = 1.35",
-					"type = charge, atk = 72, chargeTime = 1.35"
-				],
-				"buffs": ["objHit self endMove 2.5 2.5"]
-			},
-			{"id": "skill_1",
-				"wikiTips": "atk thorns",
-				"snd": "cast weaponDraw",
-				"castType": "objStay, aimSelf, caster isSelf",
-				"data": ["type = buff"],
-				"buffs":[
-					"#self atk team0Count*1, #self thorns team0Count*1",
-					"#self atk team0Count*2, #self thorns team0Count*2",
-					"#self atk team0Count*4, #self thorns team0Count*4",
-					"#self atk team0Count*8, #self thorns team0Count*8",
-					"#self atk team0Count*12, #self thorns team0Count*12"
-				]
-			},
-            {
-                "name": "混战",
-                "desc": "攻击靠近的敌人",
-                "id": "skill_1",
-                "fxCast": "parCast_move",
-                "fxHit": "parHit_base_gold",
-                "snd": "hit slash~3, miss miss~3",
-                "castType": "objMove, aimCaster, caster isEnemy, caster disSelf < 480, selfNotFrozen",
-                "data": [
-                    "type = charge, atk = 20, chargeTime = 0.1, chargeEnd = 1",
-                    "type = charge, atk = 40, chargeTime = 0.2, chargeEnd = 1",
-                    "type = charge, atk = 80, chargeTime = 0.3, chargeEnd = 1",
-                    "type = charge, atk = 160, chargeTime = 0.4, chargeEnd = 1",
-                    "type = charge, atk = 240, chargeTime = 0.5, chargeEnd = 1"
-                ],
-                "buffs": [
-                    "objHit self endMove 1 1"
-                ]
-            }
-		],
-	},
-    
-    { //江芷薇-纵横江湖
-        "_id": "zaku_melee_hammer",
-        "_name": "洗剑阁嫡传女弟子",
-        "_desc": "正规军",
-        "_pfb": "char",
-        "_img": "GregRes/ic_mn_00005.png",
-        "_cardImg": "GregRes/mn_00005.png",
-        "_cardBg": "red",
-        "_trueName": "绝剑仙子",
-        "_sort": 16001,
-        "_tag": "unit1 melee um",
-        "_powerCost": 1,
-        "_showSize": 44,
-        "_colSize": 36,
+        "_showSize": 54,
+        "_colSize": 42,
         "_data": [
-            "manaCost = 1, hp = 80, zoc = 160, parry = 24, atkMin = 15",
-            "manaCost = 1, hp = 200, zoc = 160, parry = 48, atkMin = 30",
-            "manaCost = 1, hp = 300, zoc = 160, parry = 96, atkMin = 45",
-            "manaCost = 2, hp = 425, zoc = 160, parry = 128, atkMin = 60",
-            "manaCost = 2, hp = 800, zoc = 160, parry = 192, atkMin = 75"
+            "manaCost = 2, parryHold = 0.5, hp = 60, zoc = 160, parry = 12, thorns = 4, pierce = 1",
+            "manaCost = 2, parryHold = 0.5, hp = 120, zoc = 160, parry = 24, thorns = 8, pierce = 1",
+            "manaCost = 2, parryHold = 0.5, hp = 240, zoc = 160, parry = 48, thorns = 16, pierce = 1",
+            "manaCost = 2, parryHold = 0.5, hp = 480, zoc = 160, parry = 96, thorns = 32, pierce = 1",
+            "manaCost = 2, parryHold = 0.5, hp = 960, zoc = 160, parry = 144, thorns = 48, pierce = 1"
         ],
-        "_sndType": "FCS20",
-        "_snd": "+0.03|enter Start~2, enterBad Dying turn~2, atk Weak attack~5, atkL Medium attack~5, atkSA Strong attack~5, hit Damage~5, hitL Large damage~5, die Unable to fight~2, cheer Victory~2, select Choice~2, thanks Thank you~2, lvUp growth_Level up~2",
-        "_reAction": 0,
         "_skills": [
             {
                 "name": null,
@@ -483,75 +431,57 @@
                 "fxHit": "parHit_base_gold",
                 "snd": "hit slash~3, miss miss~3",
                 "data": [
-                    "type = charge, atk = 5, pierce=2",
-                    "type = charge, atk = 10, pierce=2",
-                    "type = charge, atk = 20, pierce=2",
-                    "type = charge, atk = 40, pierce=2",
-                    "type = charge, atk = 80, pierce=2"
+                    "type = charge, atk = 10, chargeTime = 1.35",
+                    "type = charge, atk = 20, chargeTime = 1.35",
+                    "type = charge, atk = 40, chargeTime = 1.35",
+                    "type = charge, atk = 80, chargeTime = 1.35",
+                    "type = charge, atk = 120, chargeTime = 1.35"
+                ],
+                "buffs": [
+                    "objHit self endMove 2.5 2.5"
                 ]
             },
             {
+                "name": "枪盾截击",
+                "desc": "敌人靠近时，用盾牌格挡并以长矛反击",
                 "id": "skill_1",
-                "name": "少女对剑的执着",
-                "desc": "攻击+{0}，击破+{1} #2 4 #4 8 #8 16 #16 32 #32 64",
-                "castType": "pass",
-                "data": [],
-                "wikiTips": "atk parryBreak",
-                "objMod": [
-                    "atk +4, parryBreak +4",
-                    "atk +8, parryBreak +8",
-                    "atk +16, parryBreak +16",
-                    "atk +32, parryBreak +32",
-                    "atk +64, parryBreak +48"
-                ]
-            },
-            {
-                "id": "skill_2",
-                "name": "剑出无我",
-                "desc": "向友军击中的目标打出斩击",
-                "ani": "cast block noCol jump 0.2 120",
-                "fxCast": "parCast_enchant_gold",
-                "fx": "parFly_groundSlash",
-                "camShake": "cast 16",
-                "snd": "cast castGroundSlash, hit slash~3, miss miss~3",
-                "castType": "objHit, aimTarget, caster isAlly, target isEnemy, skillCastType, selfNotFrozen",
+                "fxCast": "parCast_move",
+                "fxHit": "parHit_base_gold",
+                "snd": "hit slash~3, miss miss~3",
+                "castType": "objMove, aimCaster, caster isEnemy, caster disSelf < 320, selfNotFrozen",
                 "data": [
-                    "type = castDir, passBlock = abyss, atk = 2, playTime=0.1, range = 1100, pierce = 100, flyCol = 20, flySpeed = 1500, aimError = -5",
-                    "type = castDir, passBlock = abyss, atk = 4, playTime=0.1, range = 1500, pierce = 100, flyCol = 20, flySpeed = 1500, aimError = -5",
-                    "type = castDir, passBlock = abyss, atk = 8, playTime=0.1, range = 1800, pierce = 100, flyCol = 20, flySpeed = 1500, aimError = -5",
-                    "type = castDir, passBlock = abyss, atk = 16, playTime=0.1, range = 3000, pierce = 100, flyCol = 20, flySpeed = 1500, aimError = -5",
-                    "type = castDir, passBlock = abyss, atk = 32, playTime=0.1, range = 3000, pierce = 100, flyCol = 20, flySpeed = 1500, aimError = -5"
+                    "type = charge, atk = 14, pierce = 1, chargeTime = 0.1, chargeEnd = 1",
+                    "type = charge, atk = 28, pierce = 1, chargeTime = 0.1, chargeEnd = 1",
+                    "type = charge, atk = 56, pierce = 1, chargeTime = 0.1, chargeEnd = 1",
+                    "type = charge, atk = 112, pierce = 1, chargeTime = 0.1, chargeEnd = 1",
+                    "type = charge, atk = 168, pierce = 1, chargeTime = 0.1, chargeEnd = 1"
+                ],
+                "buffs": [
+                    "objHit self endMove 1 1"
                 ]
             },
             {
-                "name": "剑气勃发",
-                "desc": "射击+{0} 分裂+{1} #1 0 #2 0 #2 3 #2 3 #3 5",
-                "id": "skill_3",
-                "castType": "pass",
-                "objMod": [
-                    "atkTimes +1",
-                    "atkTimes +2",
-                    "atkTimes +2, flySpread +3, castAngle +20",
-                    "atkTimes +2, flySpread +3, castAngle +30",
-                    "atkTimes +3, flySpread +5, castAngle +45"
+                "name": "长矛方阵",
+                "desc": "场上每有一个友军，自身攻击+{0}，反击+{1} #2 1 #4 2 #8 4 #16 8 #24 12",
+                "id": "skill_2",
+                "wikiTips": "atk thorns",
+                "snd": "cast weaponDraw",
+                "castType": "objStay, aimSelf, caster isSelf",
+                "data": [
+                    "type = buff"
+                ],
+                "buffs": [
+                    "#self atk team0Count*2, #self thorns team0Count*1",
+                    "#self atk team0Count*4, #self thorns team0Count*2",
+                    "#self atk team0Count*8, #self thorns team0Count*4",
+                    "#self atk team0Count*16, #self thorns team0Count*8",
+                    "#self atk team0Count*24, #self thorns team0Count*12"
                 ]
             }
         ],
-        "_initSkills": null,
-        "_ai": [],
-        "_ai1": [],
-        "_ai2": [],
-        "_initCardsGrp": null,
-        "_campSkillDesc": "zaku_melee_hammer_campSkillDesc",
-        "_campSkillFail": "zaku_melee_hammer_campSkillFail",
-        "_campSkillCmd": null,
-        "_initGender": null,
-        "_initPersonality": null,
-        "_initAge": 0,
-        "_initAgeMax": 0,
-        "_initFeatures": [],
-        "_idleMove": null
+        "_campSkillDesc": null
     },
+
     { //盾娘芷若
         "_name": "持盾女兵",
         "_desc": "最廉价的防御单位",

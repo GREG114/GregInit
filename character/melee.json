@@ -1,0 +1,345 @@
+[    
+    {
+        "_name": "双手剑士",
+        "_desc": "正规军",
+        "_id": "zaku_melee_sword",
+        "_pfb": "char",
+        "_img": "zaku_melee_sword_ic",
+        "_cardImg": "zaku_melee_sword",
+        "_cardBg": "red",
+        "_tag": "unit1 melee um",
+        "_sort": 16000,
+        "_trueName": "classMelee",
+        "_snd": "hit human_hit~2, hitL human_hitL~2, die human_die",
+        "_showSize": 44,
+        "_data": [
+            "manaCost = 2, hp = 30, zoc = 160, parry = 3",
+            "manaCost = 2, hp = 60, zoc = 160, parry = 6",
+            "manaCost = 2, hp = 120, zoc = 160, parry = 12",
+            "manaCost = 2, hp = 240, zoc = 160, parry = 24",
+            "manaCost = 2, hp = 360, zoc = 160, parry = 36"
+        ],
+        "_skills": [
+            {
+                "name": null,
+                "desc": null,
+                "id": "base",
+                "fxCast": "parCast_move",
+                "fxHit": "parHit_base_gold",
+                "snd": "hit slash~3, miss miss~3",
+                "data": [
+                    "type = charge, atk = 6",
+                    "type = charge, atk = 12",
+                    "type = charge, atk = 24",
+                    "type = charge, atk = 48",
+                    "type = charge, atk = 72"
+                ]
+            },
+            {
+                "name": "回旋斩",
+                "desc": "当友军击中敌人时，向周围斩击",
+                "id": "skill_1",
+                "fx": "aoe_slashCircle gfx_slashCircle Ox1.2 1 1 1 false true",
+                "fxHit": "parHit_base_gold",
+                "snd": "cast swingH~3, hit slash~3, miss miss~3",
+                "castType": "objHit, aimSelf, target isEnemy, caster isAlly, selfNotFrozen",
+                "data": [
+                    "type = castPos, atk = 3, hitRadius = 120, playTime=0.35",
+                    "type = castPos, atk = 6, hitRadius = 120, playTime=0.35",
+                    "type = castPos, atk = 12, hitRadius = 120, playTime=0.35",
+                    "type = castPos, atk = 24, hitRadius = 120, playTime=0.35",
+                    "type = castPos, atk = 48, hitRadius = 120, playTime=0.35"
+                ]
+            },
+            {
+                "name": "大剑精通",
+                "desc": "攻击+{0}，格挡+{1} #2 1 #4 2 #8 4 #16 8 #24 12",
+                "id": "skill_2",
+                "wikiTips": "atk parry",
+                "castType": "pass",
+                "objMod": [
+                    "atk +2, parry +1",
+                    "atk +4, parry +2",
+                    "atk +8, parry +4",
+                    "atk +16, parry +8",
+                    "atk +24, parry +12"
+                ]
+            }
+        ],
+        "_campSkillDesc": null
+    },
+    {
+        "_name": "战锤勇士",
+        "_desc": "正规军",
+        "_id": "zaku_melee_hammer",
+        "_pfb": "char",
+        "_img": "zaku_melee_hammer_ic",
+        "_cardImg": "zaku_melee_hammer",
+        "_cardBg": "red",
+        "_tag": "unit1 melee um",
+        "_sort": 16001,
+        "_trueName": "classMelee",
+        "_snd": "hit human_hit~2, hitL human_hitL~2, die human_die",
+        "_showSize": 44,
+        "_data": [
+            "manaCost = 2, hp = 30, zoc = 160, parry = 4, atkMin = 1",
+            "manaCost = 2, hp = 60, zoc = 160, parry = 8, atkMin = 2",
+            "manaCost = 2, hp = 120, zoc = 160, parry = 16, atkMin = 4",
+            "manaCost = 2, hp = 240, zoc = 160, parry = 32, atkMin = 8",
+            "manaCost = 2, hp = 360, zoc = 160, parry = 48, atkMin = 12"
+        ],
+        "_skills": [
+            {
+                "name": null,
+                "desc": null,
+                "id": "base",
+                "fxCast": "parCast_move",
+                "fxHit": "parHit_punch_gold",
+                "snd": "hit punch~3, miss swingH~3",
+                "data": [
+                    "type = charge, atk = 5",
+                    "type = charge, atk = 10",
+                    "type = charge, atk = 20",
+                    "type = charge, atk = 40",
+                    "type = charge, atk = 60"
+                ]
+            },
+            {
+                "name": "沉重钝击",
+                "desc": "必伤+{0} #2 #4 #8 #16 #24",
+                "id": "skill_1",
+                "wikiTips": "atkMin",
+                "castType": "pass",
+                "objMod": [
+                    "atkMin +2",
+                    "atkMin +4",
+                    "atkMin +8",
+                    "atkMin +16",
+                    "atkMin +24"
+                ]
+            },
+            {
+                "name": "破甲重击",
+                "desc": "攻击+{0}，击破+{1} #2 4 #4 8 #8 16 #16 32 #32 64",
+                "id": "skill_2",
+                "wikiTips": "atk parryBreak",
+                "castType": "pass",
+                "objMod": [
+                    "atk +2, parryBreak +4",
+                    "atk +4, parryBreak +8",
+                    "atk +8, parryBreak +16",
+                    "atk +16, parryBreak +32",
+                    "atk +24, parryBreak +48"
+                ]
+            }
+        ],
+        "_campSkillDesc": null
+    },
+    {
+        "_name": "巨斧战士",
+        "_desc": "正规军",
+        "_id": "zaku_melee_axe",
+        "_pfb": "char",
+        "_img": "zaku_melee_axe_ic",
+        "_cardImg": "zaku_melee_axe",
+        "_cardBg": "red",
+        "_tag": "unit1 melee um",
+        "_sort": 16002,
+        "_trueName": "classMelee",
+        "_snd": "hit human_hit~2, hitL human_hitL~2, die human_die",
+        "_showSize": 44,
+        "_data": [
+            "manaCost = 2, hp = 30, zoc = 160, parry = 2",
+            "manaCost = 2, hp = 60, zoc = 160, parry = 4",
+            "manaCost = 2, hp = 120, zoc = 160, parry = 8",
+            "manaCost = 2, hp = 240, zoc = 160, parry = 16",
+            "manaCost = 2, hp = 360, zoc = 160, parry = 24"
+        ],
+        "_skills": [
+            {
+                "name": null,
+                "desc": null,
+                "id": "base",
+                "fxCast": "parCast_move",
+                "fxHit": "parHit_base_gold",
+                "snd": "hit slash~3, miss miss~3",
+                "data": [
+                    "type = charge, atk = 7",
+                    "type = charge, atk = 14",
+                    "type = charge, atk = 28",
+                    "type = charge, atk = 56",
+                    "type = charge, atk = 84"
+                ]
+            },
+            {
+                "name": "重击",
+                "desc": "显示敌人弱点，击中造成{0}暴击伤害 #130% #150% #170% #190% #210%",
+                "id": "skill_1",
+                "wikiTips": "fatalPower",
+                "castType": "pass",
+                "objMod": [
+                    "fatalPower +0.3",
+                    "fatalPower +0.5",
+                    "fatalPower +0.7",
+                    "fatalPower +0.9",
+                    "fatalPower +1.1"
+                ]
+            },
+            {
+                "name": "力量爆发",
+                "desc": "攻击+{0} #3 #6 #12 #24 #36",
+                "id": "skill_2",
+                "wikiTips": "atk",
+                "castType": "pass",
+                "objMod": [
+                    "atk +3",
+                    "atk +6",
+                    "atk +12",
+                    "atk +24",
+                    "atk +36"
+                ]
+            }
+        ],
+        "_campSkillDesc": null
+    },
+        {
+        "_name": "骑士",
+        "_desc": "",
+        "_id": "unit_melee_lanceKnight",
+        "_pfb": "veteran",
+        "_img": "unit_melee_lanceKnight_ic",
+        "_cardImg": "unit_melee_lanceKnight",
+        "_cardBg": "red",
+        "_tag": "unit2 melee um",
+        "_sort": 14000,
+        "_trueName": "classMelee",
+        "_snd": "hit humanStr_hit~2, hitL humanStr_hitL~2, die humanStr_die",
+        "_showSize": 54,
+        "_colSize": 42,
+        "_data": [
+            "manaCost = 3, hp = 45, zoc = 160, parry = 4, armor = 1, pierce = 1",
+            "manaCost = 3, hp = 90, zoc = 160, parry = 8, armor = 2, pierce = 1",
+            "manaCost = 3, hp = 180, zoc = 160, parry = 16, armor = 4, pierce = 1",
+            "manaCost = 3, hp = 360, zoc = 160, parry = 32, armor = 8, pierce = 1",
+            "manaCost = 3, hp = 720, zoc = 160, parry = 64, armor = 16, pierce = 1"
+        ],
+        "_skills": [
+            {
+                "name": null,
+                "desc": null,
+                "id": "base",
+                "fxCast": "parCast_move",
+                "fxHit": "parHit_base_gold",
+                "snd": "hit slash~3, miss miss~3",
+                "data": [
+                    "type = charge, atk = 8",
+                    "type = charge, atk = 16",
+                    "type = charge, atk = 32",
+                    "type = charge, atk = 64",
+                    "type = charge, atk = 128"
+                ]
+            },
+            {
+                "name": "集团冲锋",
+                "desc": "向友军突击的方向冲锋",
+                "id": "skill_1",
+                "fxCast": "parCast_move",
+                "fxHit": "parHit_base_gold",
+                "snd": "hit slash~3, miss miss~3",
+                "castType": "objAction, , caster isAlly, skillTag melee, selfNotFrozen, skillCastType",
+                "data": [
+                    "type = charge, zoc = 640, atk = 2, chargeTime = 0.1",
+                    "type = charge, zoc = 640, atk = 4, chargeTime = 0.1",
+                    "type = charge, zoc = 640, atk = 8, chargeTime = 0.1",
+                    "type = charge, zoc = 640, atk = 16, chargeTime = 0.1",
+                    "type = charge, zoc = 640, atk = 32, chargeTime = 0.1"
+                ]
+            },
+            {
+                "name": "高速冲击",
+                "desc": "攻击+{0}，必伤+{1} #3 1 #6 2 #12 4 #24 8 #48 16",
+                "id": "skill_2",
+                "wikiTips": "atk atkMin",
+                "castType": "pass",
+                "objMod": [
+                    "atk +3, atkMin +1",
+                    "atk +6, atkMin +2",
+                    "atk +12, atkMin +4",
+                    "atk +24, atkMin +8",
+                    "atk +48, atkMin +12"
+                ]
+            }
+        ],
+        "_campSkillDesc": null
+    },
+    {
+        "_name": "钉锤骑士",
+        "_desc": "",
+        "_id": "unit_melee_hammerKnight",
+        "_pfb": "veteran",
+        "_img": "unit_melee_hammerKnight_ic",
+        "_cardImg": "unit_melee_hammerKnight",
+        "_cardBg": "red",
+        "_tag": "unit2 melee um",
+        "_sort": 14001,
+        "_trueName": "classMelee",
+        "_snd": "hit humanStr_hit~2, hitL humanStr_hitL~2, die humanStr_die",
+        "_showSize": 54,
+        "_colSize": 42,
+        "_data": [
+            "manaCost = 3, hp = 45, zoc = 160, parry = 6, armor = 1",
+            "manaCost = 3, hp = 90, zoc = 160, parry = 12, armor = 2",
+            "manaCost = 3, hp = 180, zoc = 160, parry = 24, armor = 4",
+            "manaCost = 3, hp = 360, zoc = 160, parry = 48, armor = 8",
+            "manaCost = 3, hp = 720, zoc = 160, parry = 96, armor = 16"
+        ],
+        "_skills": [
+            {
+                "name": null,
+                "desc": null,
+                "id": "base",
+                "fxCast": "parCast_move",
+                "fxHit": "parHit_base_gold",
+                "snd": "hit slash~3, miss miss~3",
+                "data": [
+                    "type = charge, atk = 8",
+                    "type = charge, atk = 16",
+                    "type = charge, atk = 32",
+                    "type = charge, atk = 64",
+                    "type = charge, atk = 128"
+                ]
+            },
+            {
+                "name": "远近协同",
+                "desc": "向远程击中的敌人冲锋",
+                "id": "skill_1",
+                "fxCast": "parCast_move",
+                "fxHit": "parHit_base_gold",
+                "snd": "hit slash~3, miss miss~3",
+                "castType": "objHit, aimTarget, caster isAlly, target isEnemy, skillTag range, selfNotFrozen, skillCastType",
+                "data": [
+                    "type = charge, zoc = 640, atk = 2, chargeTime = 0.1",
+                    "type = charge, zoc = 640, atk = 4, chargeTime = 0.1",
+                    "type = charge, zoc = 640, atk = 8, chargeTime = 0.1",
+                    "type = charge, zoc = 640, atk = 16, chargeTime = 0.1",
+                    "type = charge, zoc = 640, atk = 32, chargeTime = 0.1"
+                ]
+            },
+            {
+                "name": "重骑践踏",
+                "desc": "攻击+{0}，必伤+{1} #2 2 #4 4 #8 8 #16 16 #32 32",
+                "id": "skill_2",
+                "wikiTips": "atk atkMin",
+                "castType": "pass",
+                "objMod": [
+                    "atk +2, atkMin +2",
+                    "atk +4, atkMin +4",
+                    "atk +8, atkMin +8",
+                    "atk +16, atkMin +16",
+                    "atk +32, atkMin +32"
+                ]
+            }
+        ],
+        "_campSkillDesc": null
+    },
+]

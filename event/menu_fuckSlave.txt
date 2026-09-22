@@ -6,11 +6,8 @@
 	"msg: ? <storyChar>被你粗暴的扔到了床上",
 	"snd punch2",
 	"charAni: storyChar shake 32",
-    "msg: storyChar 不。。 不要。。。.@Get shocked1/Get shocked2 ",
-    
+    "msg: storyChar 不。。 不要。。。.@Get shocked1/Get shocked2 ",    
     "glbVal temp:msgBox = none",
-
-	"msg: player <storyChar>，你可要让我好好爽一下！",
 	"glbVal temp:showVal1 = 100",
 	{
 		"Fuck":[	
@@ -36,7 +33,7 @@
 				"return"
 			],	
 			[
-				"isRandVal 1~1000 < 50,isRelationship storyChar player >= 30",
+				"isRandVal 1~1000 < 200,isRelationship storyChar player >= 30",
 				"addItem lvMat3 5",
 				"addItem soulRed 100",
 				"msg: storyChar ...@Large damage5 啊，停。。这个给你，饶了我吧",
@@ -53,13 +50,12 @@
 				"snd punch1",
 				"msg: ? 粗暴的享用了<storyChar>的躯体。。。",
 				"charAni: storyChar shake 16",
-				"msg: storyChar .....@Large damage5",	
-				"msg: storyChar #onDuelLose",						
+				"msg: storyChar .....@Large damage5",				
 				"snd punch1",
 				"charAni: storyChar shake 48",
 				"msg: storyChar .....",	
 				"charAni: storyChar bodyFell",
-				"msg: storyChar <storyChar>的健康度跌至：<showVal1>， <storyChar>死亡...",				
+				"msg: storyChar <storyChar>死亡...",				
 				"roleKill",	
 				"addItem soulRed 100",
 				"addItem 1Hand/2Hand/range/staff/sp/lArmor/mArmor/hArmor/robe/clothes/ring/necklace/shoe/helm:enchant2:0",
