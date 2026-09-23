@@ -14,11 +14,11 @@
         "_snd": "-0.06|atk Weak attack~3, atkL Medium attack~3, atkSA Strong attack~4, hit Damage~4, hitL Large damage~4, die damage~5, select Choice~2, thanks Thank you~2",
         "_showSize": 44,
         "_data": [
-            "manaCost = 2, hp = 30, zoc = 160, parry = 2, atkMin = 1",
-            "manaCost = 2, hp = 60, zoc = 160, parry = 4, atkMin = 2",
-            "manaCost = 2, hp = 120, zoc = 160, parry = 8, atkMin = 4",
-            "manaCost = 2, hp = 240, zoc = 160, parry = 16, atkMin = 8",
-            "manaCost = 2, hp = 360, zoc = 160, parry = 24, atkMin = 12"
+            "manaCost = 2, hp = 100, zoc = 200, parry = 8, atkMin = 4",
+            "manaCost = 2, hp = 200, zoc = 200, parry = 16, atkMin = 8",
+            "manaCost = 2, hp = 400, zoc = 200, parry = 32, atkMin = 16",
+            "manaCost = 2, hp = 800, zoc = 200, parry = 64, atkMin = 32",
+            "manaCost = 2, hp = 1200, zoc = 200, parry = 96, atkMin = 48"
         ],
         "_skills": [
             {
@@ -29,41 +29,41 @@
                 "fxHit": "parHit_base_gold",
                 "snd": "hit stab~3, miss miss~3",
                 "data": [
-                    "type = charge, atk = 7",
-                    "type = charge, atk = 14",
-                    "type = charge, atk = 28",
-                    "type = charge, atk = 56",
-                    "type = charge, atk = 84"
+                    "type = charge, atk = 20",
+                    "type = charge, atk = 40",
+                    "type = charge, atk = 80",
+                    "type = charge, atk = 160",
+                    "type = charge, atk = 240"
                 ]
             },
             {
                 "name": "影袭",
-                "desc": "向友军击中的目标疾影突进，造成{0}点×2连击 #4 #8 #16 #32 #48",
+                "desc": "向友军击中的目标疾影突进，造成{0}点×2连击 #16 #32 #64 #128 #192",
                 "id": "skill_1",
                 "fxCast": "parCast_move",
                 "fxHit": "parHit_base_gold",
                 "snd": "cast swingH~3, hit stab~3, miss miss~3",
                 "castType": "objHit, aimTarget, caster isAlly, target isEnemy, selfNotFrozen, skillCastType",
                 "data": [
-                    "type = charge, zoc = 640, atk = 4, atkTimes = 2, chargeTime = 0.12",
-                    "type = charge, zoc = 640, atk = 8, atkTimes = 2, chargeTime = 0.12",
-                    "type = charge, zoc = 640, atk = 16, atkTimes = 2, chargeTime = 0.12",
-                    "type = charge, zoc = 640, atk = 32, atkTimes = 2, chargeTime = 0.12",
-                    "type = charge, zoc = 640, atk = 48, atkTimes = 2, chargeTime = 0.12"
+                    "type = charge, zoc = 800, atk = 16, atkTimes = 2, chargeTime = 0.12",
+                    "type = charge, zoc = 800, atk = 32, atkTimes = 2, chargeTime = 0.12",
+                    "type = charge, zoc = 800, atk = 64, atkTimes = 2, chargeTime = 0.12",
+                    "type = charge, zoc = 800, atk = 128, atkTimes = 2, chargeTime = 0.12",
+                    "type = charge, zoc = 800, atk = 192, atkTimes = 2, chargeTime = 0.12"
                 ]
             },
             {
                 "name": "要害洞察",
-                "desc": "必伤+{0}，击中造成{1}暴击伤害 #1 115% #2 130% #4 145% #8 160% #12 175%",
+                "desc": "必伤+{0}，击中造成{1}暴击伤害 #8 130% #16 150% #32 180% #64 200% #96 250%",
                 "id": "skill_2",
                 "wikiTips": "atkMin fatalPower",
                 "castType": "pass",
                 "objMod": [
-                    "atkMin +1, fatalPower +0.15",
-                    "atkMin +2, fatalPower +0.3",
-                    "atkMin +4, fatalPower +0.45",
-                    "atkMin +8, fatalPower +0.6",
-                    "atkMin +12, fatalPower +0.75"
+                    "atkMin +8, fatalPower +0.3",
+                    "atkMin +16, fatalPower +0.5",
+                    "atkMin +32, fatalPower +0.8",
+                    "atkMin +64, fatalPower +1.0",
+                    "atkMin +96, fatalPower +1.5"
                 ]
             }
         ],
@@ -84,11 +84,11 @@
         "_snd": "+0.00|atk Weak attack~3, atkL Medium attack~3, atkSA Strong attack~4, hit Damage~4, hitL Large damage~4, die damage~5, select Choice~2, thanks Thank you~2",
         "_showSize": 44,
         "_data": [
-            "manaCost = 2, hp = 30, zoc = 160, parry = 4, atkMin = 1",
-            "manaCost = 2, hp = 60, zoc = 160, parry = 8, atkMin = 2",
-            "manaCost = 2, hp = 120, zoc = 160, parry = 16, atkMin = 4",
-            "manaCost = 2, hp = 240, zoc = 160, parry = 32, atkMin = 8",
-            "manaCost = 2, hp = 360, zoc = 160, parry = 48, atkMin = 12"
+            "manaCost = 2, hp = 120, zoc = 200, parry = 16, atkMin = 4",
+            "manaCost = 2, hp = 240, zoc = 200, parry = 32, atkMin = 8",
+            "manaCost = 2, hp = 480, zoc = 200, parry = 64, atkMin = 16",
+            "manaCost = 2, hp = 960, zoc = 200, parry = 128, atkMin = 32",
+            "manaCost = 2, hp = 1500, zoc = 200, parry = 192, atkMin = 48"
         ],
         "_skills": [
             {
@@ -99,16 +99,16 @@
                 "fxHit": "parHit_punch_gold",
                 "snd": "hit punch~3, miss swingH~3",
                 "data": [
-                    "type = charge, atk = 6",
-                    "type = charge, atk = 12",
-                    "type = charge, atk = 24",
-                    "type = charge, atk = 48",
-                    "type = charge, atk = 72"
+                    "type = charge, atk = 18",
+                    "type = charge, atk = 36",
+                    "type = charge, atk = 72",
+                    "type = charge, atk = 144",
+                    "type = charge, atk = 216"
                 ]
             },
             {
                 "name": "圣潮回涌",
-                "desc": "被敌人击中时回复{0}生命 #6 #12 #24 #48 #72",
+                "desc": "被敌人击中时回复{0}生命 #40 #80 #160 #320 #480",
                 "id": "skill_1",
                 "wikiTips": "hp",
                 "castType": "objHit, aimSelf, target isAlly, caster isEnemy, selfNotFrozen",
@@ -120,25 +120,25 @@
                     "type = buff"
                 ],
                 "buffs": [
-                    "hpAdd 6",
-                    "hpAdd 12",
-                    "hpAdd 24",
-                    "hpAdd 48",
-                    "hpAdd 72"
+                    "hpAdd 40",
+                    "hpAdd 80",
+                    "hpAdd 160",
+                    "hpAdd 320",
+                    "hpAdd 480"
                 ]
             },
             {
                 "name": "灵杖精通",
-                "desc": "攻击+{0}，格挡+{1} #3 1 #6 2 #12 4 #24 8 #36 12",
+                "desc": "攻击+{0}，格挡+{1} #20 8 #40 16 #80 32 #160 64 #240 96",
                 "id": "skill_2",
                 "wikiTips": "atk parry",
                 "castType": "pass",
                 "objMod": [
-                    "atk +3, parry +1",
-                    "atk +6, parry +2",
-                    "atk +12, parry +4",
-                    "atk +24, parry +8",
-                    "atk +36, parry +12"
+                    "atk +20, parry +8",
+                    "atk +40, parry +16",
+                    "atk +80, parry +32",
+                    "atk +160, parry +64",
+                    "atk +240, parry +96"
                 ]
             }
         ],
@@ -159,11 +159,11 @@
         "_snd": "-0.04628292|atk Weak attack~3, atkL Medium attack~3, atkSA Strong attack~4, hit Damage~4, hitL Large damage~4, die damage~5, select Choice~2, thanks Thank you~2",
         "_showSize": 44,
         "_data": [
-            "manaCost = 2, hp = 34, zoc = 160, parry = 3, armor = 1",
-            "manaCost = 2, hp = 68, zoc = 160, parry = 6, armor = 1",
-            "manaCost = 2, hp = 136, zoc = 160, parry = 12, armor = 2",
-            "manaCost = 2, hp = 272, zoc = 160, parry = 24, armor = 4",
-            "manaCost = 2, hp = 408, zoc = 160, parry = 36, armor = 6"
+            "manaCost = 2, hp = 140, zoc = 200, parry = 12, armor = 4",
+            "manaCost = 2, hp = 280, zoc = 200, parry = 24, armor = 8",
+            "manaCost = 2, hp = 560, zoc = 200, parry = 48, armor = 16",
+            "manaCost = 2, hp = 1120, zoc = 200, parry = 96, armor = 32",
+            "manaCost = 2, hp = 1700, zoc = 200, parry = 144, armor = 48"
         ],
         "_skills": [
             {
@@ -174,30 +174,30 @@
                 "fxHit": "parHit_base_gold",
                 "snd": "hit slash~3, miss miss~3",
                 "data": [
-                    "type = charge, atk = 8",
-                    "type = charge, atk = 16",
-                    "type = charge, atk = 32",
-                    "type = charge, atk = 64",
-                    "type = charge, atk = 96"
+                    "type = charge, atk = 24",
+                    "type = charge, atk = 48",
+                    "type = charge, atk = 96",
+                    "type = charge, atk = 192",
+                    "type = charge, atk = 288"
                 ]
             },
             {
                 "name": "崩甲重斩",
-                "desc": "攻击+{0}，击破+{1} #3 5 #6 10 #12 20 #24 40 #36 60",
+                "desc": "攻击+{0}，击破+{1} #20 30 #40 60 #80 120 #160 240 #240 360",
                 "id": "skill_1",
                 "wikiTips": "atk parryBreak",
                 "castType": "pass",
                 "objMod": [
-                    "atk +3, parryBreak +5",
-                    "atk +6, parryBreak +10",
-                    "atk +12, parryBreak +20",
-                    "atk +24, parryBreak +40",
-                    "atk +36, parryBreak +60"
+                    "atk +20, parryBreak +30",
+                    "atk +40, parryBreak +60",
+                    "atk +80, parryBreak +120",
+                    "atk +160, parryBreak +240",
+                    "atk +240, parryBreak +360"
                 ]
             },
             {
                 "name": "战意收割",
-                "desc": "击杀敌人时攻击+{0} #4 #8 #16 #32 #48",
+                "desc": "击杀敌人时攻击+{0} #20 #40 #80 #160 #240",
                 "id": "skill_2",
                 "wikiTips": "atk",
                 "castType": "objKill, aimSelf, caster isSelf, selfNotFrozen",
@@ -209,11 +209,11 @@
                     "type = buff"
                 ],
                 "buffs": [
-                    "atkAdd 4",
-                    "atkAdd 8",
-                    "atkAdd 16",
-                    "atkAdd 32",
-                    "atkAdd 48"
+                    "atkAdd 20",
+                    "atkAdd 40",
+                    "atkAdd 80",
+                    "atkAdd 160",
+                    "atkAdd 240"
                 ]
             }
         ],
@@ -235,11 +235,11 @@
         "_showSize": 54,
         "_colSize": 42,
         "_data": [
-            "manaCost = 3, hp = 50, zoc = 200, parry = 5, armor = 1, pierce = 1",
-            "manaCost = 3, hp = 100, zoc = 200, parry = 10, armor = 2, pierce = 2",
-            "manaCost = 3, hp = 200, zoc = 200, parry = 20, armor = 4, pierce = 2",
-            "manaCost = 3, hp = 400, zoc = 200, parry = 40, armor = 8, pierce = 3",
-            "manaCost = 3, hp = 800, zoc = 200, parry = 80, armor = 16, pierce = 3"
+            "manaCost = 3, hp = 250, zoc = 240, parry = 20, armor = 8, pierce = 2",
+            "manaCost = 3, hp = 500, zoc = 240, parry = 40, armor = 16, pierce = 3",
+            "manaCost = 3, hp = 1000, zoc = 280, parry = 80, armor = 32, pierce = 4",
+            "manaCost = 3, hp = 2000, zoc = 280, parry = 160, armor = 64, pierce = 5",
+            "manaCost = 3, hp = 3000, zoc = 320, parry = 240, armor = 99, pierce = 6"
         ],
         "_skills": [
             {
@@ -250,41 +250,41 @@
                 "fxHit": "parHit_base_gold",
                 "snd": "hit pierce~3, miss miss~3",
                 "data": [
-                    "type = charge, atk = 9",
-                    "type = charge, atk = 18",
-                    "type = charge, atk = 36",
-                    "type = charge, atk = 72",
-                    "type = charge, atk = 144"
+                    "type = charge, atk = 40",
+                    "type = charge, atk = 80",
+                    "type = charge, atk = 160",
+                    "type = charge, atk = 320",
+                    "type = charge, atk = 480"
                 ]
             },
             {
                 "name": "贯云突刺",
-                "desc": "向友军突击的方向长驱贯刺，造成{0}点穿透伤害 #4 #8 #16 #32 #64",
+                "desc": "向友军突击的方向长驱贯刺，造成{0}点穿透伤害 #24 #48 #96 #192 #288",
                 "id": "skill_1",
                 "fxCast": "parCast_move",
                 "fxHit": "parHit_base_gold",
                 "snd": "cast swingH~3, hit pierce~3, miss miss~3",
                 "castType": "objAction, , caster isAlly, skillTag melee, selfNotFrozen, skillCastType",
                 "data": [
-                    "type = charge, zoc = 960, atk = 4, pierce = 2, chargeTime = 0.08",
-                    "type = charge, zoc = 960, atk = 8, pierce = 2, chargeTime = 0.08",
-                    "type = charge, zoc = 960, atk = 16, pierce = 3, chargeTime = 0.08",
-                    "type = charge, zoc = 960, atk = 32, pierce = 3, chargeTime = 0.08",
-                    "type = charge, zoc = 960, atk = 64, pierce = 4, chargeTime = 0.08"
+                    "type = charge, zoc = 1200, atk = 24, pierce = 3, chargeTime = 0.08",
+                    "type = charge, zoc = 1200, atk = 48, pierce = 4, chargeTime = 0.08",
+                    "type = charge, zoc = 1200, atk = 96, pierce = 5, chargeTime = 0.08",
+                    "type = charge, zoc = 1200, atk = 192, pierce = 6, chargeTime = 0.08",
+                    "type = charge, zoc = 1200, atk = 288, pierce = 8, chargeTime = 0.08"
                 ]
             },
             {
                 "name": "枪意如虹",
-                "desc": "攻击+{0}，必伤+{1} #5 1 #10 2 #20 4 #40 8 #60 12",
+                "desc": "攻击+{0}，必伤+{1} #30 8 #60 16 #120 32 #240 64 #360 96",
                 "id": "skill_2",
                 "wikiTips": "atk atkMin",
                 "castType": "pass",
                 "objMod": [
-                    "atk +5, atkMin +1",
-                    "atk +10, atkMin +2",
-                    "atk +20, atkMin +4",
-                    "atk +40, atkMin +8",
-                    "atk +60, atkMin +12"
+                    "atk +30, atkMin +8",
+                    "atk +60, atkMin +16",
+                    "atk +120, atkMin +32",
+                    "atk +240, atkMin +64",
+                    "atk +360, atkMin +96"
                 ]
             }
         ],
@@ -306,11 +306,11 @@
         "_showSize": 54,
         "_colSize": 42,
         "_data": [
-            "manaCost = 3, hp = 50, zoc = 160, parry = 6, armor = 1",
-            "manaCost = 3, hp = 100, zoc = 160, parry = 12, armor = 2",
-            "manaCost = 3, hp = 200, zoc = 160, parry = 24, armor = 4",
-            "manaCost = 3, hp = 400, zoc = 160, parry = 48, armor = 8",
-            "manaCost = 3, hp = 800, zoc = 160, parry = 96, armor = 16"
+            "manaCost = 3, hp = 300, zoc = 240, parry = 30, armor = 10",
+            "manaCost = 3, hp = 600, zoc = 240, parry = 60, armor = 20",
+            "manaCost = 3, hp = 1200, zoc = 280, parry = 120, armor = 40",
+            "manaCost = 3, hp = 2400, zoc = 280, parry = 180, armor = 80",
+            "manaCost = 3, hp = 3600, zoc = 320, parry = 240, armor = 99"
         ],
         "_skills": [
             {
@@ -321,41 +321,41 @@
                 "fxHit": "parHit_base_gold",
                 "snd": "hit slash~3, miss miss~3",
                 "data": [
-                    "type = charge, atk = 9",
-                    "type = charge, atk = 18",
                     "type = charge, atk = 36",
                     "type = charge, atk = 72",
-                    "type = charge, atk = 144"
+                    "type = charge, atk = 144",
+                    "type = charge, atk = 288",
+                    "type = charge, atk = 432"
                 ]
             },
             {
                 "name": "霜华剑气",
-                "desc": "击中敌人时向周围释放霜华斩击，造成{0}点伤害 #4 #8 #16 #32 #64",
+                "desc": "击中敌人时向周围释放霜华斩击，造成{0}点伤害 #24 #48 #96 #192 #288",
                 "id": "skill_1",
                 "fx": "aoe_slashCircle gfx_slashCircle Ox1.2 1 1 1 false true",
                 "fxHit": "parHit_base_gold",
                 "snd": "cast swingH~3, hit slash~3, miss miss~3",
                 "castType": "objHit, aimSelf, target isEnemy, caster isAlly, selfNotFrozen",
                 "data": [
-                    "type = castPos, atk = 4, hitRadius = 130, playTime = 0.3",
-                    "type = castPos, atk = 8, hitRadius = 130, playTime = 0.3",
-                    "type = castPos, atk = 16, hitRadius = 130, playTime = 0.3",
-                    "type = castPos, atk = 32, hitRadius = 130, playTime = 0.3",
-                    "type = castPos, atk = 64, hitRadius = 130, playTime = 0.3"
+                    "type = castPos, atk = 24, hitRadius = 160, playTime = 0.3",
+                    "type = castPos, atk = 48, hitRadius = 160, playTime = 0.3",
+                    "type = castPos, atk = 96, hitRadius = 180, playTime = 0.3",
+                    "type = castPos, atk = 192, hitRadius = 180, playTime = 0.3",
+                    "type = castPos, atk = 288, hitRadius = 200, playTime = 0.3"
                 ]
             },
             {
                 "name": "严霜斩",
-                "desc": "攻击+{0}，必伤+{1} #4 2 #8 4 #16 8 #32 16 #48 24",
+                "desc": "攻击+{0}，必伤+{1} #30 10 #60 20 #120 40 #240 80 #360 120",
                 "id": "skill_2",
                 "wikiTips": "atk atkMin",
                 "castType": "pass",
                 "objMod": [
-                    "atk +4, atkMin +2",
-                    "atk +8, atkMin +4",
-                    "atk +16, atkMin +8",
-                    "atk +32, atkMin +16",
-                    "atk +48, atkMin +24"
+                    "atk +30, atkMin +10",
+                    "atk +60, atkMin +20",
+                    "atk +120, atkMin +40",
+                    "atk +240, atkMin +80",
+                    "atk +360, atkMin +120"
                 ]
             }
         ],
