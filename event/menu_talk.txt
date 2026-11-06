@@ -61,10 +61,8 @@
 	"char: storyChar 512",
 	
 	{
-		"闲聊#isRelationship storyChar player > -30,isRoleVal storyChar talkDate != nowDay":[
+		"闲聊#isRelationship storyChar player > -30":[
 			"msg: storyChar #onTalk",
-			"roleVal storyChar talkDate = nowDay",
-			
 			"roleInfoGather",
 			"roleChat",
 			"stay",
@@ -249,8 +247,9 @@
 			"stay",
 		],
 		
-		"买乐#isRoleGender storyChar girl,!isRelationshipType storyChar player husband/wife,!isRoleTag storyChar slave":[
-			"appendStory menu_fuckTime",
+		"深入沟通#isRoleGender storyChar girl,!isRelationshipType storyChar player husband/wife,!isRoleTag storyChar slave":[
+			"townVal stayTown sneakVal = 1~100",		
+			"appendStory menu_funTime",
 		],
 		"挚友#isRelationship storyChar player >= 60":[
 			{
@@ -532,22 +531,6 @@
 					"stay",
 					
 				],		
-				"杀死":[	
-					"msgBox null 确定要杀死对方吗？\n\n·杀死对方将使其永远消失 confirm",
-					"waitUi: ui_msgBox",
-					[
-						"isGlbVal temp:msgBox == ok",
-						"snd punch1",						
-						"roleKill",	
-						"addItem soulRed 100",
-						"addItem 1Hand/2Hand/range/staff/sp/lArmor/mArmor/hArmor/robe/clothes/ring/necklace/shoe/helm:enchant2:0",
-						"dayCost"
-					],
-
-				],
-				"强迫": [
-					"appendStory menu_fuckSlave",
-				],
 				"返回上级菜单":[
 					"return",
 				],

@@ -1,0 +1,74 @@
+[],
+[		
+	"bg: lastBg",
+	"char: storyChar 3 none 0.382 fade",
+	"charAni: storyChar shake 16",	
+	"msg: storyChar 什么！！ 你想干什么！",
+	"msg: player 别那么抗拒嘛，来来来",
+	[
+		"isRandVal 1~1000 < 150",
+		"msg: storyChar 你是痴心妄想！！",
+		"#onBattleEnd: startStory menu_npcDuelEnd",		
+		"toBattle townGuard:-1 0 buff storyChar cmd:banHero:banUnit:noDrop",
+	],
+	[
+		"skipCheck",
+		"msg: storyChar 行，来就来",
+		"glbVal temp:showVal1 = 100",
+		{
+			"Fuck":[	
+				"snd punch1",
+				"msg: ? 粗暴的享用了<storyChar>的躯体。。。",
+				"charAni: storyChar shake 16",
+				"msg: storyChar #onSellXO",	
+				"snd punch2",
+				"charAni: storyChar shake 32",
+				"msg: storyChar #onSellXO",
+				"glbVal temp:showVal1 - 33",	
+				"stay",
+			],
+
+			"精神控制#isGlbVal temp:showVal1 < 20":[	
+				"heal storyChar 0.2 tip",						
+				"msg: ? 趁机给<storyChar>洗脑，现在她是你的了。。。",
+				"roleJoin storyChar slave 100",
+				"snd bag",
+				"roleRobbed",
+				"waitUi: ui_reward",					
+				"relationship storyChar player - 5",
+				"charAni: storyChar shake 16",
+				"msg: storyChar ......@Weep1/Weep2",
+				"msg: storyChar 请。。请你珍惜我。。。！",
+				"dayCost",
+			],
+
+			"超强#isGlbVal temp:showVal1 < 0":[	
+				"snd punch1",
+				"msg: ? 粗暴的享用了<storyChar>的躯体。。。",
+				"charAni: storyChar shake 16",
+				"msg: storyChar .....@Large damage5",	
+				"msg: storyChar #onDuelLose",						
+				"snd punch1",
+				"charAni: storyChar shake 48",
+				"msg: storyChar .....",				
+				"roleRobbed",
+				"roleKill",						
+				"charAni: storyChar bodyFell",
+				"msg: storyChar <storyChar>的健康度跌至：<showVal1>， <storyChar>死亡...",	
+				"addItem 1Hand/2Hand/range/staff/sp/lArmor/mArmor/hArmor/robe/clothes/ring/necklace/shoe/helm:enchant2:0",
+				"dayCost"
+			],
+			"结束":[	
+				[
+					"isRoleTakeChild",
+					"msg: storyChar #onBabyTeach",
+					"roleTakeCareBaby storyChar player teach",
+				],					
+				"return",
+			]
+		},
+	],	
+
+    "charOut: all",
+	"dayCost",
+]

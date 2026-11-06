@@ -50,7 +50,7 @@
 				"appendStory menu_fuckSlave",
 			],
 			
-			"奴役#isItemNum spItem_slaveChain > 0,!isRoleTag storyChar slave": [
+			"奴役#!isRoleTag storyChar slave": [
 				"msg: ? （你将<storyChar>殴打到无法动弹，毫不留情的套上了奴隶镣铐）",
 				
 				"snd mining2",
@@ -68,7 +68,6 @@
 					"townRelation stayTown -20 tip",
 					"return",
 				],
-				"addItem spItem_slaveChain -1 noUi",
 				"dayCost",
 			],
 			"杀死": [

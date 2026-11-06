@@ -13,11 +13,11 @@
         "_sndType": "FCS25",
         "_snd": "+0.02|atk Weak attack~3, atkL Medium attack~3, atkSA Strong attack~4, hit Damage~4, hitL Large damage~4, die damage~5, select Choice~2, thanks Thank you~2",
         "_data": [
-            "manaCost = 1, hp = 30, zoc = 90",
-            "manaCost = 1, hp = 50, zoc = 90",
-            "manaCost = 1, hp = 80, zoc = 90",
-            "manaCost = 2, hp = 130, zoc = 90",
-            "manaCost = 2, hp = 210, zoc = 90"
+            "manaCost = 1, hp = 30, zoc = 90, atkTimes=2,aimError=-99",
+            "manaCost = 1, hp = 50, zoc = 90, atkTimes=3,aimError=-99",
+            "manaCost = 1, hp = 80, zoc = 90, atkTimes=5,aimError=-99",
+            "manaCost = 1, hp = 130, zoc = 90, atkTimes=5,aimError=-99",
+            "manaCost = 1, hp = 210, zoc = 90, atkTimes=5,aimError=-99"
         ],
         "_skills": [
             {
@@ -30,11 +30,11 @@
                 "fxHit": "parHit_base_gold 0.6",
                 "snd": "cast firearm, hit hitFirearm, miss missBullet~3",
                 "data": [
-                    "type = castDir, passBlock=abyss, atk=2, playTime=0.3, flySpeed = 6400, atkTimes=5, aimError=7.5",
-                    "type = castDir, passBlock=abyss, atk=4, playTime=0.3, flySpeed = 6400, atkTimes=6, aimError=7.5",
-                    "type = castDir, passBlock=abyss, atk=6, playTime=0.3, flySpeed = 6400, atkTimes=7, aimError=7.5",
-                    "type = castDir, passBlock=abyss, atk=8, playTime=0.3, flySpeed = 6400, atkTimes=8, aimError=7.5",
-                    "type = castDir, passBlock=abyss, atk=10, playTime=0.3, flySpeed = 6400, atkTimes=9, aimError=7.5"
+                    "type = castDir, passBlock=abyss, atk=2, playTime=0.3, flySpeed = 6400",
+                    "type = castDir, passBlock=abyss, atk=4, playTime=0.3, flySpeed = 6400",
+                    "type = castDir, passBlock=abyss, atk=9, playTime=0.3, flySpeed = 6400",
+                    "type = castDir, passBlock=abyss, atk=19, playTime=0.3, flySpeed = 6400",
+                    "type = castDir, passBlock=abyss, atk=38, playTime=0.3, flySpeed = 6400"
                 ]
             },
             {
@@ -55,16 +55,16 @@
             },
             {
                 "name": "粗糙子弹",
-                "desc": "攻击+{0}，精准+{1} #1 1 #2 2 #3 3 #4 4 #5 5",
+                "desc": "攻击+{0}#1 #2 #3 #4 #5",
                 "id": "skill_2",
                 "wikiTips": "atk aimError",
                 "castType": "pass",
                 "objMod": [
-                    "atk +10, aimError -1",
-                    "atk +20, aimError -2",
-                    "atk +30, aimError -3",
-                    "atk +40, aimError -4",
-                    "atk +50, aimError -5"
+                    "atk +10",
+                    "atk +20",
+                    "atk +40",
+                    "atk +80",
+                    "atk +120,"
                 ]
             }
         ],
@@ -796,7 +796,7 @@
             "manaCost = 2, hp = 72, zoc = 90, atkM=6",
             "manaCost = 2, hp = 144, zoc = 90, atkM=8",
             "manaCost = 2, hp = 288, zoc = 90, atkM=12",
-            "manaCost = 2, hp = 576, zoc = 90, atkM=16",
+            "manaCost = 2, hp = 576, zoc = 90, atkM=24",
             "manaCost = 2, hp = 1152, zoc = 90, atkM=24"
         ],
         "_skills": [
@@ -809,11 +809,11 @@
                 "snd": "cast castIce, hit slash~3, miss missArrow~3",
                 "exData": "posSelf randPosOff -120 120 40 120",
                 "data": [
-                    "type = castDir, passBlock=abyss, atkM=8, playTime=0.2, atkTimes=5, aimError = 0, pierce=10, flyCol=20, flySpread = 2, castAngle = 15",
-                    "type = castDir, passBlock=abyss, atkM=16, playTime=0.2, atkTimes=8, aimError = 0, pierce=10, flyCol=20, flySpread = 3, castAngle = 30",
-                    "type = castDir, passBlock=abyss, atkM=32, playTime=0.2, atkTimes=11, aimError = 0, pierce=10, flyCol=20, flySpread = 4, castAngle = 45",
-                    "type = castDir, passBlock=abyss, atkM=64, playTime=0.2, atkTimes=14, aimError = 0, pierce=10, flyCol=20, flySpread = 5, castAngle = 60",
-                    "type = castDir, passBlock=abyss, atkM=128, playTime=0.2, atkTimes=17, aimError = 0, pierce=10, flyCol=20, flySpread = 6, castAngle = 75"
+                    "type = castDir, passBlock=abyss, playTime=0.2, atkTimes=5, aimError = 0, pierce=10, flyCol=20, flySpread = 2, castAngle = 15",
+                    "type = castDir, passBlock=abyss, playTime=0.2, atkTimes=8, aimError = 0, pierce=10, flyCol=20, flySpread = 3, castAngle = 30",
+                    "type = castDir, passBlock=abyss, playTime=0.2, atkTimes=11, aimError = 0, pierce=10, flyCol=20, flySpread = 4, castAngle = 45",
+                    "type = castDir, passBlock=abyss, playTime=0.2, atkTimes=14, aimError = 0, pierce=10, flyCol=20, flySpread = 4, castAngle = 45",
+                    "type = castDir, passBlock=abyss, playTime=0.2, atkTimes=17, aimError = 0, pierce=10, flyCol=20, flySpread = 4, castAngle = 45"
                 ]
             },
             {
@@ -841,10 +841,10 @@
                 "castType": "pass",
                 "objMod": [
                     "atkM +3, atkMin +1, fatalPower +0.5",
-                    "atkM +6, atkMin +2, fatalPower +0.75",
-                    "atkM +12, atkMin +4, fatalPower +1.0",
-                    "atkM +24, atkMin +8, fatalPower +1.25",
-                    "atkM +48, atkMin +16, fatalPower +1.5"
+                    "atkM +6, atkMin +4, fatalPower +0.75",
+                    "atkM +12, atkMin +8, fatalPower +1.0",
+                    "atkM +24, atkMin +16, fatalPower +1.25",
+                    "atkM +48, atkMin +32, fatalPower +1.5"
                 ]
             },
             {

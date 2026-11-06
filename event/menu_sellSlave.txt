@@ -2,7 +2,7 @@
 [
 	"bg: hbg_undergroundHall ffffffff 1",
 	
-	"char: storyChar 0 none 0.382 fade",	
+	"char: storyChar 512",
 	"msg: ? （你将<storyChar>带到地下黑市，你的目的只有金钱）",
 	"char: storyChar 384",
 	"char: npc_badNoble/贵族 -384",

@@ -14,11 +14,11 @@
         "_snd": "-0.06|atk Weak attack~3, atkL Medium attack~3, atkSA Strong attack~4, hit Damage~4, hitL Large damage~4, die damage~5, select Choice~2, thanks Thank you~2",
         "_showSize": 44,
         "_data": [
-            "manaCost = 2, hp = 100, zoc = 200, parry = 8, atkMin = 4",
-            "manaCost = 2, hp = 200, zoc = 200, parry = 16, atkMin = 8",
-            "manaCost = 2, hp = 400, zoc = 200, parry = 32, atkMin = 16",
-            "manaCost = 2, hp = 800, zoc = 200, parry = 64, atkMin = 32",
-            "manaCost = 2, hp = 1200, zoc = 200, parry = 96, atkMin = 48"
+            "manaCost = 2, hp = 100, zoc = 240, parry = 6, atkMin = 8, randAtk = 10",
+            "manaCost = 2, hp = 200, zoc = 240, parry = 12, atkMin = 16, randAtk = 20",
+            "manaCost = 2, hp = 400, zoc = 280, parry = 24, atkMin = 32, randAtk = 40",
+            "manaCost = 2, hp = 800, zoc = 280, parry = 48, atkMin = 64, randAtk = 80",
+            "manaCost = 2, hp = 1600, zoc = 320, parry = 96, atkMin = 128, randAtk = 160"
         ],
         "_skills": [
             {
@@ -29,41 +29,46 @@
                 "fxHit": "parHit_base_gold",
                 "snd": "hit stab~3, miss miss~3",
                 "data": [
-                    "type = charge, atk = 20",
-                    "type = charge, atk = 40",
-                    "type = charge, atk = 80",
-                    "type = charge, atk = 160",
-                    "type = charge, atk = 240"
+                    "type = charge, pierce = 1, hitPower = 120, atk = 20, chargeSpeed = 2000, chargeTime = 0.4, chargeEnd = 1.5, passBlock = abyss block",
+                    "type = charge, pierce = 1, hitPower = 120, atk = 40, chargeSpeed = 2000, chargeTime = 0.4, chargeEnd = 1.5, passBlock = abyss block",
+                    "type = charge, pierce = 1, hitPower = 120, atk = 80, chargeSpeed = 2000, chargeTime = 0.4, chargeEnd = 1.5, passBlock = abyss block",
+                    "type = charge, pierce = 1, hitPower = 120, atk = 160, chargeSpeed = 2000, chargeTime = 0.4, chargeEnd = 1.5, passBlock = abyss block",
+                    "type = charge, pierce = 1, hitPower = 120, atk = 320, chargeSpeed = 2000, chargeTime = 0.4, chargeEnd = 1.5, passBlock = abyss block"
+                ],
+                "buffs": [
+                    "objHit self endMove 1 1"
                 ]
             },
             {
-                "name": "影袭",
-                "desc": "向友军击中的目标疾影突进，造成{0}点×2连击 #16 #32 #64 #128 #192",
+                "name": "要害处决",
+                "desc": "行动结束时，向最近的敌人刺出要害一击 {0}点 #24 #48 #96 #192 #384",
                 "id": "skill_1",
-                "fxCast": "parCast_move",
+                "wikiTips": "atk",
+                "ani": "cast async col punch 0.1 -30",
+                "fx": "fly fly_dagger 16/96x0.75 1 1 1 false true #ff2020ff",
                 "fxHit": "parHit_base_gold",
-                "snd": "cast swingH~3, hit stab~3, miss miss~3",
-                "castType": "objHit, aimTarget, caster isAlly, target isEnemy, selfNotFrozen, skillCastType",
+                "snd": "cast stab~3, hit stab~3, miss miss~3",
+                "castType": "objStop, aimEnemy:pos, caster isSelf, isSkill, skillCastType, selfNotFrozen",
                 "data": [
-                    "type = charge, zoc = 800, atk = 16, atkTimes = 2, chargeTime = 0.12",
-                    "type = charge, zoc = 800, atk = 32, atkTimes = 2, chargeTime = 0.12",
-                    "type = charge, zoc = 800, atk = 64, atkTimes = 2, chargeTime = 0.12",
-                    "type = charge, zoc = 800, atk = 128, atkTimes = 2, chargeTime = 0.12",
-                    "type = charge, zoc = 800, atk = 192, atkTimes = 2, chargeTime = 0.12"
+                    "type = castDir, passBlock = abyss block, atk = 24, atkTimes = 1, pierce = 1, flyCol = 20, flySpeed = 2400, playTime = 0.12, aimError = -40",
+                    "type = castDir, passBlock = abyss block, atk = 48, atkTimes = 1, pierce = 1, flyCol = 20, flySpeed = 2400, playTime = 0.12, aimError = -40",
+                    "type = castDir, passBlock = abyss block, atk = 96, atkTimes = 1, pierce = 1, flyCol = 20, flySpeed = 2400, playTime = 0.12, aimError = -40",
+                    "type = castDir, passBlock = abyss block, atk = 192, atkTimes = 1, pierce = 1, flyCol = 20, flySpeed = 2400, playTime = 0.12, aimError = -40",
+                    "type = castDir, passBlock = abyss block, atk = 384, atkTimes = 1, pierce = 1, flyCol = 20, flySpeed = 2400, playTime = 0.12, aimError = -40"
                 ]
             },
             {
                 "name": "要害洞察",
-                "desc": "必伤+{0}，击中造成{1}暴击伤害 #8 130% #16 150% #32 180% #64 200% #96 250%",
+                "desc": "力量+{0}，暴击伤害+{1}% #10 130 #20 150 #40 180 #80 200 #160 250",
                 "id": "skill_2",
-                "wikiTips": "atkMin fatalPower",
+                "wikiTips": "randAtk fatalPower",
                 "castType": "pass",
                 "objMod": [
-                    "atkMin +8, fatalPower +0.3",
-                    "atkMin +16, fatalPower +0.5",
-                    "atkMin +32, fatalPower +0.8",
-                    "atkMin +64, fatalPower +1.0",
-                    "atkMin +96, fatalPower +1.5"
+                    "randAtk +10, fatalPower +0.3",
+                    "randAtk +20, fatalPower +0.5",
+                    "randAtk +40, fatalPower +0.8",
+                    "randAtk +80, fatalPower +1.0",
+                    "randAtk +160, fatalPower +1.5"
                 ]
             }
         ],
@@ -84,11 +89,11 @@
         "_snd": "+0.00|atk Weak attack~3, atkL Medium attack~3, atkSA Strong attack~4, hit Damage~4, hitL Large damage~4, die damage~5, select Choice~2, thanks Thank you~2",
         "_showSize": 44,
         "_data": [
-            "manaCost = 2, hp = 120, zoc = 200, parry = 16, atkMin = 4",
-            "manaCost = 2, hp = 240, zoc = 200, parry = 32, atkMin = 8",
-            "manaCost = 2, hp = 480, zoc = 200, parry = 64, atkMin = 16",
-            "manaCost = 2, hp = 960, zoc = 200, parry = 128, atkMin = 32",
-            "manaCost = 2, hp = 1500, zoc = 200, parry = 192, atkMin = 48"
+            "manaCost = 2, parryHold = 0.5, hp = 120, zoc = 200, parry = 20, thorns = 10",
+            "manaCost = 2, parryHold = 0.5, hp = 240, zoc = 200, parry = 40, thorns = 20",
+            "manaCost = 2, parryHold = 0.5, hp = 480, zoc = 240, parry = 80, thorns = 40",
+            "manaCost = 2, parryHold = 0.5, hp = 960, zoc = 240, parry = 160, thorns = 80",
+            "manaCost = 2, parryHold = 0.5, hp = 1920, zoc = 280, parry = 320, thorns = 160"
         ],
         "_skills": [
             {
@@ -99,19 +104,25 @@
                 "fxHit": "parHit_punch_gold",
                 "snd": "hit punch~3, miss swingH~3",
                 "data": [
-                    "type = charge, atk = 18",
-                    "type = charge, atk = 36",
-                    "type = charge, atk = 72",
-                    "type = charge, atk = 144",
-                    "type = charge, atk = 216"
+                    "type = charge, pierce = 1, hitPower = 240, atk = 18, chargeSpeed = 1200, chargeTime = 1.35, chargeEnd = 2, passBlock = abyss block",
+                    "type = charge, pierce = 1, hitPower = 240, atk = 36, chargeSpeed = 1200, chargeTime = 1.35, chargeEnd = 2, passBlock = abyss block",
+                    "type = charge, pierce = 1, hitPower = 240, atk = 72, chargeSpeed = 1200, chargeTime = 1.35, chargeEnd = 2, passBlock = abyss block",
+                    "type = charge, pierce = 1, hitPower = 240, atk = 144, chargeSpeed = 1200, chargeTime = 1.35, chargeEnd = 2, passBlock = abyss block",
+                    "type = charge, pierce = 1, hitPower = 240, atk = 288, chargeSpeed = 1200, chargeTime = 1.35, chargeEnd = 2, passBlock = abyss block"
+                ],
+                "buffs": [
+                    "objHit self endMove 2 2"
                 ]
             },
             {
                 "name": "圣潮回涌",
-                "desc": "被敌人击中时回复{0}生命 #40 #80 #160 #320 #480",
+                "desc": "被敌人击中时回复{0}生命 #40 #80 #160 #320 #640",
                 "id": "skill_1",
                 "wikiTips": "hp",
-                "castType": "objHit, aimSelf, target isAlly, caster isEnemy, selfNotFrozen",
+                "fxCast": "parCast_magic_light",
+                "fxHit": "parHit_buffHeal",
+                "snd": "cast castHeal, hit hitHoly",
+                "castType": "objHit, aimSelf, target isSelf, caster isEnemy, skillCastType, selfNotFrozen",
                 "data": [
                     "type = buff",
                     "type = buff",
@@ -124,21 +135,27 @@
                     "hpAdd 80",
                     "hpAdd 160",
                     "hpAdd 320",
-                    "hpAdd 480"
+                    "hpAdd 640"
                 ]
             },
             {
-                "name": "灵杖精通",
-                "desc": "攻击+{0}，格挡+{1} #20 8 #40 16 #80 32 #160 64 #240 96",
+                "name": "潮汐守护",
+                "desc": "入场和每回合开始时，为最近的友军+{0}格挡 #20 #40 #80 #160 #320",
                 "id": "skill_2",
-                "wikiTips": "atk parry",
-                "castType": "pass",
-                "objMod": [
-                    "atk +20, parry +8",
-                    "atk +40, parry +16",
-                    "atk +80, parry +32",
-                    "atk +160, parry +64",
-                    "atk +240, parry +96"
+                "wikiTips": "parry",
+                "fxCast": "parCast_magic_arcane",
+                "fxHit": "fx_scaleIn fx_shield Ox0.5 1 1 1 false true",
+                "snd": "cast buff_parryAdd",
+                "castType": "objStay, aimAlly:pos, caster isSelf",
+                "data": [
+                    "type = buff, trigger = 1, passBlock = wall abyss block"
+                ],
+                "buffs": [
+                    "parryAdd 20",
+                    "parryAdd 40",
+                    "parryAdd 80",
+                    "parryAdd 160",
+                    "parryAdd 320"
                 ]
             }
         ],
@@ -161,9 +178,9 @@
         "_data": [
             "manaCost = 2, hp = 140, zoc = 200, parry = 12, armor = 4",
             "manaCost = 2, hp = 280, zoc = 200, parry = 24, armor = 8",
-            "manaCost = 2, hp = 560, zoc = 200, parry = 48, armor = 16",
-            "manaCost = 2, hp = 1120, zoc = 200, parry = 96, armor = 32",
-            "manaCost = 2, hp = 1700, zoc = 200, parry = 144, armor = 48"
+            "manaCost = 2, hp = 560, zoc = 240, parry = 48, armor = 16",
+            "manaCost = 2, hp = 1120, zoc = 240, parry = 96, armor = 32",
+            "manaCost = 2, hp = 2240, zoc = 280, parry = 192, armor = 64"
         ],
         "_skills": [
             {
@@ -174,17 +191,39 @@
                 "fxHit": "parHit_base_gold",
                 "snd": "hit slash~3, miss miss~3",
                 "data": [
-                    "type = charge, atk = 24",
-                    "type = charge, atk = 48",
-                    "type = charge, atk = 96",
-                    "type = charge, atk = 192",
-                    "type = charge, atk = 288"
+                    "type = charge, pierce = 3, hitPower = 240, atk = 24, chargeSpeed = 1200, chargeTime = 1.2, chargeEnd = 2, passBlock = abyss block",
+                    "type = charge, pierce = 3, hitPower = 240, atk = 48, chargeSpeed = 1200, chargeTime = 1.2, chargeEnd = 2, passBlock = abyss block",
+                    "type = charge, pierce = 3, hitPower = 320, atk = 96, chargeSpeed = 1200, chargeTime = 1.2, chargeEnd = 2, passBlock = abyss block",
+                    "type = charge, pierce = 3, hitPower = 400, atk = 192, chargeSpeed = 1200, chargeTime = 1.2, chargeEnd = 2, passBlock = abyss block",
+                    "type = charge, pierce = 3, hitPower = 480, atk = 384, chargeSpeed = 1200, chargeTime = 1.2, chargeEnd = 2, passBlock = abyss block"
+                ],
+                "buffs": [
+                    "objHit self endMove 2 2"
                 ]
             },
             {
                 "name": "崩甲重斩",
-                "desc": "攻击+{0}，击破+{1} #20 30 #40 60 #80 120 #160 240 #240 360",
+                "desc": "击中敌人时，向周围追加一次重斩 {0}点 #30 #60 #120 #240 #480",
                 "id": "skill_1",
+                "wikiTips": "atk",
+                "fxCast": "parCast_move",
+                "fx": "aoe_slashCircle gfx_slashCircle Ox1.4 1 1 1 false true #ffffdfff",
+                "fxHit": "parHit_base_gold",
+                "snd": "cast castGroundSlash, hit slash~3, miss miss~3",
+                "camShake": "cast 16",
+                "castType": "objHit, aimSelf, target isEnemy, caster isSelf, skillCastType, selfNotFrozen",
+                "data": [
+                    "type = castPos, passBlock = abyss wall block, atk = 30, atkTimes = -100, hitRadius = 240, playTime = 0.25",
+                    "type = castPos, passBlock = abyss wall block, atk = 60, atkTimes = -100, hitRadius = 240, playTime = 0.25",
+                    "type = castPos, passBlock = abyss wall block, atk = 120, atkTimes = -100, hitRadius = 320, playTime = 0.25",
+                    "type = castPos, passBlock = abyss wall block, atk = 240, atkTimes = -100, hitRadius = 400, playTime = 0.25",
+                    "type = castPos, passBlock = abyss wall block, atk = 480, atkTimes = -100, hitRadius = 480, playTime = 0.25"
+                ]
+            },
+            {
+                "name": "破格专精",
+                "desc": "攻击+{0}，击破+{1} #20 30 #40 60 #80 120 #160 240 #320 480",
+                "id": "skill_2",
                 "wikiTips": "atk parryBreak",
                 "castType": "pass",
                 "objMod": [
@@ -192,28 +231,25 @@
                     "atk +40, parryBreak +60",
                     "atk +80, parryBreak +120",
                     "atk +160, parryBreak +240",
-                    "atk +240, parryBreak +360"
+                    "atk +320, parryBreak +480"
                 ]
             },
             {
                 "name": "战意收割",
-                "desc": "击杀敌人时攻击+{0} #20 #40 #80 #160 #240",
-                "id": "skill_2",
+                "desc": "击杀敌人时，攻击永久+{0} #20 #40 #80 #160 #320",
+                "id": "skill_3",
                 "wikiTips": "atk",
-                "castType": "objKill, aimSelf, caster isSelf, selfNotFrozen",
+                "snd": "cast buff_atkAdd",
+                "castType": "objKill, aimSelf, caster isSelf, skillCastType, selfNotFrozen",
                 "data": [
-                    "type = buff",
-                    "type = buff",
-                    "type = buff",
-                    "type = buff",
                     "type = buff"
                 ],
                 "buffs": [
-                    "atkAdd 20",
-                    "atkAdd 40",
-                    "atkAdd 80",
-                    "atkAdd 160",
-                    "atkAdd 240"
+                    "#self atk +20 keep",
+                    "#self atk +40 keep",
+                    "#self atk +80 keep",
+                    "#self atk +160 keep",
+                    "#self atk +320 keep"
                 ]
             }
         ],
@@ -250,27 +286,28 @@
                 "fxHit": "parHit_base_gold",
                 "snd": "hit pierce~3, miss miss~3",
                 "data": [
-                    "type = charge, atk = 40",
-                    "type = charge, atk = 80",
-                    "type = charge, atk = 160",
-                    "type = charge, atk = 320",
-                    "type = charge, atk = 480"
+                    "type = charge, atk = 40, chargeSpeed = 2500, passBlock = abyss wall block",
+                    "type = charge, atk = 80, chargeSpeed = 2500, passBlock = abyss wall block",
+                    "type = charge, atk = 160, chargeSpeed = 2500, passBlock = abyss wall block",
+                    "type = charge, atk = 320, chargeSpeed = 2500, passBlock = abyss wall block",
+                    "type = charge, atk = 480, chargeSpeed = 2500, passBlock = abyss wall block"
                 ]
             },
             {
                 "name": "贯云突刺",
                 "desc": "向友军突击的方向长驱贯刺，造成{0}点穿透伤害 #24 #48 #96 #192 #288",
                 "id": "skill_1",
+                "wikiTips": "atk pierce",
                 "fxCast": "parCast_move",
                 "fxHit": "parHit_base_gold",
                 "snd": "cast swingH~3, hit pierce~3, miss miss~3",
                 "castType": "objAction, , caster isAlly, skillTag melee, selfNotFrozen, skillCastType",
                 "data": [
-                    "type = charge, zoc = 1200, atk = 24, pierce = 3, chargeTime = 0.08",
-                    "type = charge, zoc = 1200, atk = 48, pierce = 4, chargeTime = 0.08",
-                    "type = charge, zoc = 1200, atk = 96, pierce = 5, chargeTime = 0.08",
-                    "type = charge, zoc = 1200, atk = 192, pierce = 6, chargeTime = 0.08",
-                    "type = charge, zoc = 1200, atk = 288, pierce = 8, chargeTime = 0.08"
+                    "type = charge, zoc = 1200, passBlock = abyss wall block, atk = 24, pierce = 3, chargeSpeed = 2500, chargeTime = 0.08",
+                    "type = charge, zoc = 1200, passBlock = abyss wall block, atk = 48, pierce = 4, chargeSpeed = 2500, chargeTime = 0.08",
+                    "type = charge, zoc = 1200, passBlock = abyss wall block, atk = 96, pierce = 5, chargeSpeed = 2500, chargeTime = 0.08",
+                    "type = charge, zoc = 1200, passBlock = abyss wall block, atk = 192, pierce = 6, chargeSpeed = 2500, chargeTime = 0.08",
+                    "type = charge, zoc = 1200, passBlock = abyss wall block, atk = 288, pierce = 8, chargeSpeed = 2500, chargeTime = 0.08"
                 ]
             },
             {
@@ -321,27 +358,28 @@
                 "fxHit": "parHit_base_gold",
                 "snd": "hit slash~3, miss miss~3",
                 "data": [
-                    "type = charge, atk = 36",
-                    "type = charge, atk = 72",
-                    "type = charge, atk = 144",
-                    "type = charge, atk = 288",
-                    "type = charge, atk = 432"
+                    "type = charge, passBlock = abyss wall block, atk = 36",
+                    "type = charge, passBlock = abyss wall block, atk = 72",
+                    "type = charge, passBlock = abyss wall block, atk = 144",
+                    "type = charge, passBlock = abyss wall block, atk = 288",
+                    "type = charge, passBlock = abyss wall block, atk = 432"
                 ]
             },
             {
                 "name": "霜华剑气",
-                "desc": "击中敌人时向周围释放霜华斩击，造成{0}点伤害 #24 #48 #96 #192 #288",
+                "desc": "友军（含自己）击中敌人时，向自己周围释放霜华斩击，圈内每个敌人受到{0}点伤害 #24 #48 #96 #192 #288",
                 "id": "skill_1",
+                "wikiTips": "atk hitRadius",
                 "fx": "aoe_slashCircle gfx_slashCircle Ox1.2 1 1 1 false true",
                 "fxHit": "parHit_base_gold",
                 "snd": "cast swingH~3, hit slash~3, miss miss~3",
-                "castType": "objHit, aimSelf, target isEnemy, caster isAlly, selfNotFrozen",
+                "castType": "objHit, aimSelf, target isEnemy, caster isAlly, selfNotFrozen, skillCastType",
                 "data": [
-                    "type = castPos, atk = 24, hitRadius = 160, playTime = 0.3",
-                    "type = castPos, atk = 48, hitRadius = 160, playTime = 0.3",
-                    "type = castPos, atk = 96, hitRadius = 180, playTime = 0.3",
-                    "type = castPos, atk = 192, hitRadius = 180, playTime = 0.3",
-                    "type = castPos, atk = 288, hitRadius = 200, playTime = 0.3"
+                    "type = castPos, passBlock = abyss wall block, atk = 24, atkTimes = -100, hitRadius = 360, playTime = 0.3",
+                    "type = castPos, passBlock = abyss wall block, atk = 48, atkTimes = -100, hitRadius = 360, playTime = 0.3",
+                    "type = castPos, passBlock = abyss wall block, atk = 96, atkTimes = -100, hitRadius = 720, playTime = 0.3",
+                    "type = castPos, passBlock = abyss wall block, atk = 192, atkTimes = -100, hitRadius = 720, playTime = 0.3",
+                    "type = castPos, passBlock = abyss wall block, atk = 288, atkTimes = -100, hitRadius = 1440, playTime = 0.3"
                 ]
             },
             {
