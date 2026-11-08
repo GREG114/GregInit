@@ -1,0 +1,19 @@
+[
+	"isGlbVal temp:probe == on"
+],
+[
+	//战斗开始前（单位已加载、战斗尚未真正开始）→ 这里就是"不打完也能读"的位置
+	"log: PROBE · onBattle start",
+	"logRoleVal mon1 trigger",
+
+	//如果 val 能读到属性/计数，下面两条会把结论直接打印出来
+	["isRoleVal mon1 trigger < 1", "msg: ? PROBE：计数停在阈值以下 → trigger 是第几次（判定成立）"],
+	["isRoleVal mon1 trigger >= 2", "msg: ? PROBE：计数已超过阈值 → 它是事件计数器，上限只在判断时生效"],
+	["skipCheck", "msg: ? PROBE：读不到该 val → isRoleVal 不覆盖战斗实例的计数器，只能靠面板或行为判定"],
+
+	//无 RNG 的作用域判定：看"前三个入场"是不是整场前三个
+	["isRoleVal mon1 roleEnterMark", "msg: ? PROBE：mon1 是整场前三个入场之一（作用域=整场）"],
+	["skipCheck", "msg: ? PROBE：mon1 不在整场前三个 → 作用域不是整场，需要另测"],
+
+	"return",
+]

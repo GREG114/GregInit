@@ -1,0 +1,33 @@
+[
+    {
+        "_cardImg": "icSkill_common_aid",
+        "_cardFrame": "low",
+        "_weight": 4000,
+        "_cardSkill": {
+            "id": "common_aid",
+            "name": "包扎",
+            "desc": "指定己方角色获得{0:0}生命\\n\\n若目标生命少于50%，获得{1:0}生命 #$@0_4+&hpAdd $@1_3",
+            "tag": "ast common0",
+            "wikiTips": "hp",
+            "fxCast": "parCast_magic_light",
+            "fx": "parHit_buffHeal",
+            "snd": "cast castHeal",
+            "castType": "cardPos, aimAlly",
+            "data": [
+                "manaCost=1, usage=3, range=2000, aimError=0 | objHit buff target hpAdd 6, hitCard isSelf, target hp >= 50% | objHit buff target hpAdd 12, hitCard isSelf, target hp < 50% | cardUse sameType hpAdd 1 keep, playCardX isSelf",
+                "manaCost=1, usage=3, range=2000, aimError=0 | objHit buff target hpAdd 7, hitCard isSelf, target hp >= 50% | objHit buff target hpAdd 14, hitCard isSelf, target hp < 50% | cardUse sameType hpAdd 2 keep, playCardX isSelf",
+                "manaCost=1, usage=3, range=2000, aimError=0 | objHit buff target hpAdd 9, hitCard isSelf, target hp >= 50% | objHit buff target hpAdd 18, hitCard isSelf, target hp < 50% | cardUse sameType hpAdd 3 keep, playCardX isSelf",
+                "manaCost=1, usage=3, range=2000, aimError=0 | objHit buff target hpAdd 12, hitCard isSelf, target hp >= 50% | objHit buff target hpAdd 24, hitCard isSelf, target hp < 50% | cardUse sameType hpAdd 4 keep, playCardX isSelf",
+                "manaCost=1, usage=3, range=2000, aimError=0 | objHit buff target hpAdd 15, hitCard isSelf, target hp >= 50% | objHit buff target hpAdd 30, hitCard isSelf, target hp < 50% | cardUse sameType hpAdd 5 keep, playCardX isSelf",
+                "manaCost=1, usage=3, range=2000, aimError=0 | objHit buff target hpAdd 18, hitCard isSelf, target hp >= 50% | objHit buff target hpAdd 36, hitCard isSelf, target hp < 50% | cardUse sameType hpAdd 6 keep, playCardX isSelf",
+                "manaCost=1, usage=3, range=2000, aimError=0 | objHit buff target hpAdd 24, hitCard isSelf, target hp >= 50% | objHit buff target hpAdd 48, hitCard isSelf, target hp < 50% | cardUse sameType hpAdd 8 keep, playCardX isSelf",
+                "manaCost=1, usage=3, range=2000, aimError=0 | objHit buff target hpAdd 30, hitCard isSelf, target hp >= 50% | objHit buff target hpAdd 60, hitCard isSelf, target hp < 50% | cardUse sameType hpAdd 10 keep, playCardX isSelf",
+                "manaCost=1, usage=3, range=2000, aimError=0 | objHit buff target hpAdd 36, hitCard isSelf, target hp >= 50% | objHit buff target hpAdd 72, hitCard isSelf, target hp < 50% | cardUse sameType hpAdd 12 keep, playCardX isSelf",
+                "manaCost=1, usage=3, range=2000, aimError=0 | objHit buff target hpAdd 48, hitCard isSelf, target hp >= 50% | objHit buff target hpAdd 96, hitCard isSelf, target hp < 50% | cardUse sameType hpAdd 16 keep, playCardX isSelf",
+                "manaCost=1, usage=3, range=2000, aimError=0 | objHit buff target hpAdd 60, hitCard isSelf, target hp >= 50% | objHit buff target hpAdd 120, hitCard isSelf, target hp < 50% | cardUse sameType hpAdd 20 keep, playCardX isSelf",
+                "manaCost=1, usage=3, range=2000, aimError=0 | objHit buff target hpAdd 72, hitCard isSelf, target hp >= 50% | objHit buff target hpAdd 144, hitCard isSelf, target hp < 50% | cardUse sameType hpAdd 24 keep, playCardX isSelf",
+                "manaCost=1, usage=3, range=2000, aimError=0 | objHit buff target hpAdd 96, hitCard isSelf, target hp >= 50% | objHit buff target hpAdd 192, hitCard isSelf, target hp < 50% | cardUse sameType hpAdd 32 keep, playCardX isSelf"
+            ]
+        }
+    }
+]

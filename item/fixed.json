@@ -1,0 +1,25 @@
+[
+    {
+        "_id": "useItem_forgeMark",
+        "_name": "银戒印记",
+        "_desc": "使用该物品时选择一名同伴，使其获得[锻造Ⅲ]。\n\n此后该同伴在队伍中时，团长锻造+3。\n\n使用后该物品消失。",
+        "_icon": "ic_mat_silverRing",
+        "_sortOrder": 21001,
+        "_tag": "useItem ring",
+        "_weight": 200,
+        "_initLock": 0,
+        "_useCmd": "!isRoleHasPerk select npcHeroData8+3, rolePerkMod select add npcHeroData8+3, showTip #ffff00ff  目标获得了属性[锻造Ⅲ], snd bag",
+        "_shopMax": 1,
+        "_tradeValMax": 3,
+        "_forgeReqLv": 1,
+        "_forgeCost": "mat_silverRing 1",
+        "_cost": [
+            "gold 6000"
+        ],
+        "_objMod": [],
+        "_relicDesc": "",
+        "_attachObjTag": "",
+        "_attachSkills": [],
+        "_attachCardSkills": []
+    }
+]

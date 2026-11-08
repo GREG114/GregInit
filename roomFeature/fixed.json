@@ -1,24 +1,23 @@
 [
-    {//过于imba
+    {
         "_name": null,
-        "_desc": "每当有角色死亡，本回合敌方攻击-{0} #1 #1 #1 #1 #1",
-        "_id": "enemyBloodPower",
+        "_desc": "敌方角色死亡时，向四周爆散暗影",
+        "_id": "enemyDeadShadowCast",
         "_tag": "buff1",
         "_attachSkills": [
             {
-                "id": "enemyBloodPower",
+                "id": "enemyDeadShadowCast",
                 "tag": "fixedSkillData",
-                "fxCast": "parCast_enchant_red",
-                "castType": "objKill, aimSelf",
+                "fx": "parFly_shadow",
+                "fxHit": "parHit_magic_shadow",
+                "snd": "cast castShadow, hit hitShadow, miss missMagic",
+                "castType": "objKill, aimEnemy:pos, target isSelf",
                 "data": [
-                    "type = buff"
-                ],
-                "buffs": [
-                    "#self atk -1",
-                    "#self atk -1",
-                    "#self atk -1",
-                    "#self atk -1",
-                    "#self atk -1"
+                    "type = castDir, passBlock=abyss, atkM=1, flySpread=8, castAngle=360, aimError=180",
+                    "type = castDir, passBlock=abyss, atkM=2, flySpread=8, castAngle=360, aimError=180",
+                    "type = castDir, passBlock=abyss, atkM=3, flySpread=8, castAngle=360, aimError=180",
+                    "type = castDir, passBlock=abyss, atkM=4, flySpread=8, castAngle=360, aimError=180",
+                    "type = castDir, passBlock=abyss, atkM=5, flySpread=8, castAngle=360, aimError=180"
                 ]
             }
         ]
