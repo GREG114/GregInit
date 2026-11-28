@@ -7,6 +7,11 @@ base adventurer_happy: 我们去钻小树林吧？@Laugh1/Laugh2 | 迫不及待�
 base adventurer_questClear: 只要我们一起出马......@Victory1/Victory2 | 没有什么是搞不定的！
 base adventurer_questClear: 这次任务差不多结束了......@Victory1/Victory2 | 下一次又要等到什么时候呢？
 
+
+base onFuckLight: 呀。。@Large damage5/Large damage4/Large damage3
+base onFuckLight: 呀。。好厉害@Large damage5/Large damage4/Large damage3
+base onFuckLight: 呀。。好爽啊@Large damage5/Large damage4/Large damage3
+
 base onSellXO: 啊!! 。。。不！！@Large damage5
 base onSellXO: 呀。。好厉害。。好疼。。。爽啊@Large damage5/Large damage4/Large damage3
 base onSellXO: 要！！。。。要死了！！@Large damage5/@Large damage4/@Large damage3

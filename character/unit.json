@@ -646,8 +646,8 @@
         "_desc": "最廉价的魔法远程单位",
         "_id": "zaku_base_mana",
         "_pfb": "char",
-        "_img": "GregRes/ic_npc_fs4.png",
-        "_cardImg": "GregRes/npc_fs4.png",
+        "_img": "GregRes/ic_npc_fs1.png",
+        "_cardImg": "GregRes/npc_fs1.png",
         "_tag": "unit0 aoe uao",
         "_sort": 48000,
         "_trueName": "陆家冰女初长成",
@@ -672,10 +672,10 @@
                 "castType": "cast",
                 "data": [
                     "type = castDir, passBlock=abyss, atkM=4, playTime=0.2, atkTimes=5, aimError = 0, pierce=10, flyCol=20",
-                    "type = castDir, passBlock=abyss, atkM=8, playTime=0.2, atkTimes=6, aimError = 0, pierce=10, flyCol=20",
+                    "type = castDir, passBlock=abyss, atkM=8, playTime=0.2, atkTimes=6, aimError = 0, pierce=10, flyCol=30",
                     "type = castDir, passBlock=abyss, atkM=16, playTime=0.2, atkTimes=7, aimError = 0, pierce=10, flyCol=40",
-                    "type = castDir, passBlock=abyss, atkM=32, playTime=0.2, atkTimes=8, aimError = 0, pierce=10, flyCol=40",
-                    "type = castDir, passBlock=abyss, atkM=64, playTime=0.2, atkTimes=9, aimError = 0, pierce=10, flyCol=40"
+                    "type = castDir, passBlock=abyss, atkM=32, playTime=0.2, atkTimes=8, aimError = 0, pierce=10, flyCol=50",
+                    "type = castDir, passBlock=abyss, atkM=64, playTime=0.2, atkTimes=9, aimError = 0, pierce=10, flyCol=60"
                 ],
                 "exData": "posSelf randPosOff -120 120 40 120"
             },
@@ -686,11 +686,11 @@
                 "fxHit": "parCast_magic_ice",
                 "castType": "objHit, aimTarget, caster isSelf",
                 "data": [
-                    "type = buff, trigger = 2, triggerPeriod = 3",
-                    "type = buff, trigger = 3, triggerPeriod = 3",
-                    "type = buff, trigger = 4, triggerPeriod = 3",
                     "type = buff, trigger = 5, triggerPeriod = 3",
-                    "type = buff, trigger = 6, triggerPeriod = 3"
+                    "type = buff, trigger = 4, triggerPeriod = 3",
+                    "type = buff, trigger = 3, triggerPeriod = 2",
+                    "type = buff, trigger = 2, triggerPeriod = 2",
+                    "type = buff, trigger = 1, triggerPeriod = 2"
                 ],
                 "buffs": [
                     "frozen"

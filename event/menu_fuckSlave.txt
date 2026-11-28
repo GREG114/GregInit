@@ -2,72 +2,109 @@
 [
 	"bg: lastBg",
 	"char: storyChar 512",
-	"charAni: storyChar shake 16",
-	"msg: ? <storyChar>被你粗暴的扔到了床上",
-	"snd punch2",
-	"charAni: storyChar shake 32",
-    "msg: storyChar 不。。 不要。。。.@Get shocked1/Get shocked2 ",    
+	"msg: ? 把<storyChar>抱到床上，轻轻抚摸她脖子，进入了她的身体。。。",
+	"glbVal temp:showVal1 = 100",
+	"glbVal temp:showVal2 = 0",//随机好感度
+	"glbVal temp:showVal3 = 0",//兴奋值  
     "glbVal temp:msgBox = none",
 	"glbVal temp:showVal1 = 100",
 	{
-		"Fuck":[	
-			"snd punch1",
-			"msg: ? 粗暴的享用了<storyChar>的躯体。。。",
-			"charAni: storyChar shake 16",
-			"msg: storyChar #onSellXO",	
-			"snd punch2",
-			"charAni: storyChar shake 32",
-			"msg: storyChar #onSellXO",
-			"glbVal temp:showVal1 - 33",	
-			"roleMakeBaby storyChar player 0.1",
-			[
-				"isRandVal 1~1000 < 500",
-				"relationship storyChar player - 30",
-				"return"
-			],
-			[
-				"isRandVal 1~1000 < 200",
-				"roleMakeBaby storyChar player",				
-				"relationship storyChar player + 100 tip",
-				"return"
-			],	
-			[
-				"isRandVal 1~1000 < 300,isRelationship storyChar player >= 30",
-				"addItem lvMat3 5",
-				"addItem soulRed 100",
-				"msg: storyChar ...@Large damage5 啊，停。。这个给你，饶了我吧",
-				"return"
-			],			
-			
+		"轻轻的来":[				
+			"glbVal temp:showVal4 = 10~20",
+			"glbVal temp:showVal3 + temp:showVal4",
+			"snd heal",
+			"msg: ? 抱紧<storyChar>，轻轻舒缓的蠕动，爱抚。。。",
+			"charAni: storyChar shake 16",			
+			"msg: storyChar #onFuckLight",			
+			"glbVal temp:showVal2 = 10~20",	
+			"relationship storyChar player + showVal2",
 			"stay",
-		],		
-		"奸杀#isGlbVal temp:showVal1 < 0":[	
-			"msgBox null 确定要杀死对方吗？\n\n·杀死对方将使其永远消失 confirm",
-			"waitUi: ui_msgBox",
-			[
-				"isGlbVal temp:msgBox == ok",
-				"snd punch1",
-				"msg: ? 粗暴的享用了<storyChar>的躯体。。。",
-				"charAni: storyChar shake 16",
-				"msg: storyChar .....@Large damage5",				
-				"snd punch1",
-				"charAni: storyChar shake 48",
-				"msg: storyChar .....",	
-				"charAni: storyChar bodyFell",
-				"msg: storyChar <storyChar>死亡...",				
-				"roleKill",	
-				"addItem soulRed 100",
-				"addItem 1Hand/2Hand/range/staff/sp/lArmor/mArmor/hArmor/robe/clothes/ring/necklace/shoe/helm:enchant2:0",
-				"dayCost"
+		],
+			"用力干她#":[		
+				[
+					"isGlbVal temp:showVal3 < 30",					
+					"snd punch1",
+					"charAni: storyChar jump 32",					
+					"msg: storyChar #onSellXO",		
+					"glbVal temp:showVal4 = -10~-50",
+					"glbVal temp:showVal3 + temp:showVal4",					
+					"relationship storyChar player - 30",
+					"roleMakeBaby storyChar player",	
+					[
+						"isGlbVal temp:showVal3 < -50",	
+						"msg: storyChar 草泥马，我跟你没完!!!",
+						"#onBattleEnd: startStory menu_npcDuelEnd",		
+						"toBattle townGuard:-1 0 buff storyChar cmd:banHero:banUnit:noDrop",	
+					],
+					"return"			
+				],				
+				[
+					"isGlbVal temp:showVal3 > 30",					
+					"snd punch1",
+					"charAni: storyChar jump 32",					
+					"msg: storyChar #onSellXO",	
+					"msg: storyChar 好厉害！继续啊！",	
+					"glbVal temp:showVal4 = 10~20",
+					"glbVal temp:showVal3 + temp:showVal4",					
+					"relationship storyChar player + 30",
+					"roleMakeBaby storyChar player",	
+					"return"			
+				],	
+				[
+					"isGlbVal temp:showVal3 > 150, !isRoleSick storyChar pregnant",		
+					"snd punch1",
+					"charAni: storyChar jump 32",					
+					"msg: storyChar #onSellXO",	
+					"msg: storyChar 啊！！高潮了 ！！不行了啊！",	
+					"glbVal temp:showVal4 = 10~20",
+					"glbVal temp:showVal3 + temp:showVal4",					
+					"relationship storyChar player + 30",
+					"roleMakeBaby storyChar player",	
+					"return"			
+				],
+				[
+					"isGlbVal temp:showVal3 > 150, isRoleSick storyChar pregnant",
+					"msgBox null <storyChar>的身体无法将承受, 确定要继续吗？\n\n·对方将死亡 confirm",
+					"waitUi: ui_msgBox",
+					[
+						"isGlbVal temp:msgBox == ok",										
+						"snd punch1",
+						"charAni: storyChar jump 48",
+						"msg: storyChar #onSellXO",	
+						"msg: storyChar 啊！！！！",				
+						"roleRobbed",
+						"roleKill",						
+						"charAni: storyChar bodyFell",
+						"msg: storyChar <storyChar>的身体无法承受，死亡...",	
+						"addItem 1Hand/2Hand/range/staff/sp/lArmor/mArmor/hArmor/robe/clothes/ring/necklace/shoe/helm:enchant2:0",
+						"dayCost",
+					],
+					"return",
+				],						
+				"msg: ? <storyChar> 的兴奋值为 <showVal3> ",	
+				"stay",
+				
+			],		
+			"奸杀#isGlbVal temp:showVal3 > 30":[	
+				"msgBox null 执行先奸后杀, 确定要继续吗？ 目标：<storyChar> \n\n· confirm",
+				"waitUi: ui_msgBox",
+				[
+					"isGlbVal temp:msgBox == ok",										
+					"snd punch1",
+					"charAni: storyChar jump 48",
+					"msg: storyChar #onSellXO",	
+					"msg: storyChar 啊！！！！",				
+					"roleRobbed",
+					"roleKill",						
+					"charAni: storyChar bodyFell",
+					"msg: storyChar <storyChar>的身体无法承受，死亡...",	
+					"addItem 1Hand/2Hand/range/staff/sp/lArmor/mArmor/hArmor/robe/clothes/ring/necklace/shoe/helm:enchant2:0",
+					"dayCost",
+				],
+				"return",
 			],
 
-		],
-		"结束":[	
-			[
-				"isRoleTakeChild",
-				"msg: storyChar #onBabyTeach",
-				"roleTakeCareBaby storyChar player teach",
-			],					
+		"结束":[						
 			"return",
 		]
 	},
