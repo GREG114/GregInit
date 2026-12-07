@@ -57,7 +57,7 @@
             {
                 "name": "裁决之剑",
                 "desc": "击中敌人时，额外召唤圣剑刺向敌人",
-                "id": "skill_3",
+                "id": "skill_2",
                 "fx": "flyDelay fly_dagger 16/96x2 1 1 1 false true #ffff20c0",
                 "fxHit": "parHit_base_gold",
                 "snd": "cast castFloatSword, hit slash~3, miss missArrow~3",
@@ -157,7 +157,7 @@
             {
                 "name": "风林之曲",
                 "desc": "入场时，全体友军攻击+{0}，必伤+{1} #$@0_3+buffLv $@1_3+buffLv",
-                "id": "skill_1",
+                "id": "skill_2",
                 "wikiTips": "atk atkMin",
                 "fxCast": "parCast_music",
                 "snd": "cast castMusic",
@@ -177,7 +177,7 @@
             {
                 "name": "圣盾",
                 "desc": "在场时，己方全体获得{0}层圣盾 #$@0_3",
-                "id": "skill_1",
+                "id": "skill_3",
                 "snd": "cast castHolyShield",
                 "castType": "objStay, aimSelf, caster isSelf",
                 "data": [

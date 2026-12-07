@@ -1,4 +1,5 @@
-[    {
+[    
+    {
         "_name": "咒术士",
         "_desc": "",
         "_id": "zaku_assist_curse",
@@ -262,6 +263,172 @@
                     "buffLv +150",
                     "buffLv +200",
                     "buffLv +250"
+                ]
+            }
+        ],
+        "_campSkillDesc": null
+    },
+    { //1费群疗-前期保命
+        "_name": "祈祷少女",
+        "_desc": "最廉价的祈祷，最后的防线",
+        "_id": "zaku_assist_prayer",
+        "_pfb": "char",
+        "_img": "GregRes/assist/ic_p00724.png",
+        "_cardImg": "GregRes/assist/ass_p00724.png",
+        "_cardBg": "blue",
+        "_tag": "unit0 assist uas",
+        "_sort": 28500,
+        "_trueName": "祈祷吧，还来得及",
+        "_sndType": "FCS23",
+        "_snd": "+0.02|atk Weak attack~3, atkL Medium attack~3, atkSA Strong attack~3, hit Damage~5, hitL Large damage~5, die damage~5, select Choice~2, thanks Thank you~2",
+        "_showSize": 44,
+        "_data": [
+            "manaCost = 1, hp = 90, zoc = 90, parry = 2, thorns = 5",
+            "manaCost = 1, hp = 180, zoc = 90, parry = 4, thorns = 10",
+            "manaCost = 1, hp = 360, zoc = 120, parry = 8, thorns = 20",
+            "manaCost = 1, hp = 720, zoc = 120, parry = 16, thorns = 40",
+            "manaCost = 1, hp = 1440, zoc = 160, parry = 32, thorns = 80"
+        ],
+        "_skills": [
+            {
+                "name": "祈祷",
+                "desc": null,
+                "id": "base",
+                "fxCast": "parCast_move",
+                "fxHit": "parHit_buffHeal",
+                "snd": "hit slash~3, miss miss~3",
+                "data": [
+                    "type = charge, atk = 40, chargeTime = 1.35",
+                    "type = charge, atk = 60, chargeTime = 1.35",
+                    "type = charge, atk = 100, chargeTime = 1.35",
+                    "type = charge, atk = 160, chargeTime = 1.35",
+                    "type = charge, atk = 240, chargeTime = 1.35"
+                ],
+                "buffs": [
+                    "objHit self endMove 2 2"
+                ]
+            },
+            {
+                "name": "祈祷光环",
+                "desc": "每回合开始，全体友军（含自己）治疗{0}生命 #2 #4 #8 #16 #32",
+                "id": "skill_1",
+                "wikiTips": "hp",
+                "fxCast": "parCast_magic_light",
+                "fxHit": "parHit_buffHeal",
+                "snd": "cast castHeal, hit hitHoly",
+                "castType": "newTurn, aimSelf, caster isSelf",
+                "exData": "posSelf",
+                "data": [
+                    "type = buff, hitRadius = 4000"
+                ],
+                "buffs": [
+                    "hpAdd 2 0",
+                    "hpAdd 4 0",
+                    "hpAdd 8 0",
+                    "hpAdd 16 0",
+                    "hpAdd 32 0"
+                ]
+            },
+            {
+                "name": "坚忍",
+                "desc": "格挡+{0}，荆棘+{1} #10 20 #20 40 #40 80 #80 160 #160 320",
+                "id": "skill_2",
+                "wikiTips": "parry thorns",
+                "castType": "pass",
+                "objMod": [
+                    "parry +10, thorns +20",
+                    "parry +20, thorns +40",
+                    "parry +40, thorns +80",
+                    "parry +80, thorns +160",
+                    "parry +160, thorns +320"
+                ]
+            }
+        ],
+        "_campSkillDesc": null
+    },
+    {//旗娘-1费纯buff辅助
+        "_name": "旗娘",
+        "_desc": "最褪色的旗，最烫的心",
+        "_id": "zaku_assist_banner",
+        "_pfb": "char",
+        "_img": "GregRes/assist/ic_ass_003.png",
+        "_cardImg": "GregRes/assist/ass_003.png",
+        "_cardBg": "blue",
+        "_tag": "unit0 assist uas",
+        "_sort": 28600,
+        "_trueName": "旗开得胜·众心如一",
+        "_sndType": "FCS23",
+        "_snd": "+0.02|atk Weak attack~3, atkL Medium attack~3, atkSA Strong attack~3, hit Damage~5, hitL Large damage~5, die damage~5, select Choice~2, thanks Thank you~2",
+        "_showSize": 44,
+        "_data": [
+            "manaCost = 1, hp = 60, zoc = 120, parry = 2",
+            "manaCost = 1, hp = 120, zoc = 120, parry = 4",
+            "manaCost = 1, hp = 240, zoc = 140, parry = 8",
+            "manaCost = 1, hp = 480, zoc = 140, parry = 16",
+            "manaCost = 1, hp = 960, zoc = 160, parry = 32"
+        ],
+        "_skills": [
+            {
+                "name": "誓歌",
+                "desc": null,
+                "id": "base",
+                "fxCast": "parCast_move",
+                "fxHit": "parHit_base_gold",
+                "snd": "hit slash~3, miss miss~3",
+                "data": [
+                    "type = charge, atk = 12, chargeTime = 1.2",
+                    "type = charge, atk = 24, chargeTime = 1.2",
+                    "type = charge, atk = 48, chargeTime = 1.2",
+                    "type = charge, atk = 96, chargeTime = 1.2",
+                    "type = charge, atk = 192, chargeTime = 1.2"
+                ]
+            },
+            {
+                "name": "誓佑",
+                "desc": "在场时，全体友军攻击+{0} #1 #2 #4 #8 #16",
+                "id": "skill_1",
+                "wikiTips": "atk",
+                "castType": "objStay, aimSelf, caster isSelf",
+                "data": [
+                    "type = buff, hitRadius = 4000"
+                ],
+                "buffs": [
+                    "#ally atk +1",
+                    "#ally atk +2",
+                    "#ally atk +4",
+                    "#ally atk +8",
+                    "#ally atk +16"
+                ]
+            },
+            {
+                "name": "誓疾",
+                "desc": "在场时，全体友军移速+{0} #5% #10% #15% #20% #25%",
+                "id": "skill_2",
+                "wikiTips": "speed",
+                "castType": "objStay, aimSelf, caster isSelf",
+                "data": [
+                    "type = buff, hitRadius = 4000"
+                ],
+                "buffs": [
+                    "#ally speed +0.05",
+                    "#ally speed +0.1",
+                    "#ally speed +0.15",
+                    "#ally speed +0.2",
+                    "#ally speed +0.25"
+                ]
+            },
+            {
+                "name": "誓固",
+                "desc": "生命+{0}，格挡+{1} #40 4 #80 8 #160 16 #320 32 #640 64",
+                "id": "skill_3",
+                "wikiTips": "hp parry",
+                "castType": "pass",
+                "objMod": [
+                    "hp +40, parry +4",
+                    "hp +80, parry +8",
+                    "hp +160, parry +16",
+                    "hp +320, parry +32",
+                    "hp +640, parry +64"
                 ]
             }
         ],

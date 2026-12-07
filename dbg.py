@@ -1,7 +1,9 @@
 import os
 import glob
+import sys
 
-path = r'C:\Users\ASUS\AppData\LocalLow\DimensionTravler\WanderHero\Saves\diy\chars'
+path = sys.argv[1] if len(sys.argv) > 1 else os.path.expanduser(
+    r'~\AppData\LocalLow\DimensionTravler\WanderHero\Saves\diy\chars')
 
 for filepath in glob.glob(os.path.join(path, '*.png')):
     filename = os.path.basename(filepath)

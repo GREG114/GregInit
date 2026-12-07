@@ -311,7 +311,7 @@
     },
     {//女家丁
         "_name": "女家丁",
-        "_desc": "最廉价的近战单位，擅长穿透攻击",
+        "_desc": "最廉价的护卫，裁决之剑随刃而行",
         "_id": "zaku_base_spear",
         "_pfb": "char",
         "_img": "GregRes/ic_mn_00002.png",
@@ -346,41 +346,26 @@
                 ]
             },
             {
-                "name": "长枪精通",
-                "desc": "攻击+{0}，穿透+{1} #4 1 #8 1 #14 1 #22 1 #32 1",
+                "name": "裁决之剑",
+                "desc": "击中敌人时，额外召唤圣剑刺向敌人",
                 "id": "skill_1",
-                "wikiTips": "atk pierce",
-                "castType": "pass",
-                "objMod": [
-                    "atk +4, pierce +1",
-                    "atk +8, pierce +1",
-                    "atk +14, pierce +1",
-                    "atk +22, pierce +1",
-                    "atk +32, pierce +1"
-                ]
-            },
-            {
-                "id": "skill_2",
-                "name": "剑出无我",
-                "desc": "向友军击中的目标打出斩击",
-                "ani": "cast block noCol jump 0.2 120",
-                "fxCast": "parCast_enchant_gold",
-                "fx": "parFly_groundSlash",
-                "camShake": "cast 16",
-                "snd": "cast castGroundSlash, hit slash~3, miss miss~3",
-                "castType": "objHit, aimTarget, caster isAlly, target isEnemy, skillCastType, selfNotFrozen",
+                "fx": "flyDelay fly_dagger 16/96x2 1 1 1 false true #ffff20c0",
+                "fxHit": "parHit_base_gold",
+                "snd": "cast castFloatSword, hit slash~3, miss missArrow~3",
+                "castType": "objHit, aimTarget, caster isSelf, target isEnemy, skillCastType",
+                "exData": "posTarget floatSwordInst 320 640 10 350 0.382 lockPos",
                 "data": [
-                    "type = castDir, passBlock = abyss, atk = 6, playTime=0.25, range = 600, pierce = 100, flyCol = 20, flySpeed = 1500, aimError = -5",
-                    "type = castDir, passBlock = abyss, atk = 10, playTime=0.25, range = 700, pierce = 100, flyCol = 20, flySpeed = 1500, aimError = -5",
-                    "type = castDir, passBlock = abyss, atk = 16, playTime=0.25, range = 800, pierce = 100, flyCol = 20, flySpeed = 1500, aimError = -5",
-                    "type = castDir, passBlock = abyss, atk = 24, playTime=0.25, range = 1000, pierce = 100, flyCol = 20, flySpeed = 1500, aimError = -5",
-                    "type = castDir, passBlock = abyss, atk = 36, playTime=0.25, range = 1200, pierce = 100, flyCol = 20, flySpeed = 1500, aimError = -5"
+                    "type = castDir, passBlock=abyss wall block, flySpread = -100, pierce = 2, atk=3, playTime=0, atkTimes=1, aimError = 32, flyCol=40",
+                    "type = castDir, passBlock=abyss wall block, flySpread = -100, pierce = 2, atk=6, playTime=0, atkTimes=1, aimError = 32, flyCol=40",
+                    "type = castDir, passBlock=abyss wall block, flySpread = -100, pierce = 2, atk=12, playTime=0, atkTimes=1, aimError = 32, flyCol=40",
+                    "type = castDir, passBlock=abyss wall block, flySpread = -100, pierce = 2, atk=24, playTime=0, atkTimes=1, aimError = 32, flyCol=40",
+                    "type = castDir, passBlock=abyss wall block, flySpread = -100, pierce = 2, atk=48, playTime=0, atkTimes=1, aimError = 32, flyCol=40"
                 ]
             },
             {
                 "name": "突刺反击",
                 "desc": "被近战敌人击中时，反击{0}伤害 #8 #12 #18 #28 #40",
-                "id": "skill_3",
+                "id": "skill_2",
                 "fxCast": "parCast_move",
                 "fxHit": "parHit_base_gold",
                 "snd": "hit slash~3, miss miss~3",
