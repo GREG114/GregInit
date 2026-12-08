@@ -291,44 +291,46 @@
         ],
         "_skills": [
             {
-                "name": "祈祷",
+                "name": "生命之水",
                 "desc": null,
                 "id": "base",
-                "fxCast": "parCast_move",
+                "fxCast": "parCast_area_light",
                 "fxHit": "parHit_buffHeal",
-                "snd": "hit slash~3, miss miss~3",
+                "snd": "cast castHeal",
+                "castType": "cast, aimSelf",
+                "hintType": "area 800",
                 "data": [
-                    "type = charge, atk = 40, chargeTime = 1.35",
-                    "type = charge, atk = 60, chargeTime = 1.35",
-                    "type = charge, atk = 100, chargeTime = 1.35",
-                    "type = charge, atk = 160, chargeTime = 1.35",
-                    "type = charge, atk = 240, chargeTime = 1.35"
+                    "type = buff, hitRadius = 800"
                 ],
                 "buffs": [
-                    "objHit self endMove 2 2"
+                    "hpAdd 25",
+                    "hpAdd 50",
+                    "hpAdd 75",
+                    "hpAdd 100",
+                    "hpAdd 200"
                 ]
             },
             {
                 "name": "祈祷光环",
-                "desc": "每回合开始，全体友军（含自己）治疗{0}生命 #2 #4 #8 #16 #32",
+                "desc": "在场时，战场友军治疗{0}生命 #$@0_3+buffLv",
                 "id": "skill_1",
                 "wikiTips": "hp",
                 "fxCast": "parCast_magic_light",
                 "fxHit": "parHit_buffHeal",
-                "snd": "cast castHeal, hit hitHoly",
-                "castType": "newTurn, aimSelf, caster isSelf",
-                "exData": "posSelf",
+                "snd": "cast castHeal",
+                "castType": "objStay, aimSelf, caster isSelf",
+                "exData": "posSelf skipSelf",
                 "data": [
                     "type = buff, hitRadius = 4000"
                 ],
                 "buffs": [
-                    "hpAdd 2 0",
-                    "hpAdd 4 0",
-                    "hpAdd 8 0",
-                    "hpAdd 16 0",
-                    "hpAdd 32 0"
+                    "objStay target hpAdd 3 0",
+                    "objStay target hpAdd 6 0",
+                    "objStay target hpAdd 12 0",
+                    "objStay target hpAdd 24 0",
+                    "objStay target hpAdd 48 0"
                 ]
-            },
+            },           
             {
                 "name": "坚忍",
                 "desc": "格挡+{0}，荆棘+{1} #10 20 #20 40 #40 80 #80 160 #160 320",
